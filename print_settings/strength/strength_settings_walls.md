@@ -6,6 +6,8 @@ Adjusting wall settings can significantly affect layer adhesion, strength, appea
 ![walls](https://github.com/OrcaSlicer/OrcaSlicer_WIKI/blob/main/images/walls/walls.png?raw=true)
 
 - [Wall loops](#wall-loops)
+- [Wall thickness transition](#wall-thickness-transition)
+- [Wall transition taper ratio](#wall-transition-taper-ratio)
 - [Alternate extra wall](#alternate-extra-wall)
 - [Detect thin wall](#detect-thin-wall)
 
@@ -37,6 +39,58 @@ Increasing the wall loops will:
     - Rigidity
 - Reduce infill ghosting
 - Increase print time
+
+## Wall thickness transition
+
+[Mode](option_mode): `Advanced`.  
+[Variable](built_in_placeholders_variables): `wall_thickness_transition`.  
+[Type](option_type#choice): `Choice`.  
+[Options](option_type#choice): `default, taper`.  
+[CLI Example](cli_mode#setting-overrides): `--wall-thickness-transition=default`.  
+A modifier can set a different number of [wall loops](#wall-loops) from the part it changes. This option sets how the wall thickness changes at the edge of the modifier.
+
+- **Default (full modifier loop)**: The modifier gets its own full wall loops around its outline, including the part of the outline inside the part. The wall count changes in one step.
+- **Tapered wall (no inner loops)**: The modifier has no wall loops of its own inside the part; it shares the walls of the part. The wall thickness changes gradually, from the part's to the modifier's, over a taper just outside the modifier. The length of the taper is set by the [Wall transition taper ratio](#wall-transition-taper-ratio).
+
+Choose Tapered wall to make an area stronger or lighter without a sudden change in stiffness at its edge. It also leaves no closed walls and no seam along the outline of the modifier.
+
+<!-- IMAGE: top view of the same part with a modifier that sets more walls, in the slicer preview. Left: Default (full modifier loop), with a closed wall loop at the modifier outline. Right: Tapered wall, with walls that end one by one along a gradual taper. -->
+
+> [!IMPORTANT]
+> NEW FEATURE: **Tapered wall thickness transition**
+> Available in: [Nightly builds](https://github.com/OrcaSlicer/OrcaSlicer/releases/tag/nightly-builds) only, for now.
+
+Where to set it:
+
+- This option is shown only when a **mesh modifier** is selected.
+- It has no effect in the process settings or the object settings, on parts, or on painted modifiers.
+- A nested modifier does not inherit it. Set it on each modifier that needs it.
+
+Requirements for Tapered wall:
+
+- The [wall generator](quality_settings_wall_generator) must be [Arachne](quality_settings_wall_generator#arachne). With Classic, the modifier uses Default (full modifier loop) and OrcaSlicer shows a warning.
+- It cannot be used with Spiral vase. OrcaSlicer shows an error.
+- The other wall settings of the modifier must match the settings of the part.
+- Don't turn on Only one wall on top surfaces in the modifier's own settings. A tapered-wall modifier keeps all its walls under top surfaces, so OrcaSlicer shows an error. If the setting comes from the process, the modifier ignores it.
+
+## Wall transition taper ratio
+
+[Mode](option_mode): `Advanced`.  
+[Variable](built_in_placeholders_variables): `wall_transition_taper_ratio`.  
+[Type](option_type#integer-float-percentage): `Float`.  
+[CLI Example](cli_mode#setting-overrides): `--wall-transition-taper-ratio=20`.  
+This option is used by the [Tapered wall](#wall-thickness-transition) transition. It sets the length of the taper for each 1 mm of change in wall thickness. The unit is mm of taper per mm of wall thickness. The default is 20.
+
+For example, a part has 0.45 mm walls and a modifier changes the count from 2 walls to 5 walls. The wall thickness changes by 3 x 0.45 = 1.35 mm. With a ratio of 20, the taper is 1.35 x 20 = 27 mm long.
+
+- **Higher values** make a longer and gentler taper. The change in stiffness is spread over a larger area, but the walls change in a larger area around the modifier.
+- **Lower values** make a shorter taper that stays close to the modifier.
+- **0** keeps the step, as with Default (full modifier loop). The wall count changes in one step at the edge of the modifier, and OrcaSlicer shows a warning.
+
+> [!NOTE]
+> Very large values make slicing slower, because the taper covers more of the part.
+
+<!-- IMAGE: side or top view of a tapered-wall modifier at a low ratio and at a high ratio, to compare the taper lengths. -->
 
 ## Alternate extra wall
 
