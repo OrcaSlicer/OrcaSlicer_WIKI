@@ -38,7 +38,7 @@ Root cause of these artifacts is most likely PA tuning being slightly off, espec
 
 > [!NOTE]
 > When this option is enabled, overhang perimeters are treated like overhangs, meaning the overhang speed is applied even if the overhanging perimeter is part of a bridge.  
-> For example, when the perimeters are 100% overhanging, with no wall supporting them from underneath, the 75% [overhang speed](#speed) will be applied, capped at the external [bridge speed](#bridge-speed).
+> For example, when the perimeters are 100% overhanging, with no wall supporting them from underneath, the 75-87% [overhang speed](#speed) will be applied, capped at the external [bridge speed](#bridge-speed).
 
 ### Speed
 
@@ -46,11 +46,24 @@ Root cause of these artifacts is most likely PA tuning being slightly off, espec
 [Variables](built_in_placeholders_variables): `overhang_1_4_speed`, `overhang_2_4_speed`, `overhang_3_4_speed`, `overhang_4_4_speed`.  
 [Type](option_type#list-types): `Float or Percentage list`.  
 [CLI Example](cli_mode#setting-overrides): `--overhang-1-4-speed=20%` (same pattern for the other variables above).  
-This is the speed for various overhang degrees. Overhang degrees are expressed as a percentage of [line width](quality_settings_line_width).  
+These are the speeds for walls that overhang the layer below, by how much of their [line width](quality_settings_line_width) overhangs.  
+Each field is labelled with an overhang range. Across that range, the speed blends linearly from the speed before it, and the field's speed is reached at the top of the range:
+
+| Field | Blends from | Reached at |
+| --- | --- | --- |
+| 10-25% | the wall speed, at 10% | 25% |
+| 25-50% | the 10-25% speed | 50% |
+| 50-75% | the 25-50% speed | 75% |
+| 75-87% | the 50-75% speed | 87% |
+
+Walls that overhang less than 10% print at the wall speed.  
+Above 87%, the 75-87% speed holds up to 100% while [Slow down for curled perimeters](#slow-down-for-curled-perimeters) is enabled. Otherwise, the speed blends into the external [bridge speed](#bridge-speed) at 100%.
+
 If expressed as a percentage, the speed is calculated from the [outer wall speed](speed_settings_other_layers_speed#outer-wall) for outer walls and from the [inner wall speed](speed_settings_other_layers_speed#inner-wall) for inner walls.
 
 > [!NOTE]
-> 0 speed means no slowing down for the overhang degree range and wall speed is used.
+> A speed of 0 keeps the wall speed at that point, so the speed blends toward the wall speed there instead of slowing down.  
+> Earlier versions label these fields 10%, 25%, 50% and 75%, the start of each range.
 
 ## Bridge speed
 
@@ -64,4 +77,4 @@ The internal bridge speed can be set in mm/s or as a percentage of the external 
 With [Volumetric speeds](speed_settings_other_layers_speed#volumetric-speeds) enabled, both are set as volumetric speeds instead, 25% for external and 40% for internal bridges by default.  
 The external bridge speed is also limited by the filament's [Max external volumetric speed](material_volumetric_speed_limitation#max-external-volumetric-speed).
 
-When [Slow down for overhang](#slow-down-for-overhang) is enabled and [Slow down for curled perimeters](#slow-down-for-curled-perimeters) is disabled, the external bridge speed also applies to overhang walls supported by less than 13% of their line width: their speed blends from the 75% [overhang speed](#speed) to the external bridge speed as the support drops to 0%.
+When [Slow down for overhang](#slow-down-for-overhang) is enabled and [Slow down for curled perimeters](#slow-down-for-curled-perimeters) is disabled, the external bridge speed also applies to overhang walls supported by less than 13% of their line width: their speed blends from the 75-87% [overhang speed](#speed) to the external bridge speed as the support drops to 0%.
