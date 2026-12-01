@@ -98,8 +98,6 @@ For example, a part has 0.45 mm walls and a modifier changes the count from 2 wa
 > [!NOTE]
 > Very large values make slicing slower, because the taper covers more of the part.
 
-<!-- IMAGE: side or top view of a tapered-wall modifier at a low ratio and at a high ratio, to compare the taper lengths. -->
-
 ## Alternate extra wall
 
 [Mode](option_mode): `Advanced`.  
