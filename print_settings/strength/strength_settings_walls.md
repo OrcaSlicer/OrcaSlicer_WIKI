@@ -54,7 +54,15 @@ A modifier can set a different number of [wall loops](#wall-loops) from the part
 
 Choose Tapered wall to make an area stronger or lighter without a sudden change in stiffness at its edge. It also leaves no closed walls and no seam along the outline of the modifier.
 
-<!-- IMAGE: top view of the same part with a modifier that sets more walls, in the slicer preview. Left: Default (full modifier loop), with a closed wall loop at the modifier outline. Right: Tapered wall, with walls that end one by one along a gradual taper. -->
+A part with 2 walls and a modifier over its left end that sets 5 walls:
+
+- **Default (full modifier loop)**: a wall loop runs across the part at the edge of the modifier.
+
+  ![wall-thickness-transition-default](https://github.com/OrcaSlicer/OrcaSlicer_WIKI/blob/main/images/walls/wall-thickness-transition-default.png?raw=true)
+
+- **Tapered wall (no inner loops)**: the walls run on without a break, and the extra walls end one at a time.
+
+  ![wall-thickness-transition-tapered](https://github.com/OrcaSlicer/OrcaSlicer_WIKI/blob/main/images/walls/wall-thickness-transition-tapered.png?raw=true)
 
 > [!IMPORTANT]
 > NEW FEATURE: **Tapered wall thickness transition**
