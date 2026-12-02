@@ -251,16 +251,16 @@ When new features or upgrades are merged into the main branch, please add a note
 ```markdown
 > [!IMPORTANT]
 > NEW FEATURE: **Feature short description**  
-> Available in: [Nightly builds](https://github.com/OrcaSlicer/OrcaSlicer/releases/tag/nightly-builds) or Releases greater than **stable version number at merge time**.
+> Available in: [Nightly builds](https://github.com/OrcaSlicer/OrcaSlicer/releases/tag/nightly-builds).
 ```
 
 Example:
 
 > [!IMPORTANT]
 > NEW FEATURE: **Inverse Hole Direction**  
-> Available in: [Nightly builds](https://github.com/OrcaSlicer/OrcaSlicer/releases/tag/nightly-builds) or Releases greater than **2.4.0**.
+> Available in: [Nightly builds](https://github.com/OrcaSlicer/OrcaSlicer/releases/tag/nightly-builds).
 
-This notes should be removed after a new stable release is made that includes the new feature.
+Remove the note once a stable release includes the feature. A release can leave out features that are already in the nightly builds, so check that the release has the feature before you remove the note.
 
 ## Images
 

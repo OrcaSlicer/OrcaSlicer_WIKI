@@ -90,15 +90,15 @@ Use GitHub alert syntax rather than bold/quote improvisation:
 
 ### New-feature notes
 
-When documenting a feature that is only in nightly/newer builds, add:
+When documenting a feature that is only in nightly builds, add:
 
 ```markdown
 > [!IMPORTANT]
-> NEW FEATURE: **Feature short description**
-> Available in: [Nightly builds](https://github.com/OrcaSlicer/OrcaSlicer/releases/tag/nightly-builds) or Releases greater than **<stable version at merge time>**.
+> NEW FEATURE: **Feature short description**  
+> Available in: [Nightly builds](https://github.com/OrcaSlicer/OrcaSlicer/releases/tag/nightly-builds).
 ```
 
-Remove the note once a stable release that includes the feature ships.
+Remove the note once a stable release includes the feature. A release can leave out features that are already in the nightly builds, so check that the release has the feature before you remove the note.
 
 ## Code Blocks
 
