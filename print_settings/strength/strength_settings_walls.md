@@ -65,8 +65,8 @@ A part with 2 walls and a modifier over its left end that sets 5 walls:
   ![wall-thickness-transition-tapered](https://github.com/OrcaSlicer/OrcaSlicer_WIKI/blob/main/images/walls/wall-thickness-transition-tapered.png?raw=true)
 
 > [!IMPORTANT]
-> NEW FEATURE: **Tapered wall thickness transition**
-> Available in: [Nightly builds](https://github.com/OrcaSlicer/OrcaSlicer/releases/tag/nightly-builds) only, for now.
+> NEW FEATURE: **Tapered wall thickness transition**  
+> Available in: [Nightly builds](https://github.com/OrcaSlicer/OrcaSlicer/releases/tag/nightly-builds).
 
 Where to set it:
 
