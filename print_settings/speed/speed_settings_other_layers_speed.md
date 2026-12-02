@@ -40,7 +40,7 @@
 
 > [!IMPORTANT]
 > NEW FEATURE: **Volumetric speeds**  
-> Available in: [Nightly builds](https://github.com/OrcaSlicer/OrcaSlicer/releases/tag/nightly-builds) or Releases greater than **2.5.1**.
+> Available in: [Nightly builds](https://github.com/OrcaSlicer/OrcaSlicer/releases/tag/nightly-builds).
 
 When enabled, the speed in mm/s of each feature is hidden and replaced by a volumetric speed: the flow of plastic, in mm³/s, that every line of the feature prints at.
 

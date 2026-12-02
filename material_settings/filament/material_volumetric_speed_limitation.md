@@ -35,7 +35,7 @@ It is also the reference for [volumetric speeds](speed_settings_other_layers_spe
 
 > [!IMPORTANT]
 > NEW FEATURE: **Max external volumetric speed**  
-> Available in: [Nightly builds](https://github.com/OrcaSlicer/OrcaSlicer/releases/tag/nightly-builds) or Releases greater than **2.5.1**.
+> Available in: [Nightly builds](https://github.com/OrcaSlicer/OrcaSlicer/releases/tag/nightly-builds).
 
 A lower volumetric speed limit for the visible external features, on top of the [Max volumetric speed](#max-volumetric-speed). It applies to:
 
