@@ -49,6 +49,13 @@ You can set a higher temperature for the first layer to improve bed adhesion but
 Set the bed temperature for the selected material for First Layer and Other Layers for each Bed type if [Support multi bed types](printer_basic_information_printable_space#support-multi-bed-types) is enabled in printer settings.  
 Using a higher temperature for the first layer can help improve adhesion to the build surface but be cautious of potential deformations like [elephant foot](quality_settings_precision#elephant-foot-compensation).
 
+> [!IMPORTANT]
+> NEW FEATURE: **Bed temperature of 0 on printers other than Bambu Lab**  
+> Available in: [Nightly builds](https://github.com/OrcaSlicer/OrcaSlicer/releases/tag/nightly-builds).
+
+A bed temperature of `0` leaves the bed unheated: OrcaSlicer adds no bed heating command of its own, so the bed is heated only if your machine start G-code does it.  
+Filament presets also use `0` for a bed type the material is not suited to. When the Other layers temperature of the selected bed type is `0`, Bambu Lab printers refuse to slice the plate, and other printers with [Support multi bed types](printer_basic_information_printable_space#support-multi-bed-types) enabled show a warning.
+
 Bed temperature plays a crucial role in ensuring proper filament adhesion to the build surface, which directly impacts both print success and quality.  
 Most materials have a relatively broad optimal range for bed temperature (typically +/-5°C).  
 In general, following the manufacturer’s recommendations, maintaining a clean bed (free from oils or fingerprints), ensuring a stable [chamber temperature](#print-chamber-temperature), and having a properly leveled bed will produce reliable results.
