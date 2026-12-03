@@ -78,8 +78,16 @@ Requirements for Tapered wall:
 
 - The [wall generator](quality_settings_wall_generator) must be [Arachne](quality_settings_wall_generator#arachne). With Classic, the modifier uses Default (full modifier loop) and OrcaSlicer shows a warning.
 - It cannot be used with Spiral vase. OrcaSlicer shows an error.
-- The other wall settings of the modifier must match the settings of the part.
-- Don't turn on Only one wall on top surfaces in the modifier's own settings. A tapered-wall modifier keeps all its walls under top surfaces, so OrcaSlicer shows an error. If the setting comes from the process, the modifier ignores it.
+- It cannot be combined with [Alternate extra wall](#alternate-extra-wall) (with sparse infill) or Extra perimeters on overhangs, on the modifier or its part. With either on, the modifier uses Default (full modifier loop) and OrcaSlicer shows a warning.
+- The other wall settings of the modifier must match the settings of the part. Otherwise the modifier uses Default (full modifier loop) and OrcaSlicer shows a warning. Only one wall on top surfaces and One wall threshold may be different.
+
+Only one wall on top surfaces also applies to a tapered wall: the top surface gets one wall, and the taper continues on the layers below it.
+
+Limits of Tapered wall:
+
+- **Height ranges**: a height range cannot define a taper; only a mesh modifier can. If a modifier spans height ranges with different wall settings, it uses Default (full modifier loop) and OrcaSlicer shows a warning.
+    - Where a taper reaches a height range that its modifier is not in, it stops there without a warning if the wall count of the part is different or extra walls are on in that range.
+- **Negative volumes**: the walls around a hole or cut made by a negative volume keep the wall count of the part, also inside the modifier. The walls of the part around another modifier that has walls of its own do the same. OrcaSlicer shows a warning when either is within reach of a taper.
 
 ## Wall transition taper ratio
 
