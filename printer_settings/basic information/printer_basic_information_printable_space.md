@@ -9,6 +9,7 @@ Specify any excluded (unprintable) regions as a polygon so the arranger avoids t
     - [Settings](#settings)
     - [Texture](#texture)
     - [Model](#model)
+    - [From asset pack](#from-asset-pack)
 - [Excluded bed area](#excluded-bed-area)
 - [Toolhead collision volumes](#toolhead-collision-volumes)
     - [Volume format](#volume-format)
@@ -46,6 +47,10 @@ SVG or PNG texture image file to be used as a background for the print bed in th
 ### Model
 
 STL file defining the custom shape of the print bed.
+
+### From asset pack
+
+Next to each Load button, **From asset pack...** picks the texture or the model from an installed [resource printer asset](plugins_types#resource-printer-assets) pack. The preset then stores a portable reference, such as `orcacloud-asset/<plugin id>/bed.stl`, instead of a path on this computer, so the custom bed survives when the preset is shared or synced to another machine. A machine without the pack draws the vendor bed and shows an install notice; slicing is not blocked.
 
 ## Excluded bed area
 

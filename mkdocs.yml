@@ -311,6 +311,7 @@ nav:
       - "Lifecycle Events": developer_reference/plugin_development/api_reference/lifecycle_events.md
       - Pages: developer_reference/plugin_development/api_reference/pages.md
       - "Resource Texture": developer_reference/plugin_development/api_reference/resource_texture.md
+      - "Resource Printer Asset": developer_reference/plugin_development/api_reference/resource_printer_asset.md
       - "Slicing Pipeline": developer_reference/plugin_development/api_reference/slicing.md
     - "Plugin Audit Hook": developer_reference/plugin_development/plugin_audit_hook.md
   - "Placeholders and Expressions": developer_reference/built_in_placeholders_variables.md
