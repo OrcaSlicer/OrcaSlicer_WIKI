@@ -91,7 +91,7 @@ There are two broad layers:
 | `PythonInterpreter` | **Singleton RAII wrapper around embedded CPython.** Init/finalize, GIL handoff, `sys.path`, module loading, and installing the audit hook + stderr-to-log redirect. |
 | `PythonPluginBridge` | Defines the embedded **`orca` module**, the `@orca.plugin` decorator + `orca.base` package class + `register_capability` entry, and captures/instantiates the package and the capability classes it registers. |
 | `PyPluginTrampoline` | The pybind11 override base at the **C++ to Python boundary**: logs Python tracebacks and opens the per-call audit scope. |
-| `pluginTypes/*` | Per-type C++ capability bases + trampolines (`SlicingPipelinePluginCapability`, `ScriptPluginCapability`, `PrinterAgentPluginCapability`) that define each type's entry method and dispatch. |
+| `pluginTypes/*` | Per-type C++ capability bases + trampolines (`SlicingPipelinePluginCapability`, `ScriptPluginCapability`, `PrinterAgentPluginCapability`, `ResourcePrinterAssetPluginCapability`) that define each type's entry method and dispatch. |
 | `PluginAuditManager` | **Singleton CPython audit hook**: categorizes filesystem/network/process events, prompts the user, and persists granted permissions per plugin. See the audit doc. |
 
 ## Plugin Packaging and Discovery
@@ -258,9 +258,17 @@ Each entry is a single string with three `;`-separated fields:
   user-edited field. Fields that hold a capability name are flagged `support_plugin`; on
   save the array is **pruned** to only the references still used by such a field, so stale
   entries drop out.
+- A **printer preset has its own manifest key, `printer_plugins`**, because the full print config
+  applies the printer preset last: a shared key would replace the process preset's manifest.
+  `ConfigBase::plugin_manifest_key()` is the single definition of that rule. A child preset saved
+  as a diff against its parent derives its manifest from its whole resolved config, so references
+  inherited from the parent stay listed. A printer preset written before `printer_plugins`
+  existed keeps its references under `plugins`; loading moves them into `printer_plugins`,
+  merged with the parent's manifest.
 - Parsing/serialization lives in `Config.cpp` (`parse_capability_ref` ->
   `PluginCapabilityRef{ name, capability_name, uuid }`); the `plugins` option is defined in
-  `PrintConfig.cpp` and is tracked on **process, printer, and filament** presets. See
+  `PrintConfig.cpp`. It is tracked on **process and filament** presets; a printer preset tracks
+  `printer_plugins`, and a full config keeps the combined manifest in `plugins`. See
   `tests/libslic3r/test_config.cpp` and
   `tests/slic3rutils/test_plugin_capability_identifier.cpp`.
 
@@ -287,6 +295,11 @@ reference (or change the setting that pulls it in). References are sorted into f
 The bucketing lives in `PluginResolver` (`get_missing_cloud_plugins`, `get_missing_local_plugins`,
 `get_inactive_plugins`, `get_broken_plugins`); the notifications and the slice block are driven
 from `Plater.cpp` (`refresh_missing_plugin_block`).
+
+> [!NOTE]
+> A reference from a **printer preset** (a printer agent, or a printer asset pack) is reported in
+the same way but never blocks slicing: it does not change the sliced result. `has_blocking_plugins()`
+returns true only for the process and filament presets.
 
 ## The Plugins Dialog
 

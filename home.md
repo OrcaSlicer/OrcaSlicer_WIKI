@@ -317,6 +317,7 @@ See the [all releases](releases_index) overview, or jump straight to a version:
         - [Lifecycle Events](lifecycle_events)
         - [Pages](pages)
         - [Resource Texture](resource_texture)
+        - [Resource Printer Asset](resource_printer_asset)
         - [Slicing Pipeline](slicing)
     - [Plugin Audit Hook](plugin_audit_hook)
 - [Placeholders and Expressions](built_in_placeholders_variables)

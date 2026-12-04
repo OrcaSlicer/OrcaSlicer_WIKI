@@ -50,6 +50,18 @@ These plugins install as wheels (`.whl`) only, because a pack ships image files 
 
 Enabling, disabling, or uninstalling a pack adds or removes its textures, and the change shows up without a restart. A project that has already used a pack texture keeps working, because it stores its own copy of the image.
 
+## Resource Printer Assets
+
+Resource printer asset plugins contribute a pack of **bed models** (`.stl`) and **bed textures** (`.png`, `.svg`) for the 3D view. Each plugin provides one pack, and the pack's name is how it appears in the app.
+
+In **Printer settings** > **Basic information** > **Printable space** > **Bed Shape**, the texture and the model each get a **From asset pack...** button next to **Load**. The button lists the files of every installed pack: `.png` and `.svg` for the texture, `.stl` for the model.
+
+The printer preset stores a reference to the file, such as `orcacloud-asset/<plugin id>/bed.stl`, not a path on your disk. A preset shared with another person, or synced through Orca Cloud, keeps its custom bed: the other machine resolves the reference to its own copy of the pack.
+
+When a preset names a pack this machine does not have, OrcaSlicer shows a notification with **Install Plugins** or **Activate Now**. This notice does not block slicing, and the vendor bed is drawn until the pack is installed.
+
+These plugins install as wheels (`.whl`) only, because a pack ships STL, PNG or SVG files alongside its code.
+
 ## Plugin Configuration
 
 Select a plugin, open the **Config** tab, and select one of its capabilities. Edit the JSON
