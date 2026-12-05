@@ -302,6 +302,8 @@ See the [all releases](releases_index) overview, or jump straight to a version:
 - [Localization and translation guide](localization_guide)
     - [Glossary](localization_glossary)
 - [How to create profiles](how_to_create_profiles)
+- [Testing an OPCP printer with OrcaSlicer](opcp_printer_testing)
+    - [Printer communication log](printer_communication_log)
 - [How to contribute to the wiki](how_to_wiki)
 - [Preset, PresetBundle and PresetCollection](preset_and_bundle)
 - [Plater, Sidebar, Tab, ComboBox](plater_sidebar_tab_combobox)
