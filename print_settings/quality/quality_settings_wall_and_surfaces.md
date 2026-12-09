@@ -119,14 +119,19 @@ Other flow ratios, such as ratios for the first layer (does not affect brims and
 
 ## Only one wall
 
-[Mode](option_mode): `Simple` (`Advanced` for `only_one_wall_bottom`).  
-[Variables](built_in_placeholders_variables): `only_one_wall_first_layer`, `only_one_wall_bottom`, `only_one_wall_top`.  
+[Modes](option_mode):  
+`Simple` [Variables](built_in_placeholders_variables): `only_one_wall_first_layer`, `only_one_wall_top`.  
+`Advanced` [Variable](built_in_placeholders_variables): `only_one_wall_bottom`.  
 [Type](option_type#boolean): `Boolean`.  
 [CLI Example](cli_mode#setting-overrides): `--only-one-wall-first-layer=1` (same pattern for the other variables above).  
 Use only one wall on flat surfaces, to give more space to the [top infill pattern](strength_settings_top_bottom_shells#surface-pattern).
 Especially useful in small features, like letters, where the top surface is very small and [concentric pattern](strength_settings_patterns#concentric) from walls would not cover it properly.
 
 ![only-one-wall](https://github.com/OrcaSlicer/OrcaSlicer_WIKI/blob/main/images/Wall-Order/only-one-wall.gif?raw=true)
+
+> [!IMPORTANT]
+> NEW FEATURE: **Only one wall on bottom surfaces**  
+> Available in: [Nightly builds](https://github.com/OrcaSlicer/OrcaSlicer/releases/tag/nightly-builds).
 
 *Only one wall on bottom surfaces* does the same for the bottom surfaces above the first layer, giving the space to the [bottom surface pattern](strength_settings_top_bottom_shells#surface-pattern): the underside of a part or a ledge printed on [supports](support_settings_support), such as parts stacked with support interfaces between them. Enable *Only one wall on first layer* as well for the first layer.  
 The walls are generated before the supports, so overhangs and bridges printed without supports lose their inner walls too. Overhanging slopes keep them: the strip each of their layers steps out by is narrower than the [threshold](#threshold).
