@@ -119,8 +119,8 @@ Other flow ratios, such as ratios for the first layer (does not affect brims and
 
 ## Only one wall
 
-[Mode](option_mode): `Simple`.  
-[Variables](built_in_placeholders_variables): `only_one_wall_first_layer`, `only_one_wall_top`.  
+[Mode](option_mode): `Simple` (`Advanced` for `only_one_wall_bottom`).  
+[Variables](built_in_placeholders_variables): `only_one_wall_first_layer`, `only_one_wall_bottom`, `only_one_wall_top`.  
 [Type](option_type#boolean): `Boolean`.  
 [CLI Example](cli_mode#setting-overrides): `--only-one-wall-first-layer=1` (same pattern for the other variables above).  
 Use only one wall on flat surfaces, to give more space to the [top infill pattern](strength_settings_top_bottom_shells#surface-pattern).
@@ -128,7 +128,10 @@ Especially useful in small features, like letters, where the top surface is very
 
 ![only-one-wall](https://github.com/OrcaSlicer/OrcaSlicer_WIKI/blob/main/images/Wall-Order/only-one-wall.gif?raw=true)
 
-Each option needs the shell it acts on, so they are only available when the matching [Shell Layers](strength_settings_top_bottom_shells#shell-layers) is greater than 0: without a top shell there is no top surface for the top option to act on, and the same applies to the first layer and the bottom shell.
+*Only one wall on bottom surfaces* does the same for the bottom surfaces above the first layer, giving the space to the [bottom surface pattern](strength_settings_top_bottom_shells#surface-pattern): the underside of a part or a ledge printed on [supports](support_settings_support), such as parts stacked with support interfaces between them. Enable *Only one wall on first layer* as well for the first layer.  
+The walls are generated before the supports, so overhangs and bridges printed without supports lose their inner walls too. Overhanging slopes keep them: the strip each of their layers steps out by is narrower than the [threshold](#threshold).
+
+Each option needs the shell it acts on, so they are only available when the matching [Shell Layers](strength_settings_top_bottom_shells#shell-layers) is greater than 0: without a top shell there is no top surface for the top option to act on, and the same applies to the bottom options and the bottom shell.
 
 > [!TIP]
 > See [Surface Expansion and Only One Wall](strength_settings_top_bottom_shells#surface-expansion-and-only-one-wall) for how the inner walls are handled over an expanded top surface when using more than one wall.
@@ -140,6 +143,7 @@ Each option needs the shell it acts on, so they are only available when the matc
 [Type](option_type#integer-float-percentage): `Float or Percentage`.  
 [CLI Example](cli_mode#setting-overrides): `--min-width-top-surface=20%`.  
 If a top surface has to be printed and it's partially covered by another layer, it won't be considered as a top layer where its width is below this value. This can be useful to keep *Only one wall on top surfaces* from triggering on surfaces that should be covered only by walls.  
+*Only one wall on bottom surfaces* uses the same threshold for the bottom surfaces, which keeps the walls of overhanging slopes.  
 This value can be in mm or a % of the inner wall line width.
 
 ![only-one-wall-threshold](https://github.com/OrcaSlicer/OrcaSlicer_WIKI/blob/main/images/Wall-Order/only-one-wall-threshold.png?raw=true)
