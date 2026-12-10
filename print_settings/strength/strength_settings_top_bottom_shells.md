@@ -109,7 +109,7 @@ The surface patterns are:
 ## Surface Expansion
 
 [Mode](option_mode): `Advanced`.  
-[Variable](built_in_placeholders_variables): `top_surface_expansion`.  
+[Variables](built_in_placeholders_variables): `top_surface_expansion`, `bottom_surface_expansion`.  
 [Type](option_type#integer-float-percentage): `Float`.  
 [CLI Example](cli_mode#setting-overrides): `--top-surface-expansion=1`.  
 
@@ -132,23 +132,30 @@ The expansion is applied to the original top surface, before any other processin
 > [!NOTE]
 > Surface expansion needs a top solid surface to grow. It does nothing when [Shell Layers](#shell-layers) is `0` (the top surfaces are then treated as internal) or when [Surface Density](#surface-density) is `0%` (the top surface is left unfilled).
 
+> [!IMPORTANT]
+> NEW FEATURE: **Bottom surface expansion**  
+> Available in: [Nightly builds](https://github.com/OrcaSlicer/OrcaSlicer/releases/tag/nightly-builds).
+
+**Bottom surface expansion** does the same for the bottom surfaces above the first layer, bridges included. It grows them over the part they rest on, such as the posts under a plate or the block under a ledge, so the bottom or bridge infill runs across that part as one continuous layer anchored on it, instead of stopping at its edge.  
+A bottom surface never grows into a top surface, and the strip each layer of an overhanging slope steps out by, narrower than two infill lines, is not grown. It needs bottom [Shell Layers](#shell-layers) above `0`.
+
 ### Surface Expansion Margin
 
 [Mode](option_mode): `Advanced`.  
-[Variable](built_in_placeholders_variables): `top_surface_expansion_margin`.  
+[Variables](built_in_placeholders_variables): `top_surface_expansion_margin`, `bottom_surface_expansion_margin`.  
 [Type](option_type#integer-float-percentage): `Float`.  
 [CLI Example](cli_mode#setting-overrides): `--top-surface-expansion-margin=1`.  
 Using [Surface Expansion](#surface-expansion) may cause a surface that did not previously touch the model's outer walls to now reach them, which can create contraction marks (such as a hull line) on the outer walls.  
 Adding a margin (in mm) keeps the expansion away from the walls where possible, so no hull line is created. The example below uses a 5 mm expansion with a 2 mm margin — compare it with the 5 mm expansion above, which reaches the walls.
 
-The margin is the real clearance left between the expanded top surface and the walls, so it is measured from the band the walls occupy. When [Only one wall](quality_settings_wall_and_surfaces#only-one-wall) on top surfaces is enabled, that band is a single wall, since that is all that remains over a top surface.
+The margin is the real clearance left between the expanded top surface and the walls, so it is measured from the band the walls occupy. When [Only one wall](quality_settings_wall_and_surfaces#only-one-wall) on top surfaces is enabled, that band is a single wall, since that is all that remains over a top surface. The bottom margin works the same way, with *Only one wall on bottom surfaces*.
 
 ![surface_expansion_margin](https://github.com/OrcaSlicer/OrcaSlicer_WIKI/blob/main/images/top-bottom-shells/surface_expansion_margin.png?raw=true)
 
 ### Surface Expansion Direction
 
 [Mode](option_mode): `Advanced`.  
-[Variable](built_in_placeholders_variables): `top_surface_expansion_direction`.  
+[Variables](built_in_placeholders_variables): `top_surface_expansion_direction`, `bottom_surface_expansion_direction`.  
 [Type](option_type#choice): `Choice`.  
 [Options](option_type#choice): `inward_and_outward, inward, outward`.  
 [CLI Example](cli_mode#setting-overrides): `--top-surface-expansion-direction=inward_and_outward`.  
@@ -160,6 +167,8 @@ Direction in which the [Surface Expansion](#surface-expansion) grows:
   ![surface_expansion_direction_outward](https://github.com/OrcaSlicer/OrcaSlicer_WIKI/blob/main/images/top-bottom-shells/surface_expansion_direction_outward.png?raw=true)
 - **Inward and Outward:** does both. This is the default.
   ![surface_expansion_direction_inward_and_outward](https://github.com/OrcaSlicer/OrcaSlicer_WIKI/blob/main/images/top-bottom-shells/surface_expansion_direction_inward_and_outward.png?raw=true)
+
+For the bottom surface expansion, **Inward** grows into the holes left by the parts a bottom surface rests on, such as posts under a plate, and **Outward** grows the edge of the surface further over the part it rests on.
 
 ### Surface Expansion and Only One Wall
 
