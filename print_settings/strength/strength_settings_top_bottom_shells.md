@@ -16,6 +16,7 @@ Controls how the top and bottom solid layers (shells) are generated.
     - [Surface Expansion and Only One Wall](#surface-expansion-and-only-one-wall)
 - [Center Surface Pattern On](#center-surface-pattern-on)
 - [Fill Order](#fill-order)
+- [Global Fill](#global-fill)
 
 ## Shell Layers
 
@@ -81,7 +82,7 @@ A value of 25-30% is a good starting point. The percentage value is approximatel
 [Mode](option_mode): `Simple`.  
 [Variables](built_in_placeholders_variables): `top_surface_pattern`, `bottom_surface_pattern`.  
 [Type](option_type#choice): `Choice`.  
-[Options](option_type#choice): `monotonic, monotonicline, rectilinear, alignedrectilinear, concentric, spiralinset, hilbertcurve, archimedeanchords, octagramspiral`.  
+[Options](option_type#choice): `monotonic, monotonicline, rectilinear, alignedrectilinear, concentric, contourconcentric, spiralinset, hilbertcurve, archimedeanchords, octagramspiral`.  
 [CLI Example](cli_mode#setting-overrides): `--top-surface-pattern=monotonic` (same pattern for the other variables above).  
 This setting controls the pattern of the surfaces.  
 If [Shell Layers](#shell-layers) is greater than 1, the surface pattern will be applied to the outermost shell layer only and the rest will use [Internal Solid Infill Pattern](strength_settings_infill#internal-solid-infill).
@@ -92,6 +93,7 @@ If [Shell Layers](#shell-layers) is greater than 1, the surface pattern will be 
 The surface patterns are:
 
 - **[Concentric](strength_settings_patterns#concentric)**
+- **[Contour Concentric](strength_settings_patterns#contour-concentric)**
 - **[Rectilinear](strength_settings_patterns#rectilinear)**
 - **[Monotonic](strength_settings_patterns#monotonic)**
 - **[Monotonic line](strength_settings_patterns#monotonic-line)**: usually recommended for top surfaces.
@@ -211,10 +213,51 @@ By default these patterns are centered individually on each surface, which does 
 [Options](option_type#choice): `default, outward, inward`.  
 [CLI Example](cli_mode#setting-overrides): `--top-surface-fill-order=default` (same pattern for the other variables above).  
 
-Direction in which the top and bottom surfaces are filled when using a center-based pattern ([Concentric](strength_settings_patterns#concentric), [Spiral Inset](strength_settings_patterns#spiral-inset), [Archimedean Chords](strength_settings_patterns#archimedean-chords), [Octagram Spiral](strength_settings_patterns#octagram-spiral)). The spirals/rings are then deposited consistently inward or outward instead of following the default shortest path.
+Direction in which the top and bottom surfaces are filled when using a center-based pattern ([Concentric](strength_settings_patterns#concentric), [Contour Concentric](strength_settings_patterns#contour-concentric), [Spiral Inset](strength_settings_patterns#spiral-inset), [Archimedean Chords](strength_settings_patterns#archimedean-chords), [Octagram Spiral](strength_settings_patterns#octagram-spiral)). The spirals/rings are then deposited consistently inward or outward instead of following the default shortest path.
 
 ![fill-order](https://github.com/OrcaSlicer/OrcaSlicer_WIKI/blob/main/images/directions/fill-order.jpg?raw=true)
 
 - **Default:** uses shortest-path ordering, which may run in either direction.
 - **Outward:** starts at the center of the surface, so any excess material is pushed towards the edge where it is least visible. Preferred for **top** surfaces, as it hides small imperfections better.
 - **Inward:** starts at the edge and ends with the tight curves at the center. Preferred for **bottom** surfaces, as starting each surface with the wider outer curves improves first layer adhesion on build plates where the tight curves at the center may not stick.
+
+## Global Fill
+
+[Mode](option_mode): `Advanced`.  
+[Variables](built_in_placeholders_variables): `top_surface_global_fill`, `bottom_surface_global_fill`.  
+[Type](option_type#boolean): `Boolean`.  
+[CLI Example](cli_mode#setting-overrides): `--top-surface-global-fill=1` (same pattern for the other variables above).  
+
+> [!IMPORTANT]
+> NEW FEATURE: **Global fill**  
+> Available in: [Nightly builds](https://github.com/OrcaSlicer/OrcaSlicer/releases/tag/nightly-builds).
+
+Fills each surface in a single sweep across its holes, instead of filling the areas around the holes one after the other.
+
+Normally, a hole splits a surface into areas: the nozzle fills one side of the hole, then goes back for the other. A visible line can remain where two areas meet. With global fill, the nozzle moves from one end of the surface to the other and travels over the holes, so there are no areas to join.
+
+Top and bottom surfaces each have their own checkbox. It is available for these patterns:
+
+| Pattern | Global fill off | Global fill on |
+|---|---|---|
+| **[Monotonic line](strength_settings_patterns#monotonic-line)**<br>One sweep across the holes. | ![global_fill_monotonic_line_off](https://github.com/OrcaSlicer/OrcaSlicer_WIKI/blob/main/images/top-bottom-shells/global_fill_monotonic_line_off.png?raw=true) | ![global_fill_monotonic_line_on](https://github.com/OrcaSlicer/OrcaSlicer_WIKI/blob/main/images/top-bottom-shells/global_fill_monotonic_line_on.png?raw=true) |
+| **[Rectilinear](strength_settings_patterns#rectilinear)**<br>One sweep across the holes, with the turns along the walls still joined. | ![global_fill_rectilinear_off](https://github.com/OrcaSlicer/OrcaSlicer_WIKI/blob/main/images/top-bottom-shells/global_fill_rectilinear_off.png?raw=true) | ![global_fill_rectilinear_on](https://github.com/OrcaSlicer/OrcaSlicer_WIKI/blob/main/images/top-bottom-shells/global_fill_rectilinear_on.png?raw=true) |
+| **[Aligned Rectilinear](strength_settings_patterns#aligned-rectilinear)**<br>One sweep across the holes, with the turns along the walls still joined. | ![global_fill_aligned_rectilinear_off](https://github.com/OrcaSlicer/OrcaSlicer_WIKI/blob/main/images/top-bottom-shells/global_fill_aligned_rectilinear_off.png?raw=true) | ![global_fill_aligned_rectilinear_on](https://github.com/OrcaSlicer/OrcaSlicer_WIKI/blob/main/images/top-bottom-shells/global_fill_aligned_rectilinear_on.png?raw=true) |
+| **[Contour Concentric](strength_settings_patterns#contour-concentric)**<br>Ring by ring, from the edge to the center. | ![global_fill_contour_concentric_off](https://github.com/OrcaSlicer/OrcaSlicer_WIKI/blob/main/images/top-bottom-shells/global_fill_contour_concentric_off.png?raw=true) | ![global_fill_contour_concentric_on](https://github.com/OrcaSlicer/OrcaSlicer_WIKI/blob/main/images/top-bottom-shells/global_fill_contour_concentric_on.png?raw=true) |
+| **[Archimedean Chords](strength_settings_patterns#archimedean-chords)**<br>Along the spiral, from the center outwards. | ![global_fill_archimedean_chords_off](https://github.com/OrcaSlicer/OrcaSlicer_WIKI/blob/main/images/top-bottom-shells/global_fill_archimedean_chords_off.png?raw=true) | ![global_fill_archimedean_chords_on](https://github.com/OrcaSlicer/OrcaSlicer_WIKI/blob/main/images/top-bottom-shells/global_fill_archimedean_chords_on.png?raw=true) |
+| **[Octagram Spiral](strength_settings_patterns#octagram-spiral)**<br>Along the spiral, from the center outwards. | ![global_fill_octagram_spiral_off](https://github.com/OrcaSlicer/OrcaSlicer_WIKI/blob/main/images/top-bottom-shells/global_fill_octagram_spiral_off.png?raw=true) | ![global_fill_octagram_spiral_on](https://github.com/OrcaSlicer/OrcaSlicer_WIKI/blob/main/images/top-bottom-shells/global_fill_octagram_spiral_on.png?raw=true) |
+
+The pictures show a top surface partly printed, with the travels in blue.
+
+With Contour Concentric, Archimedean Chords and Octagram Spiral, the **Outward** and **Inward** [Fill Orders](#fill-order) already print this way. The checkbox only shows with the **Default** order.
+
+- Printing takes a little longer, as the nozzle travels more. The more and larger the holes, the longer it takes.
+- Surfaces that don't touch each other are still filled one at a time.
+- Slicing a surface with many holes takes longer with [Avoid crossing walls](quality_settings_wall_and_surfaces#avoid-crossing-walls) enabled.
+
+> [!TIP]
+> Enable [Print infill first](quality_settings_wall_and_surfaces#print-infill-first) together with global fill to avoid marks on the walls. The nozzle passes over the walls of a hole each time it travels across it, and if they are already printed, it can drag or ooze on them. With the infill first, the walls are printed after the surface.  
+> The first layer always prints its walls first, so this doesn't help the bottom surface on the build plate. Printing the infill first can also affect the outer walls: see [Print infill first](quality_settings_wall_and_surfaces#print-infill-first) for how to limit it.
+
+> [!NOTE]
+> A Bambu Studio project that uses the *Global monotonic line* pattern opens as Monotonic line with global fill.

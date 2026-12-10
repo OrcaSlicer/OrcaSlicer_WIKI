@@ -24,6 +24,7 @@ tpmsd,TPMS-D,sparse,0,1,0,6,6
 tpmsfk,TPMS-FK,sparse,0,1,0,5,5
 gyroid,Gyroid,sparse,0,1,0,6,6
 concentric,Concentric,sparse,1,1,0,2,4
+contourconcentric,Contour Concentric,solid,1,0,0,2,4
 spiralinset,Spiral Inset,solid,1,0,0,2,4
 hilbertcurve,Hilbert Curve,sparse,1,1,0,2,4
 archimedeanchords,Archimedean Chords,sparse,1,1,0,2,4

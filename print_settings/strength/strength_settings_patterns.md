@@ -854,6 +854,42 @@ Fills the area with progressively smaller versions of the outer contour, creatin
 
 ![infill-top-concentric](https://github.com/OrcaSlicer/OrcaSlicer_WIKI/blob/main/images/fill/infill-top-concentric.png?raw=true)
 
+## Contour Concentric
+
+> [!IMPORTANT]
+> NEW FEATURE: **Contour Concentric**  
+> Available in: [Nightly builds](https://github.com/OrcaSlicer/OrcaSlicer/releases/tag/nightly-builds).
+
+Version of [Concentric](#concentric) that follows only the outer contour of the surface. Its loops keep the shape of the outside: they stop at a hole and continue on its other side, instead of bending around it.  
+On a surface without holes, it prints the same as Concentric.
+
+On top and bottom surfaces, the order of the loops is set by [Fill Order](strength_settings_top_bottom_shells#fill-order) and [Global Fill](strength_settings_top_bottom_shells#global-fill).
+
+> [!NOTE]
+> Where the edge of a hole runs parallel to the loops, a gap narrower than one line can remain. [Apply gap fill](strength_settings_infill#apply-gap-fill) closes it.
+
+- **Strength**
+    - **Horizontal (X-Y):** Low ![level-to-better-2](https://github.com/OrcaSlicer/OrcaSlicer_WIKI/blob/main/images/misc/level-to-better-2.svg?raw=true)
+    - **Vertical (Z):** Normal ![level-to-better-4](https://github.com/OrcaSlicer/OrcaSlicer_WIKI/blob/main/images/misc/level-to-better-4.svg?raw=true)
+- **Density Calculation:** Same as [Concentric](#concentric).
+    - **Material Usage:** Normal ![level-to-worse-4](https://github.com/OrcaSlicer/OrcaSlicer_WIKI/blob/main/images/misc/level-to-worse-4.svg?raw=true)
+    - **Print Time:** Normal-Low ![level-to-worse-3](https://github.com/OrcaSlicer/OrcaSlicer_WIKI/blob/main/images/misc/level-to-worse-3.svg?raw=true)
+        - **Material/Time (Higher better):** Normal ![level-to-better-4](https://github.com/OrcaSlicer/OrcaSlicer_WIKI/blob/main/images/misc/level-to-better-4.svg?raw=true)
+        - **Layer time Variability:** None
+    - **Slicing Time:** Normal-Low ![level-to-worse-3](https://github.com/OrcaSlicer/OrcaSlicer_WIKI/blob/main/images/misc/level-to-worse-3.svg?raw=true)
+    - **G-code Size:** Normal ![level-to-worse-4](https://github.com/OrcaSlicer/OrcaSlicer_WIKI/blob/main/images/misc/level-to-worse-4.svg?raw=true)
+- **Extra:**
+    - **[Multiline](strength_settings_infill#fill-multiline):** N/A
+    - **[Symmetric infill Y axis](strength_settings_infill#symmetric-infill-y-axis):** N/A
+    - **[Smooth Factor](strength_settings_infill#sparse-infill-smooth-factor):** N/A
+- **Applies to:**
+    - **[Solid Infill](strength_settings_infill#internal-solid-infill)**
+    - **[Surface](strength_settings_top_bottom_shells)**
+
+| [Concentric](#concentric) | Contour Concentric |
+|---|---|
+| ![infill-top-concentric-holes](https://github.com/OrcaSlicer/OrcaSlicer_WIKI/blob/main/images/fill/infill-top-concentric-holes.png?raw=true) | ![infill-top-contour-concentric](https://github.com/OrcaSlicer/OrcaSlicer_WIKI/blob/main/images/fill/infill-top-contour-concentric.png?raw=true) |
+
 ## Spiral Inset
 
 Version of [Concentric](#concentric) that joins its loops into one continuous spiral: each loop is cut short and runs straight into the next loop inside it, instead of being printed as a separate closed loop.

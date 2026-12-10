@@ -312,7 +312,7 @@ With the [Line](strength_settings_patterns#line) pattern both settings are disab
 [Mode](option_mode): `Simple`.  
 [Variable](built_in_placeholders_variables): `internal_solid_infill_pattern`.  
 [Type](option_type#choice): `Choice`.  
-[Options](option_type#choice): `monotonic, monotonicline, rectilinear, alignedrectilinear, concentric, spiralinset, hilbertcurve, archimedeanchords, octagramspiral`.  
+[Options](option_type#choice): `monotonic, monotonicline, rectilinear, alignedrectilinear, concentric, contourconcentric, spiralinset, hilbertcurve, archimedeanchords, octagramspiral`.  
 [CLI Example](cli_mode#setting-overrides): `--internal-solid-infill-pattern=monotonic`.  
 Line pattern of internal solid infill. If [Detect narrow internal solid infill](strength_settings_advanced#detect-narrow-internal-solid-infill) is enabled, the [Concentric pattern](strength_settings_patterns#concentric) will be used for small areas.
 
