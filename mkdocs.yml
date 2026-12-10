@@ -296,6 +296,8 @@ nav:
   - "Localization and translation guide": developer_reference/localization_guide.md
   - "Translation Glossary": developer_reference/localization_glossary.md
   - "Guide: Develop Profiles for OrcaSlicer": developer_reference/how_to_create_profiles.md
+  - "Testing an OPCP Printer with OrcaSlicer": developer_reference/opcp_printer_testing.md
+  - "Printer Communication Log": developer_reference/printer_communication_log.md
   - "How to Contribute to the Wiki": developer_reference/how_to_wiki.md
   - "Preset and Bundle": developer_reference/preset_and_bundle.md
   - "Application Structure Overview": developer_reference/plater_sidebar_tab_combobox.md
