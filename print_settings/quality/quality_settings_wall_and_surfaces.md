@@ -241,8 +241,13 @@ An empty model is valid and applies no compensation.
 > NEW FEATURE: **Flow Compensation Model editor**  
 > Available in: [Nightly builds](https://github.com/OrcaSlicer/OrcaSlicer/releases/tag/nightly-builds).
 
-Click **Set...** next to *Flow Compensation Model* to open the editor. The button is available when *Small area flow compensation* is enabled.  
+Click **Set ...** next to *Flow Compensation Model* to open the editor. The button is available when *Small area flow compensation* is enabled.
+
+![flow-compensation-model-set](https://github.com/OrcaSlicer/OrcaSlicer_WIKI/blob/main/images/Wall-Order/flow-compensation-model-set.png?raw=true)
+
 The editor shows the points on a graph and in a table, and draws the same curve the slicer applies. Changes are saved to the preset only when you close the editor with **OK**. **Cancel**, `Esc` and the window's close button discard them; while a table cell is being edited, the first `Esc` cancels only that edit.
+
+![flow-compensation-model-editor](https://github.com/OrcaSlicer/OrcaSlicer_WIKI/blob/main/images/Wall-Order/flow-compensation-model-editor.png?raw=true)
 
 #### Editing points
 
@@ -251,8 +256,11 @@ The editor shows the points on a graph and in a table, and draws the same curve 
 - **Remove point** deletes the selected point.
 - **Reset to defaults** restores the default model.
 
-A point that breaks one of the rules is reported below the graph with its table row. **OK** and **Export CSV** stay disabled until it is corrected, and the graph shows no curve meanwhile.  
-**Add point** and **Import CSV** accept up to 50 points. A saved model with more points still opens, and can be edited and exported.
+A point that breaks one of the rules is reported below the graph with its table row. **OK**, **Export CSV** and **Add point** stay disabled until it is corrected, and the graph shows no curve meanwhile.
+
+![flow-compensation-model-editor-error](https://github.com/OrcaSlicer/OrcaSlicer_WIKI/blob/main/images/Wall-Order/flow-compensation-model-editor-error.png?raw=true)
+
+**Add point** and **Import CSV** accept up to 50 points, and **Add point** is also disabled when no gap has room for a new point. A saved model with more points still opens, and can be edited and exported.
 
 #### Navigating the graph
 
