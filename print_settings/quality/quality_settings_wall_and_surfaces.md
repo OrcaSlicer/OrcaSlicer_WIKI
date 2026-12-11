@@ -14,6 +14,9 @@
     - [Max detour length](#max-detour-length)
 - [Small area flow compensation](#small-area-flow-compensation)
     - [Flow Compensation Model](#flow-compensation-model)
+        - [Editing points](#editing-points)
+        - [Navigating the graph](#navigating-the-graph)
+        - [Import, export and paste](#import-export-and-paste)
 
 ## Walls printing order
 
@@ -210,7 +213,7 @@ For values between the listed points, the flow follows a smooth curve through th
 
 ![flow-compensation-model-graph](https://github.com/OrcaSlicer/OrcaSlicer_WIKI/blob/main/images/Wall-Order/flow-compensation-model-graph.png?raw=true)
 
-For example, for the following model:
+The default model has the following points:
 
 | Extrusion Length | Flow Correction Factor |
 |------------------|------------------------|
@@ -225,7 +228,74 @@ For example, for the following model:
 | 5                | 0.952                  |
 | 10               | 1                      |
 
-You should write it as:
+The points must follow these rules:
+
+- The model has at least two points.
+- The first Extrusion Length is 0.
+- The last Flow Correction Factor is 1.
+- Both the Extrusion Lengths and the Flow Correction Factors strictly increase from one point to the next.
+
+An empty model is valid and applies no compensation.
+
+> [!IMPORTANT]
+> NEW FEATURE: **Flow Compensation Model editor**  
+> Available in: [Nightly builds](https://github.com/OrcaSlicer/OrcaSlicer/releases/tag/nightly-builds).
+
+Click **Set ...** next to *Flow Compensation Model* to open the editor. The button is available when *Small area flow compensation* is enabled.
+
+![flow-compensation-model-set](https://github.com/OrcaSlicer/OrcaSlicer_WIKI/blob/main/images/Wall-Order/flow-compensation-model-set.png?raw=true)
+
+The editor shows the points on a graph and in a table, and draws the same curve the slicer applies. Changes are saved to the preset only when you close the editor with **OK**. **Cancel**, `Esc` and the window's close button discard them; while a table cell is being edited, the first `Esc` cancels only that edit.
+
+![flow-compensation-model-editor](https://github.com/OrcaSlicer/OrcaSlicer_WIKI/blob/main/images/Wall-Order/flow-compensation-model-editor.png?raw=true)
+
+#### Editing points
+
+- Drag a point on the graph, or type its values in the table. The graph and the table select the same point. A decimal comma typed in the table is saved as a point.
+- **Add point** inserts a point in the middle of the gap after the selected point, or in the nearest gap with room for it. In an empty table it inserts a minimal valid curve.
+- **Remove point** deletes the selected point.
+- **Reset to defaults** restores the default model.
+
+A point that breaks one of the rules is reported below the graph with its table row. **OK**, **Export CSV** and **Add point** stay disabled until it is corrected, and the graph shows no curve meanwhile.
+
+![flow-compensation-model-editor-error](https://github.com/OrcaSlicer/OrcaSlicer_WIKI/blob/main/images/Wall-Order/flow-compensation-model-editor-error.png?raw=true)
+
+**Add point** and **Import CSV** accept up to 50 points, and **Add point** is also disabled when no gap has room for a new point. A saved model with more points still opens, and can be edited and exported.
+
+#### Navigating the graph
+
+Moving and zooming the graph changes only the visible range, never the points.
+
+| Input | Action |
+| --- | --- |
+| Mouse wheel | Move horizontally |
+| `Shift` + mouse wheel | Move vertically |
+| `Ctrl` + mouse wheel | Zoom horizontally |
+| `Ctrl` + `Shift` + mouse wheel | Zoom vertically |
+| Middle mouse button drag | Move in both directions |
+| Two-finger scroll on a touchpad | Move in both directions |
+| Pinch on a touchpad | Zoom both directions around the pointer |
+
+On macOS, use `Cmd` instead of `Ctrl`. The **?** button next to **Reset View** lists these controls.
+
+A touchpad is detected automatically on Windows (Precision Touchpad), macOS and Linux. When the system can't tell a touchpad from a mouse, the editor shows a **Touchpad** checkbox that switches the wheel to the touchpad controls; the choice is remembered.  
+On Windows and Linux, a touchscreen moves and zooms the graph with the usual gestures.
+
+- **Reset View** shows the full curve.
+- **Show range** shows fields for the exact bounds of the visible range. Press `Enter` or **Apply** to use them. The Extrusion Length range reaches the diagonal of the printer's bed, or a little past the last point when that lies further.
+- **Show table** shows or hides the table.
+
+The editor remembers its size and position.
+
+#### Import, export and paste
+
+- **Export CSV** saves the points to a CSV file, with a header line. It doesn't save the preset.
+- **Import CSV** loads points from a CSV file with two columns, Extrusion Length and Flow Correction Factor, separated by a comma or a semicolon. The header line is optional, and a semicolon-separated file may use decimal commas.
+- **Paste**, or `Ctrl + V` (`Cmd + V` on macOS) after clicking the graph, reads the points from the clipboard as CSV or as model text.
+
+A file or text that can't be read, breaks one of the rules or has more than 50 points is rejected as a whole, with the number of the line at fault, and the current points stay.
+
+In model text, each point is an `Extrusion Length,Flow Correction Factor` pair followed by `;`. The default model is written as:
 
 ```c++
 0,0;
