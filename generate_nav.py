@@ -584,6 +584,10 @@ def count_items(nav: list) -> int:
 
 def main():
     import argparse
+    import sys
+
+    # Page titles and this output carry characters the Windows console codepage cannot encode.
+    sys.stdout.reconfigure(encoding='utf-8')
 
     parser = argparse.ArgumentParser(
         description='Generate mkdocs.yml navigation from folder structure (fully dynamic)'
