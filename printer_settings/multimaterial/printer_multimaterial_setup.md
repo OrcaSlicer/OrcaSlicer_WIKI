@@ -2,6 +2,9 @@
 
 Basic setup for multimaterial printing.
 
+> [!NOTE]
+> The **Multimaterial** tab in the Process and Material settings is only shown when the filament list has more than one filament, or the printer is a Bambu Lab printer. This tab in the Printer settings is always shown.
+
 ## Single Extruder Multi Material
 
 [Mode](option_mode): `Advanced`.  
