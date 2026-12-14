@@ -829,6 +829,12 @@ Tightens the gyroid wave along the Z (vertical) axis at low infill density to sh
 
 Fills the area with progressively smaller versions of the outer contour, creating a concentric pattern. Ideal for 100% infill or flexible prints.
 
+> [!IMPORTANT]
+> NEW FEATURE: **Square corners and loops that follow the hole on solid surfaces**  
+> Available in: [Nightly builds](https://github.com/OrcaSlicer/OrcaSlicer/releases/tag/nightly-builds).
+
+On solid surfaces, the loops follow the shape of the surface: square inner corners, like those of a frame, stay square, and on most surfaces with one hole the loops blend from the shape of the edge into that of the hole. Elsewhere they use variable line widths, as in the [Arachne](quality_settings_wall_generator#arachne) wall generator, to fill the gaps that fixed-width loops would leave.
+
 - **Strength**
     - **Horizontal (X-Y):** Low ![level-to-better-2](https://github.com/OrcaSlicer/OrcaSlicer_WIKI/blob/main/images/misc/level-to-better-2.svg?raw=true)
     - **Vertical (Z):** Normal ![level-to-better-4](https://github.com/OrcaSlicer/OrcaSlicer_WIKI/blob/main/images/misc/level-to-better-4.svg?raw=true)
@@ -897,7 +903,8 @@ Version of [Concentric](#concentric) that joins its loops into one continuous sp
 The outer end of the spiral is at a convex corner of the outer loop, preferably one close to a right angle, and each loop inside it continues from the point nearest to the end of the loop outside it.  
 The step from one loop to the next is extruded, not traveled. When the next loop cannot be reached with a short step inside the surface (it belongs to another island, is more than four loop spacings away, or the step would cross a hole or a notch), the spiral ends and a new one starts.
 
-On solid top and bottom surfaces, the loops use variable line widths, as in the [Arachne](quality_settings_wall_generator#arachne) wall generator, to fill the gaps that fixed-width loops would leave. Internal solid infill, support interfaces and surfaces below 100% density use fixed-width loops, and a short line into the center fills the small hole the innermost loop can leave there.  
+On solid top and bottom surfaces, the loops use variable line widths, as in the [Arachne](quality_settings_wall_generator#arachne) wall generator, to fill the gaps that fixed-width loops would leave. A surface with square inner corners, like a frame, keeps them square, and a surface with one hole gets loops that blend from the shape of its edge into that of the hole, so either can print as one spiral.  
+Internal solid infill, support interfaces and surfaces below 100% density use fixed-width loops, and a short line into the center fills the small hole the innermost loop can leave there.  
 On top and bottom surfaces, the direction of the spiral is set by [Fill Order](strength_settings_top_bottom_shells#fill-order).
 
 - **Strength**
