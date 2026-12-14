@@ -138,7 +138,7 @@ OrcaSlicer is a powerful open source slicer for FFF (FDM) 3D Printers. This wiki
 <img alt="custom-gcode_multi_material" src="https://github.com/OrcaSlicer/OrcaSlicer/blob/main/resources/images/custom-gcode_multi_material.svg?raw=true" height="22"> Settings related to multimaterial printing.
 
 > [!NOTE]
-> This tab is only shown when the printer has more than one extruder, has [Single Extruder Multi Material](printer_multimaterial_setup#single-extruder-multi-material) enabled, or is a Bambu Lab printer.
+> This tab is only shown when the filament list has more than one filament, or the printer is a Bambu Lab printer.
 
 - [<img alt="param_mixed_color" src="https://github.com/OrcaSlicer/OrcaSlicer/blob/main/resources/images/param_mixed_color.svg?raw=true" height="22"> Multicolor](multimaterial_settings_multicolor)
 - [<img alt="param_filament_for_features" src="https://github.com/OrcaSlicer/OrcaSlicer/blob/main/resources/images/param_filament_for_features.svg?raw=true" height="22"> Filament for Features](multimaterial_settings_filament_for_features)
