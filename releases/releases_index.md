@@ -8,6 +8,7 @@ Release notes for each version of OrcaSlicer, newest first. Select a version to 
 > A stable release includes every feature from its earlier alpha and beta builds, but the stable changelog only lists what changed since the last stable release — it does not repeat those alpha and beta features.  
 > To see everything new between one stable release and the next, read the accompanying alpha and beta notes as well.
 
+- **[V2.5.4](release_2_5_4)** — Maintenance update with fixes for crashes and hangs, gaps above internal bridges, support enforcers ignoring On build plate only, and the prime tower on center-origin beds, plus PrintaLot filaments and Prusa profiles matched to PrusaSlicer.
 - **[V2.5.3](release_2_5_3)** — Maintenance update with fixes for crashes and hangs, slow slicing on assemblies with one large flat part, Bambu Lab print time estimates, and the extra purge after viewing a G-code file, plus Prusa MK4S MMU3 and Anycubic Kobra 3 Max V2 profiles.
 - **[V2.5.2](release_2_5_2)** — Maintenance update with fixes for crashes while slicing, STEP import, Wayland freezes in the AppImage and arranging large parts, plus a per-filament prime volume for the Type 1 prime tower.
 - **[V2.5.1](release_2_5_1)** — Maintenance update with fixes for printer connections and uploads, crashes, slicing and security, plus per-nozzle settings copied to every tool of a toolchanger.
