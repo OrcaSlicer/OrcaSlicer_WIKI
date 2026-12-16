@@ -26,6 +26,7 @@ For questions about using OrcaSlicer, please ask on [Discord](https://discord.gg
     - [Documentation](#documentation)
 - [After You Open the PR](#after-you-open-the-pr)
     - [CI Checks](#ci-checks)
+    - [Comparing the Sliced G-code](#comparing-the-sliced-g-code)
     - [Waiting for Review](#waiting-for-review)
     - [If Your PR Is Closed](#if-your-pr-is-closed)
 - [Other Ways to Help](#other-ways-to-help)
@@ -133,13 +134,13 @@ Porting a fix or feature from PrusaSlicer, Bambu Studio or another fork is welco
 ### Performance
 
 - **Measure before and after** on the same machine. Name the models and settings you used and how you measured, and repeat each measurement a few times.
-- **Show that the output did not change.** Compare the G-code from before and after your change, or explain every difference.
+- **Show that the output did not change.** Compare the G-code from before and after your change, or explain every difference. The [`check-gcode` label](#comparing-the-sliced-g-code) compares it for every printer preset, but only on a cube, so also compare a few real models.
 - **Be careful with shared state.** Much of the slicing code runs in parallel with TBB.
 
 ### Refactors
 
 - **Say what the refactor makes possible.**
-- **Don't change behavior.** Say how you checked, for example by comparing G-code from before and after.
+- **Don't change behavior.** Say how you checked, for example by comparing G-code from before and after. The [`check-gcode` label](#comparing-the-sliced-g-code) does part of this for you.
 - **Keep refactors separate** from fixes and features, and keep each step small.
 
 ### GUI Changes
@@ -211,6 +212,19 @@ Fixing a failing check is part of the PR, so please read the errors. If you're s
 - **clang-tidy checks "include what you use".** Include the header for every symbol you use. Because of the precompiled header, a local build can succeed with a missing include. Run `scripts/run_clang_tidy.sh` (`scripts\run_clang_tidy.ps1` on Windows) to find them. See [How to run the clang-tidy check](clang_tidy).
 - **CI builds treat compiler warnings as errors.** A clean build with one compiler doesn't mean the others are clean.
 - **If this is your first PR,** CI waits until a maintainer approves the run. If the review asks for changes, a maintainer may approve the run only after you push them.
+
+### Comparing the Sliced G-code
+
+Add the `check-gcode` label to a PR (`/bot add-label check-gcode`) to see whether it changes the G-code OrcaSlicer writes. CI slices the same scenes with the PR's build and with the latest build of the base branch, and posts a comment that lists every slice whose G-code changed.
+
+What it slices: a 10 mm cube on every printer preset we ship, each with that printer's own default process and filament. The cube changes to a second filament partway up, with a pause and a custom G-code on the way, so the start, end, pause and filament-change G-code, the prime tower and each preset's speeds, temperatures, retraction and fan settings all appear in the output.
+
+Read the result with that in mind:
+
+- **A listed difference is real.** The PR changed the G-code for those presets. Explain each one in the PR, or fix it.
+- **"No difference" covers only the cubes.** A cube has straight walls and nothing else, so changes to overhangs, bridges, supports, curved or thin walls, gap fill or seams on round shapes do not show up. For those, slice your own models before and after your change, as described in [Performance](#performance) and [Refactors](#refactors).
+
+The comment is posted when the PR's build finishes. A PR into a branch other than `main` or a `release/*` branch, or a PR that changes no file CI builds, gets a comment saying why there is no comparison.
 
 ### Waiting for Review
 
