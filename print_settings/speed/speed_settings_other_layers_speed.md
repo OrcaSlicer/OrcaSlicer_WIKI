@@ -77,7 +77,7 @@ The resulting speed is still limited by the filament's [Max volumetric speed](ma
 These speeds have no volumetric version and apply over the resulting speeds:
 
 - [Small perimeters](#small-perimeters) and [Small tree support perimeters](#small-tree-support-perimeters): a percentage applies to the resulting outer wall or support speed, while an absolute value stays in mm/s.
-- [Overhang speeds](speed_settings_overhang_speed#speed) and [Scarf joint speed](quality_settings_seam#scarf-joint-speed): they slow down the resulting wall speed.
+- [Overhang speeds](speed_settings_overhang_speed#speed) and [Scarf joint speed](quality_settings_seam#scarf-joint-speed): they slow down the resulting wall speed. With [Allow overhang speeds above wall speed](speed_settings_overhang_speed#allow-overhang-speeds-above-wall-speed), overhang speeds can also raise it, up to the volumetric speed limits.
 - [Ironing speed](#ironing-speed): ironing extrudes a small fraction of a full line, so a flow target would give meaningless speeds.
 - [Travel speed](speed_settings_travel) and [Skirt speed](others_settings_skirt#speed): travel does not extrude, and the skirt speed overrides the feature speed.
 
