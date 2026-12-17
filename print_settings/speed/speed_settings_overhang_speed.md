@@ -64,7 +64,10 @@ Only walls printed at the wall speed itself are sped up. These keep their own sp
 - Walls whose speed other settings change: [Scarf joint seams](quality_settings_seam#scarf-joint-seam), [Small perimeters](speed_settings_other_layers_speed#small-perimeters), [Number of slow layers](speed_settings_initial_layer_speed#number-of-slow-layers) and [Resonance avoidance](printer_motion_ability#resonance-avoidance).
 
 > [!NOTE]
-> [Resonance avoidance](printer_motion_ability#resonance-avoidance) changes only the outer wall's own speed, not its overhang speeds. A wall whose speed it moves is not sped up, but a wall below its range is, and its overhangs can then print at speeds inside the range, as overhang slowdowns from a wall above the range can.
+> [Resonance avoidance](printer_motion_ability#resonance-avoidance) changes only the outer wall's own speed, not its overhang speeds.
+>
+> - An outer wall speed inside its range moves to the range's minimum or maximum, and the wall is then not sped up at all: its overhangs print no faster than the moved speed. For example, with a 40–90 mm/s range, a 50 mm/s outer wall prints at 40 mm/s, overhangs included, even with a 0–10% speed of 100 mm/s.
+> - An outer wall speed outside the range is sped up as usual. From below the range, its overhangs can then print at speeds inside it, as overhang slowdowns from a wall above the range can.
 
 For example, a duck model with a 45 mm/s outer wall and a 0–10% speed of 72 mm/s, as the Preview's Speed view shows it.  
 With this option disabled, the whole outer wall prints at 45 mm/s:
