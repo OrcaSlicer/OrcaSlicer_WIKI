@@ -116,7 +116,7 @@ With Partially bridged or Sacrificial layer, the bridges are held from both side
 |---|---|---|
 | ![bridge-counterbore-partially-one-way](https://github.com/OrcaSlicer/OrcaSlicer_WIKI/blob/main/images/bridging/bridge-counterbore-partially-one-way.png?raw=true) | ![bridge-counterbore-partially-spiral-inset](https://github.com/OrcaSlicer/OrcaSlicer_WIKI/blob/main/images/bridging/bridge-counterbore-partially-spiral-inset.png?raw=true) | ![bridge-counterbore-partially-wave-zig-zag](https://github.com/OrcaSlicer/OrcaSlicer_WIKI/blob/main/images/bridging/bridge-counterbore-partially-wave-zig-zag.png?raw=true) |
 
-Straight lines suit these strips best, as both ends of each line are held. The loops leave small gaps at the pointed ends of the strips. The waves are thicker and take about twice the material.
+Straight lines suit these strips best, as both ends of each line are held. The loops run along the open side of the strips and leave small gaps at their pointed ends, so OrcaSlicer shows a warning when you slice them. The waves are thicker and take about twice the material.
 
 > [!NOTE]
 > Only the part of an overhang inside the walls is a bridge. An overhang narrower than the walls prints as overhang walls, whatever the pattern.
