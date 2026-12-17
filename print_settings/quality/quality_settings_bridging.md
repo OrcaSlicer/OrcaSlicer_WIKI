@@ -53,7 +53,7 @@ The density changes the spacing between bridge lines, not the [flow ratio](#flow
 
 [Mode](option_mode): `Advanced`.  
 [Variables](built_in_placeholders_variables): `bridge_pattern`, `one_sided_bridge_pattern`, `bridge_fill_order`, `bridge_global_fill`.  
-[Type](option_type): `bridge_pattern` (Choice: auto, rectilinear, onewayrectilinear, contourconcentric, spiralinset, wave, wavezigzag), `one_sided_bridge_pattern` (Choice: auto, rectilinear, onewayrectilinear, contourconcentric, spiralinset, wave, wavezigzag), `bridge_fill_order` (Choice: default, outward, inward), `bridge_global_fill` (Boolean).  
+[Type](option_type): `bridge_pattern` (Choice: auto, rectilinear, onewayrectilinear, contourconcentric, spiralinset, wave, wavezigzag), `one_sided_bridge_pattern` (Choice: same, auto, rectilinear, onewayrectilinear, contourconcentric, spiralinset, wave, wavezigzag), `bridge_fill_order` (Choice: default, outward, inward), `bridge_global_fill` (Boolean).  
 [CLI Example](cli_mode#setting-overrides): `--bridge-pattern=auto` (`bridge_pattern` shown; other variables above follow their own type).  
 
 > [!IMPORTANT]
@@ -85,13 +85,17 @@ The loops follow the [bridge density](#bridge-density) like the straight lines d
 
 Straight lines need something to hold them at both ends. Some bridges don't have that: a ledge that reaches out from a wall, a cap on a post, or a bridge with a hole that nothing holds.
 
-**Auto** finds them and prints them as waves. With any other external bridge pattern, they have their own setting, **One-sided bridge pattern**, with the same options. There, Auto means Wave, or the external bridge pattern if supports are enabled.
+**Auto** finds them and prints them as waves. With any other external bridge pattern, they have their own setting, **One-sided bridge pattern**:
+
+- **Same as external bridge pattern:** one-sided bridges print like all the others. This is the default.
+- **Auto:** Wave, or the external bridge pattern if supports are enabled.
+- **Any other pattern:** only for one-sided bridges.
 
 | Ledge | Cap on a post | Ledge with a hole |
 |---|---|---|
 | ![bridge-pattern-one-sided-ledge](https://github.com/OrcaSlicer/OrcaSlicer_WIKI/blob/main/images/bridging/bridge-pattern-one-sided-ledge.png?raw=true) | ![bridge-pattern-one-sided-cap](https://github.com/OrcaSlicer/OrcaSlicer_WIKI/blob/main/images/bridging/bridge-pattern-one-sided-cap.png?raw=true) | ![bridge-pattern-one-sided-hole](https://github.com/OrcaSlicer/OrcaSlicer_WIKI/blob/main/images/bridging/bridge-pattern-one-sided-hole.png?raw=true) |
 
-Both settings are Rectilinear by default, so one-sided bridges print as straight lines unless you change one of them.
+The external bridge pattern is Rectilinear by default, so one-sided bridges also print as straight lines unless you change one of the two settings.
 
 Counterbore holes are a common example. With [Bridge counterbore holes](#bridge-counterbore-hole) on None, nothing holds the walls of the hole in the first layer over the recess:
 
