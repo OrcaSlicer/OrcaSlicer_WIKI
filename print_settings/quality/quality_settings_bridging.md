@@ -93,6 +93,27 @@ Straight lines need something to hold them at both ends. Some bridges don't have
 
 Both settings are Rectilinear by default, so one-sided bridges print as straight lines unless you change one of them.
 
+Counterbore holes are a common example. With [Bridge counterbore holes](#bridge-counterbore-hole) on None, nothing holds the walls of the hole in the first layer over the recess:
+
+| Rectilinear | Auto |
+|---|---|
+| ![bridge-pattern-counterbore-rectilinear](https://github.com/OrcaSlicer/OrcaSlicer_WIKI/blob/main/images/bridging/bridge-pattern-counterbore-rectilinear.png?raw=true) | ![bridge-pattern-counterbore-auto](https://github.com/OrcaSlicer/OrcaSlicer_WIKI/blob/main/images/bridging/bridge-pattern-counterbore-auto.png?raw=true) |
+
+- **Rectilinear:** the walls of the hole print first, in the air, and the straight lines end on them.
+- **Auto:** waves close in from the edge of the recess, and the walls of the hole print last, beside the waves.
+
+With Partially bridged or Sacrificial layer, the bridges are held from both sides, so Auto prints straight lines. This is how each pattern fills the strips of Partially bridged:
+
+| Rectilinear | Contour Concentric | Wave |
+|---|---|---|
+| ![bridge-counterbore-partially-rectilinear](https://github.com/OrcaSlicer/OrcaSlicer_WIKI/blob/main/images/bridging/bridge-counterbore-partially-rectilinear.png?raw=true) | ![bridge-counterbore-partially-contour-concentric](https://github.com/OrcaSlicer/OrcaSlicer_WIKI/blob/main/images/bridging/bridge-counterbore-partially-contour-concentric.png?raw=true) | ![bridge-counterbore-partially-wave](https://github.com/OrcaSlicer/OrcaSlicer_WIKI/blob/main/images/bridging/bridge-counterbore-partially-wave.png?raw=true) |
+
+| One-way Rectilinear | Spiral Inset | Wave Zig Zag |
+|---|---|---|
+| ![bridge-counterbore-partially-one-way](https://github.com/OrcaSlicer/OrcaSlicer_WIKI/blob/main/images/bridging/bridge-counterbore-partially-one-way.png?raw=true) | ![bridge-counterbore-partially-spiral-inset](https://github.com/OrcaSlicer/OrcaSlicer_WIKI/blob/main/images/bridging/bridge-counterbore-partially-spiral-inset.png?raw=true) | ![bridge-counterbore-partially-wave-zig-zag](https://github.com/OrcaSlicer/OrcaSlicer_WIKI/blob/main/images/bridging/bridge-counterbore-partially-wave-zig-zag.png?raw=true) |
+
+Straight lines suit these strips best, as both ends of each line are held. The loops leave small gaps at the pointed ends of the strips. The waves are thicker and take about twice the material.
+
 > [!NOTE]
 > Only the part of an overhang inside the walls is a bridge. An overhang narrower than the walls prints as overhang walls, whatever the pattern.
 
