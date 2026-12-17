@@ -63,6 +63,15 @@ Only walls printed at the wall speed itself are sped up. These keep their own sp
 - Bridges and overhang walls, which print at the [bridge speed](#bridge-speed), and walls with nothing under them at all.
 - Walls whose speed other settings change: [Scarf joint seams](quality_settings_seam#scarf-joint-seam), [Small perimeters](speed_settings_other_layers_speed#small-perimeters), [Number of slow layers](speed_settings_initial_layer_speed#number-of-slow-layers) and [Resonance avoidance](printer_motion_ability#resonance-avoidance).
 
+For example, a 30 mm sphere sliced with 0.08 mm layers, a 45 mm/s outer wall, a 0–10% speed of 90 mm/s and a 10–25% speed of 60 mm/s, as the Preview's Speed view shows its outer wall.  
+With this option disabled, the outer wall prints at 45 mm/s down to where the overhang speeds below the wall speed slow it down:
+
+![overhang-speedup-off](https://github.com/OrcaSlicer/OrcaSlicer_WIKI/blob/main/images/speed/overhang-speedup-off.png?raw=true)
+
+With it enabled, the wall speeds up toward 90 mm/s below the widest point, where it starts to overhang, then slows down again as the overhang grows. The print is over a minute shorter:
+
+![overhang-speedup-on](https://github.com/OrcaSlicer/OrcaSlicer_WIKI/blob/main/images/speed/overhang-speedup-on.png?raw=true)
+
 > [!TIP]
 > With very thin layers, below about 0.08 mm, the nozzle reheats an overhanging edge for longer and it can curl up even on small overhangs. Printing those overhangs faster than the wall, for example with the [0–10% and 10–25% speeds](#speed) above the outer wall speed, can reduce that curling.
 
