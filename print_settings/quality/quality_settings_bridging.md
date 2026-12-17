@@ -53,7 +53,7 @@ The density changes the spacing between bridge lines, not the [flow ratio](#flow
 
 [Mode](option_mode): `Advanced`.  
 [Variables](built_in_placeholders_variables): `bridge_pattern`, `one_sided_bridge_pattern`, `bridge_fill_order`, `bridge_global_fill`.  
-[Type](option_type): `bridge_pattern` (Choice: auto, rectilinear, contourconcentric, spiralinset, wave, wavezigzag), `one_sided_bridge_pattern` (Choice: auto, rectilinear, contourconcentric, spiralinset, wave, wavezigzag), `bridge_fill_order` (Choice: default, outward, inward), `bridge_global_fill` (Boolean).  
+[Type](option_type): `bridge_pattern` (Choice: auto, rectilinear, onewayrectilinear, contourconcentric, spiralinset, wave, wavezigzag), `one_sided_bridge_pattern` (Choice: auto, rectilinear, onewayrectilinear, contourconcentric, spiralinset, wave, wavezigzag), `bridge_fill_order` (Choice: default, outward, inward), `bridge_global_fill` (Boolean).  
 [CLI Example](cli_mode#setting-overrides): `--bridge-pattern=auto` (`bridge_pattern` shown; other variables above follow their own type).  
 
 > [!IMPORTANT]
@@ -68,9 +68,14 @@ Line pattern of the external bridges. Internal bridges always use straight lines
 
 - **Auto:** Rectilinear where the bridge is held from both sides, and [Wave](#waves) where it is [held from one side only](#one-sided-bridges). With [supports](support_settings_support) enabled, Rectilinear everywhere, as the supports hold the bridge.
 - **[Rectilinear](strength_settings_patterns#rectilinear):** straight lines from support to support, in the [bridge infill direction](strength_settings_advanced#bridge-infill-direction). This is the default, and the best choice for a gap between two supports.
+- **One-way Rectilinear:** the same lines, but each one is printed on its own and all of them start on the same side. Every line has time to cool while the nozzle travels back, before the next one is laid beside it. It takes longer because of that travel.
 - **[Contour Concentric](strength_settings_patterns#contour-concentric):** loops that follow the outer edge of the bridge and stop at its holes.
 - **[Spiral Inset](strength_settings_patterns#spiral-inset):** loops that follow all the edges of the bridge, also those of its holes, joined into a spiral.
 - **[Wave and Wave Zig Zag](#waves):** lines that spread out from where the bridge rests on the layer below.
+
+| Rectilinear, partly printed | One-way Rectilinear, partly printed |
+|---|---|
+| ![bridge-pattern-two-way](https://github.com/OrcaSlicer/OrcaSlicer_WIKI/blob/main/images/bridging/bridge-pattern-two-way.png?raw=true) | ![bridge-pattern-one-way](https://github.com/OrcaSlicer/OrcaSlicer_WIKI/blob/main/images/bridging/bridge-pattern-one-way.png?raw=true) |
 
 With the two loop patterns, each loop holds on to the one printed before it. They suit bridges with walls all around, such as the roof of a round pocket. Over a gap that is open on two sides, the inner loops never reach the supports, so use Rectilinear there.
 
@@ -142,7 +147,7 @@ Prints the lines of a bridge with holes in a single sweep, so every line goes ne
 
 The pictures show a bridge partly printed.
 
-It is available for Rectilinear, also where Auto picks it. Contour Concentric already prints this way, and Spiral Inset goes around the holes.
+It is available for Rectilinear, also where Auto picks it. One-way Rectilinear and Contour Concentric already print this way, and Spiral Inset goes around the holes.
 
 ## Thick bridges
 
