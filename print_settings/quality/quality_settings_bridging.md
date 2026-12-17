@@ -5,6 +5,8 @@
 - [Flow ratio](#flow-ratio)
 - [Bridge density](#bridge-density)
 - [Bridge pattern](#bridge-pattern)
+    - [One-sided bridges](#one-sided-bridges)
+    - [Waves](#waves)
     - [Bridge fill order](#bridge-fill-order)
     - [Bridge global fill](#bridge-global-fill)
 - [Thick bridges](#thick-bridges)
@@ -50,12 +52,12 @@ The density changes the spacing between bridge lines, not the [flow ratio](#flow
 ## Bridge pattern
 
 [Mode](option_mode): `Advanced`.  
-[Variables](built_in_placeholders_variables): `bridge_pattern`, `bridge_fill_order`, `bridge_global_fill`.  
-[Type](option_type): `bridge_pattern` (Choice: rectilinear, contourconcentric, spiralinset), `bridge_fill_order` (Choice: default, outward, inward), `bridge_global_fill` (Boolean).  
-[CLI Example](cli_mode#setting-overrides): `--bridge-pattern=rectilinear` (`bridge_pattern` shown; other variables above follow their own type).  
+[Variables](built_in_placeholders_variables): `bridge_pattern`, `one_sided_bridge_pattern`, `bridge_fill_order`, `bridge_global_fill`.  
+[Type](option_type): `bridge_pattern` (Choice: auto, rectilinear, contourconcentric, spiralinset, wave, wavezigzag), `one_sided_bridge_pattern` (Choice: auto, rectilinear, contourconcentric, spiralinset, wave, wavezigzag), `bridge_fill_order` (Choice: default, outward, inward), `bridge_global_fill` (Boolean).  
+[CLI Example](cli_mode#setting-overrides): `--bridge-pattern=auto` (`bridge_pattern` shown; other variables above follow their own type).  
 
 > [!IMPORTANT]
-> NEW FEATURE: **External bridge pattern, fill order and global fill**  
+> NEW FEATURE: **External bridge patterns, wave bridges, fill order and global fill**  
 > Available in: [Nightly builds](https://github.com/OrcaSlicer/OrcaSlicer/releases/tag/nightly-builds).
 
 Line pattern of the external bridges. Internal bridges always use straight lines.
@@ -64,13 +66,57 @@ Line pattern of the external bridges. Internal bridges always use straight lines
 |---|---|---|
 | ![bridge-pattern-rectilinear](https://github.com/OrcaSlicer/OrcaSlicer_WIKI/blob/main/images/bridging/bridge-pattern-rectilinear.png?raw=true) | ![bridge-pattern-contour-concentric](https://github.com/OrcaSlicer/OrcaSlicer_WIKI/blob/main/images/bridging/bridge-pattern-contour-concentric.png?raw=true) | ![bridge-pattern-spiral-inset](https://github.com/OrcaSlicer/OrcaSlicer_WIKI/blob/main/images/bridging/bridge-pattern-spiral-inset.png?raw=true) |
 
+- **Auto:** Rectilinear where the bridge is held from both sides, and [Wave](#waves) where it is [held from one side only](#one-sided-bridges). With [supports](support_settings_support) enabled, Rectilinear everywhere, as the supports hold the bridge.
 - **[Rectilinear](strength_settings_patterns#rectilinear):** straight lines from support to support, in the [bridge infill direction](strength_settings_advanced#bridge-infill-direction). This is the default, and the best choice for a gap between two supports.
 - **[Contour Concentric](strength_settings_patterns#contour-concentric):** loops that follow the outer edge of the bridge and stop at its holes.
 - **[Spiral Inset](strength_settings_patterns#spiral-inset):** loops that follow all the edges of the bridge, also those of its holes, joined into a spiral.
+- **[Wave and Wave Zig Zag](#waves):** lines that spread out from where the bridge rests on the layer below.
 
 With the two loop patterns, each loop holds on to the one printed before it. They suit bridges with walls all around, such as the roof of a round pocket. Over a gap that is open on two sides, the inner loops never reach the supports, so use Rectilinear there.
 
 The loops follow the [bridge density](#bridge-density) like the straight lines do, but they ignore the bridge infill direction.
+
+### One-sided bridges
+
+Straight lines need something to hold them at both ends. Some bridges don't have that: a ledge that reaches out from a wall, a cap on a post, or a bridge with a hole that nothing holds.
+
+**Auto** finds them and prints them as waves. With any other external bridge pattern, they have their own setting, **One-sided bridge pattern**, with the same options. There, Auto means Wave, or the external bridge pattern if supports are enabled.
+
+| Ledge | Cap on a post | Ledge with a hole |
+|---|---|---|
+| ![bridge-pattern-one-sided-ledge](https://github.com/OrcaSlicer/OrcaSlicer_WIKI/blob/main/images/bridging/bridge-pattern-one-sided-ledge.png?raw=true) | ![bridge-pattern-one-sided-cap](https://github.com/OrcaSlicer/OrcaSlicer_WIKI/blob/main/images/bridging/bridge-pattern-one-sided-cap.png?raw=true) | ![bridge-pattern-one-sided-hole](https://github.com/OrcaSlicer/OrcaSlicer_WIKI/blob/main/images/bridging/bridge-pattern-one-sided-hole.png?raw=true) |
+
+Both settings are Rectilinear by default, so one-sided bridges print as straight lines unless you change one of them.
+
+> [!NOTE]
+> Only the part of an overhang inside the walls is a bridge. An overhang narrower than the walls prints as overhang walls, whatever the pattern.
+
+### Waves
+
+The lines start where the bridge rests on the layer below and spread out from there like waves, around corners and holes. Each line is laid close enough to the one before it to melt into it, so the bridge can reach out into the air from one side without support.
+
+| Wave | Wave Zig Zag |
+|---|---|
+| ![bridge-pattern-wave](https://github.com/OrcaSlicer/OrcaSlicer_WIKI/blob/main/images/bridging/bridge-pattern-wave.png?raw=true) | ![bridge-pattern-wave-zig-zag](https://github.com/OrcaSlicer/OrcaSlicer_WIKI/blob/main/images/bridging/bridge-pattern-wave-zig-zag.png?raw=true) |
+
+The pictures show a ledge with a hole partly printed.
+
+- **Wave:** each line is printed on its own, all in the same direction.
+- **Wave Zig Zag:** each line is joined to the next one at the end, so there is much less travel.
+
+Wave lines are round and thicker than the layer, with or without [Thick bridges](#thick-bridges). Their size follows the bridge [line width](quality_settings_line_width), [flow ratio](#flow-ratio) and [density](#bridge-density). They are printed before the walls around them, which then have something to hold on to.
+
+To get good results:
+
+- **Print slowly.** Each line has to cool before the next one holds on to it. The [wave bridge speed](speed_settings_overhang_speed#bridge-speed) is a share of the external bridge speed, so lower it if the waves sag or curl.
+- **Cool them fully** with the overhang and bridge fan speed.
+- **Turn off supports**, or block them where the waves go. With Wave and Wave Zig Zag, supports are still generated below them.
+- **Use the Inner/Outer [wall order](quality_settings_wall_and_surfaces#walls-printing-order),** so each wall is printed beside the one before it.
+
+> [!WARNING]
+> Waves are experimental. Large overhangs can warp, because the layers printed on top pull them upwards. Try a small ledge first.
+
+Wave overhangs were developed by Janis A. Andersons and build on the arc overhangs of Steven McCulloch. They came to OrcaSlicer from the [OrcaSlicer-WaveOverhangs](https://github.com/dennisklappe/OrcaSlicer-WaveOverhangs) fork by Dennis Klappe.
 
 ### Bridge fill order
 
@@ -96,7 +142,7 @@ Prints the lines of a bridge with holes in a single sweep, so every line goes ne
 
 The pictures show a bridge partly printed.
 
-It is available for Rectilinear only. Contour Concentric already prints this way, and Spiral Inset goes around the holes.
+It is available for Rectilinear, also where Auto picks it. Contour Concentric already prints this way, and Spiral Inset goes around the holes.
 
 ## Thick bridges
 
