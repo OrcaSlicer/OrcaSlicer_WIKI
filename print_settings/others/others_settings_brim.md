@@ -17,6 +17,8 @@ On a multi-material printer, the filament the brim prints with is set in [Filame
     - [No-brim](#no-brim)
     - [Leading edge only](#leading-edge-only)
 - [Brim ears outer only](#brim-ears-outer-only)
+- [Brim ear sprue length](#brim-ear-sprue-length)
+    - [Brim ear sprue width](#brim-ear-sprue-width)
 - [Width](#width)
 - [Leading length](#leading-length)
 - [Extra width](#extra-width)
@@ -137,6 +139,41 @@ Use it with [Leading length](#leading-length) to anchor the leading edge without
 When enabled, brim ears are generated only on the model's outer contour. Ears that would otherwise be placed in holes or other enclosed sections are excluded.
 
 This setting is available for both the **Mouse Ears** and **Painted** brim types. In Mouse Ears mode, it filters automatically detected ears. In Painted mode, it filters painted ears when the model is sliced.
+
+## Brim ear sprue length
+
+[Mode](option_mode): `Advanced`.  
+[Variable](built_in_placeholders_variables): `brim_ears_sprue_length`.  
+[Type](option_type#integer-float-percentage): `Float`.  
+[CLI Example](cli_mode#setting-overrides): `--brim-ears-sprue-length=1`.  
+
+> [!IMPORTANT]
+> NEW FEATURE: **Brim ears on a sprue**
+> Available in: [Nightly builds](https://github.com/OrcaSlicer/OrcaSlicer/releases/tag/nightly-builds) or Releases greater than **2.5.3**.
+
+Moves each brim ear away from the model by this distance, measured from the model's outline to the near edge of the ear.  
+The ear stays joined to the model by a narrow strip (sprue), so it breaks off cleanly after printing and leaves no mark on the model's edge.
+
+The strip runs straight away from the model: along the corner's bisector at a corner, and perpendicular to the edge elsewhere.
+
+This setting is available for both the **Mouse Ears** and **Painted** brim types. The [Brim ears Painting tool](prepare_brim_ears_painting) shows each ear with its strip where it will be printed.  
+[Auto arrange](prepare_auto_arrange) leaves extra room around objects whose ears sit on a sprue, so the ears don't land on or merge with neighboring objects.
+
+Set to 0 to place the ears directly on the model's outline.
+
+![brim-ears-sprue](https://github.com/OrcaSlicer/OrcaSlicer_WIKI/blob/main/images/brim/brim-ears-sprue.png?raw=true)
+
+### Brim ear sprue width
+
+[Mode](option_mode): `Advanced`.  
+[Variable](built_in_placeholders_variables): `brim_ears_sprue_width`.  
+[Type](option_type#integer-float-percentage): `Float`.  
+[CLI Example](cli_mode#setting-overrides): `--brim-ears-sprue-width=1`.  
+
+Width of the strip that joins each ear to the model.  
+A wider strip holds the ear more firmly during printing; a narrower one breaks off more easily.
+
+Available once [Brim ear sprue length](#brim-ear-sprue-length) is above 0.
 
 ## Width
 
