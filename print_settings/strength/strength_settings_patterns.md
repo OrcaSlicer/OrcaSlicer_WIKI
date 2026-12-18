@@ -891,6 +891,7 @@ On top and bottom surfaces, the order of the loops is set by [Fill Order](streng
 - **Applies to:**
     - **[Solid Infill](strength_settings_infill#internal-solid-infill)**
     - **[Surface](strength_settings_top_bottom_shells)**
+    - **[External Bridges](quality_settings_bridging#bridge-pattern)**
 
 | [Concentric](#concentric) | Contour Concentric |
 |---|---|
@@ -924,6 +925,7 @@ On top and bottom surfaces, the direction of the spiral is set by [Fill Order](s
 - **Applies to:**
     - **[Solid Infill](strength_settings_infill#internal-solid-infill)**
     - **[Surface](strength_settings_top_bottom_shells)**
+    - **[External Bridges](quality_settings_bridging#bridge-pattern)**
     - **[Support Interface](support_settings_advanced#interface-pattern)**
 
 ## Hilbert Curve
