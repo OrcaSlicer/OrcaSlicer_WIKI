@@ -138,7 +138,7 @@ Wave lines are round and thicker than the layer, with or without [Thick bridges]
 
 To get good results:
 
-- **Print slowly.** Each line has to cool before the next one holds on to it. The [wave bridge speed](speed_settings_overhang_speed#bridge-speed) is a share of the external bridge speed, so lower it if the waves sag or curl.
+- **Print slowly.** Each line has to cool before the next one holds on to it. The [wave bridge speed](speed_settings_overhang_speed#bridge-speed) is 2 mm/s by default; lower it if the waves sag or curl.
 - **Cool them fully** with the overhang and bridge fan speed.
 - **Turn off supports**, or block them where the waves go. With Wave and Wave Zig Zag, supports are still generated below them.
 - **Use the Inner/Outer [wall order](quality_settings_wall_and_surfaces#walls-printing-order),** so each wall is printed beside the one before it.
