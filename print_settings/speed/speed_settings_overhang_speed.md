@@ -127,7 +127,7 @@ The internal bridge speed can be set in mm/s or as a percentage of the external 
 With [Volumetric speeds](speed_settings_other_layers_speed#volumetric-speeds) enabled, both are set as volumetric speeds instead, 25% for external and 40% for internal bridges by default.  
 The external bridge speed is also limited by the filament's [Max external volumetric speed](material_volumetric_speed_limitation#max-external-volumetric-speed).
 
-The wave bridge speed is for the external bridges printed as [waves](quality_settings_bridging#waves), and only shows when a bridge can print that way. It can be set in mm/s or as a percentage of the external bridge speed (default 50%), also with Volumetric speeds enabled. Each line of a wave has to cool before the next one holds on to it, so waves may need a much lower speed.
+The wave bridge speed is for the external bridges printed as [waves](quality_settings_bridging#waves), and only shows when a bridge can print that way. It can be set in mm/s (default 2 mm/s) or as a percentage of the external bridge speed, also with Volumetric speeds enabled. Each line of a wave has to cool before the next one holds on to it, so waves need a much lower speed than other bridges.
 
 > [!IMPORTANT]
 > NEW FEATURE: **Wave bridge speed**  
