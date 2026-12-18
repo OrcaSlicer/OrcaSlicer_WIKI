@@ -134,7 +134,7 @@ The pictures show a ledge with a hole partly printed.
 - **Wave:** each line is printed on its own, all in the same direction.
 - **Wave Zig Zag:** each line is joined to the next one at the end, so there is much less travel.
 
-Wave lines are round and thicker than the layer, with or without [Thick bridges](#thick-bridges). Their size follows the bridge [line width](quality_settings_line_width), [flow ratio](#flow-ratio) and [density](#bridge-density). They are printed before the walls around them, which then have something to hold on to.
+Wave lines are round and thicker than the layer, with or without [Thick bridges](#thick-bridges), unless [Thick wave bridges](#thick-bridges) is off. Their size follows the bridge [line width](quality_settings_line_width), [flow ratio](#flow-ratio) and [density](#bridge-density). They are printed before the walls around them, which then have something to hold on to.
 
 To get good results:
 
@@ -177,7 +177,7 @@ It is available for Rectilinear, also where Auto picks it. One-way Rectilinear a
 ## Thick bridges
 
 [Mode](option_mode): `Advanced`.  
-[Variables](built_in_placeholders_variables): `thick_bridges`, `thick_internal_bridges`.  
+[Variables](built_in_placeholders_variables): `thick_bridges`, `thick_internal_bridges`, `thick_wave_bridges`.  
 [Type](option_type#boolean): `Boolean`.  
 [CLI Example](cli_mode#setting-overrides): `--thick-bridges=1` (same pattern for the other variables above).  
 
@@ -186,6 +186,8 @@ When enabled, bridge extrusion uses a line height equal to the nozzle diameter.
 This improves the strength and reliability of bridges, allowing you to span longer distances; however, it may produce a rougher surface finish.  
 Disabling this option can improve bridge appearance, but it is recommended only for shorter spans or when using large nozzles.  
 It's recommended to enable this option for internal bridges, as it increases their reliability when printed over sparse infill.
+
+**Thick wave bridges** is for the [waves](#waves). Enabled by default, their lines are round and thicker than the layer, laid closer than they are wide so that each one melts into the one before it. Disabled, waves use the same lines as the other external bridges, which follow Thick external bridges.
 
 ## Extra bridge layers
 
