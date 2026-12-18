@@ -4,6 +4,9 @@
 
 - [Flow ratio](#flow-ratio)
 - [Bridge density](#bridge-density)
+- [Bridge pattern](#bridge-pattern)
+    - [Bridge fill order](#bridge-fill-order)
+    - [Bridge global fill](#bridge-global-fill)
 - [Thick bridges](#thick-bridges)
 - [Extra bridge layers](#extra-bridge-layers)
 - [Filter out small internal bridges](#filter-out-small-internal-bridges)
@@ -43,6 +46,57 @@ Theoretically, 100% means a solid bridge, but due to the tendency of bridge extr
     - Cons: May lead to sagging and poor surface finish.
 
 The density changes the spacing between bridge lines, not the [flow ratio](#flow-ratio) of each line.
+
+## Bridge pattern
+
+[Mode](option_mode): `Advanced`.  
+[Variables](built_in_placeholders_variables): `bridge_pattern`, `bridge_fill_order`, `bridge_global_fill`.  
+[Type](option_type): `bridge_pattern` (Choice: rectilinear, contourconcentric, spiralinset), `bridge_fill_order` (Choice: default, outward, inward), `bridge_global_fill` (Boolean).  
+[CLI Example](cli_mode#setting-overrides): `--bridge-pattern=rectilinear` (`bridge_pattern` shown; other variables above follow their own type).  
+
+> [!IMPORTANT]
+> NEW FEATURE: **External bridge pattern, fill order and global fill**  
+> Available in: [Nightly builds](https://github.com/OrcaSlicer/OrcaSlicer/releases/tag/nightly-builds).
+
+Line pattern of the external bridges. Internal bridges always use straight lines.
+
+| Rectilinear | Contour Concentric | Spiral Inset |
+|---|---|---|
+| ![bridge-pattern-rectilinear](https://github.com/OrcaSlicer/OrcaSlicer_WIKI/blob/main/images/bridging/bridge-pattern-rectilinear.png?raw=true) | ![bridge-pattern-contour-concentric](https://github.com/OrcaSlicer/OrcaSlicer_WIKI/blob/main/images/bridging/bridge-pattern-contour-concentric.png?raw=true) | ![bridge-pattern-spiral-inset](https://github.com/OrcaSlicer/OrcaSlicer_WIKI/blob/main/images/bridging/bridge-pattern-spiral-inset.png?raw=true) |
+
+- **[Rectilinear](strength_settings_patterns#rectilinear):** straight lines from support to support, in the [bridge infill direction](strength_settings_advanced#bridge-infill-direction). This is the default, and the best choice for a gap between two supports.
+- **[Contour Concentric](strength_settings_patterns#contour-concentric):** loops that follow the outer edge of the bridge and stop at its holes.
+- **[Spiral Inset](strength_settings_patterns#spiral-inset):** loops that follow all the edges of the bridge, also those of its holes, joined into a spiral.
+
+With the two loop patterns, each loop holds on to the one printed before it. They suit bridges with walls all around, such as the roof of a round pocket. Over a gap that is open on two sides, the inner loops never reach the supports, so use Rectilinear there.
+
+The loops follow the [bridge density](#bridge-density) like the straight lines do, but they ignore the bridge infill direction.
+
+### Bridge fill order
+
+Direction in which the loops of Contour Concentric and Spiral Inset are printed. Start from where the bridge is held:
+
+- **Inward:** starts at the edge and ends at the center. For bridges held by the walls around them.
+- **Outward:** starts at the center and ends at the edge. For bridges held in the middle, such as a cap on a post.
+- **Default:** the same as Inward. On top and bottom surfaces, the default [Fill Order](strength_settings_top_bottom_shells#fill-order) takes the shortest path instead. Over a gap, that could print a loop before the one that holds it.
+
+| Inward | Outward |
+|---|---|
+| ![bridge-pattern-inward](https://github.com/OrcaSlicer/OrcaSlicer_WIKI/blob/main/images/bridging/bridge-pattern-inward.png?raw=true) | ![bridge-pattern-outward](https://github.com/OrcaSlicer/OrcaSlicer_WIKI/blob/main/images/bridging/bridge-pattern-outward.png?raw=true) |
+
+The pictures show a bridge partly printed.
+
+### Bridge global fill
+
+Prints the lines of a bridge with holes in a single sweep, so every line goes next to the one before it. Without it, the areas around a hole are filled one after the other. It works like the [Global Fill](strength_settings_top_bottom_shells#global-fill) of top and bottom surfaces, and takes a little longer for the same reason: the nozzle travels over the holes.
+
+| Global fill off | Global fill on |
+|---|---|
+| ![bridge-pattern-global-fill-off](https://github.com/OrcaSlicer/OrcaSlicer_WIKI/blob/main/images/bridging/bridge-pattern-global-fill-off.png?raw=true) | ![bridge-pattern-global-fill-on](https://github.com/OrcaSlicer/OrcaSlicer_WIKI/blob/main/images/bridging/bridge-pattern-global-fill-on.png?raw=true) |
+
+The pictures show a bridge partly printed.
+
+It is available for Rectilinear only. Contour Concentric already prints this way, and Spiral Inset goes around the holes.
 
 ## Thick bridges
 
