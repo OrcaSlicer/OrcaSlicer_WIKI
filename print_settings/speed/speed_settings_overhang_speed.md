@@ -147,6 +147,8 @@ The points must follow these rules:
 - The speeds are above 0 and at most 1000% or 2000 mm/s.
 - All speeds are in the same unit.
 
+Slicing prints a speed below 1 mm/s at 1 mm/s.
+
 **Add point**, **Import CSV** and **Paste** accept up to 50 points, counting the one at 0%.
 
 **Import CSV** and **Paste** replace the whole table, so they take the table as **Export CSV** writes it: two columns, overhang and speed, a first row at 0% with the wall speed the editor shows, and the speeds as plain numbers in the editor's unit, without `%`.
