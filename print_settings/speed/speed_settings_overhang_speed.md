@@ -157,7 +157,7 @@ In the setting's text, each point is an `overhang,speed` pair, and the pairs are
 10,200;25,200;50,50;75,30;87,10;100,50
 ```
 
-While the model is in use, a curve that breaks the rules, written by hand for example, stops slicing with an error that names its row in the editor's table.
+While the model is in use, a curve that breaks the rules, written by hand for example, stops slicing before it starts, with an error that names its row in the editor's table. The error also names the object if the curve is set for an object or one of its parts, and the extruder and its nozzle variant if each nozzle has a curve of its own. The curves of all the printer's nozzles with the model on are checked, including those of nozzles the plate does not use.
 
 ### Speed
 
