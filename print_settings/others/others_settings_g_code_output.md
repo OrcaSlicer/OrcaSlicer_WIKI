@@ -103,27 +103,27 @@ Controls the precision of the exclude-object outlines simplified via the Douglas
 
 > [!IMPORTANT]
 > NEW FEATURE: **Overhang view in Preview**  
-> Available in: [Nightly builds](https://github.com/OrcaSlicer/OrcaSlicer/releases/tag/nightly-builds).
+> This view requires a build that includes [OrcaSlicer #15446](https://github.com/OrcaSlicer/OrcaSlicer/pull/15446).
 
-In **Process > Others > G-code output**, enable **Overhang metadata**, slice the plate again, then select **Overhang** from the color scheme menu in **Preview**. The view is available only when the G-code contains the overhang comments. You can reopen the file to inspect it later, even with the setting turned off.
+In **Advanced** mode, open **Process > Others > G-code output** and enable **Overhang metadata**. Slice the plate again, then select **Overhang** from the color scheme menu in **Preview**. If the option is missing from the menu, check that the G-code contains overhang comments. You can reopen a file that contains them even with the setting turned off.
 
 The setting is off by default. It adds comments even when [Verbose G-code](#verbose-g-code) is off. Slicing takes longer and the file can more than double in size. The printer commands stay the same.
 
-By default, the colors show angles from 0° to 90° on a linear scale. On an outer wall, 0° means vertical and 90° means horizontal. In this example, the outer wall is 0.4 mm wide and the layers are 0.2 mm high. Where the wall extends 0.2 mm beyond the layer below, the angle is **45°**.
+By default, the legend shows angles from 0° to 90° on a linear scale. On an outer wall, 0° means vertical and 90° means horizontal. In the yellow band halfway up this bowl, the wall extends 0.2 mm outward per 0.2 mm layer. That gives an angle of **45°**.
 
 ![overhang_preview_angle](https://github.com/OrcaSlicer/OrcaSlicer_WIKI/blob/main/images/overhangs/overhang_preview_angle.png?raw=true)
 
-Turn on **Show as percentage** in the legend to see how much of the line width is unsupported. The same 45° section now reads **50%** because half of the 0.4 mm line extends beyond the layer below. The scale stops at 100%, even if a wall extends farther than one line width.
+Turn on **Show as percentage** to see how much of the line width is unsupported. The same band reads **50%** because the 0.2 mm offset is half the 0.4 mm outer wall width. With a different line width or layer height, the same angle can give a different percentage. The scale stops at 100%, even if a wall extends farther than one line width.
 
 ![overhang_preview_percentage](https://github.com/OrcaSlicer/OrcaSlicer_WIKI/blob/main/images/overhangs/overhang_preview_percentage.png?raw=true)
 
 **Show as logarithmic scale** makes small differences near 0 easier to see. It works in both units.
 
-OrcaSlicer measures walls against the outline of the layer below. An inner wall shows the angle of its own outer edge, which can differ from the angle of the model surface.
+OrcaSlicer compares walls with the outline of the layer below. An inner wall shows the angle of its own outer edge, which can differ from the angle of the model surface. For very wide lines, Preview may limit the displayed width. The angle calculation still uses the full width.
 
-For gap fill, infill and bridges, the preview checks how much of the line width has material printed beneath it. The angle reaches 90° as soon as the whole width is unsupported.
+For gap fill, infill and bridges, the colors show how much of the line width lacks printed material beneath it. A fully unsupported section reads 90°. Even solid infill can have small gaps between adjacent lines. With **Mixed color sublayer** enabled, the first pass supports any later passes that repeat the same infill. Those passes read 0%.
 
-A line can change color along its length. For example, only the middle of a bridge may be unsupported. The position marker and the line properties show the largest value on that G-code line.
+A single G-code move can change color along its length. With **Arc fitting** enabled, each segment used to draw an arc shows the largest overhang on that segment. This can make a short overhang look longer. The position marker and line properties show the largest value for the entire G-code line.
 
 Supports do not count as material underneath. Supports, skirts, brims, the wipe tower and ironing appear gray and read **N/A**. The first layer and the first object layer above a raft read 0.
 
