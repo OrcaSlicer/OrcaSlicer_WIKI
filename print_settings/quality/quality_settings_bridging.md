@@ -66,7 +66,7 @@ Line pattern of the external bridges. Internal bridges always use straight lines
 |---|---|---|
 | ![bridge-pattern-rectilinear](https://github.com/OrcaSlicer/OrcaSlicer_WIKI/blob/main/images/bridging/bridge-pattern-rectilinear.png?raw=true) | ![bridge-pattern-contour-concentric](https://github.com/OrcaSlicer/OrcaSlicer_WIKI/blob/main/images/bridging/bridge-pattern-contour-concentric.png?raw=true) | ![bridge-pattern-spiral-inset](https://github.com/OrcaSlicer/OrcaSlicer_WIKI/blob/main/images/bridging/bridge-pattern-spiral-inset.png?raw=true) |
 
-- **Auto:** Rectilinear where the bridge is held from both sides, and [Wave](#waves) for [cantilever bridges](#cantilever-bridges). With [supports](support_settings_support) enabled, Rectilinear everywhere, as the supports hold the bridge.
+- **Auto:** Rectilinear where the bridge is held from both sides, and [Wave](#waves) for [cantilever bridges](#cantilever-bridges) when supports are disabled. With [supports](support_settings_support) enabled, it uses Rectilinear everywhere, as the supports hold the bridge.
 - **[Rectilinear](strength_settings_patterns#rectilinear):** straight lines from support to support, in the [bridge infill direction](strength_settings_advanced#bridge-infill-direction). This is the default, and the best choice for a gap between two supports.
 - **One-way Rectilinear:** the same lines, but each one is printed on its own and all of them start on the same side. Every line has time to cool while the nozzle travels back, before the next one is laid beside it. It takes longer because of that travel.
 - **[Contour Concentric](strength_settings_patterns#contour-concentric):** loops that follow the outer edge of the bridge and stop at its holes.
@@ -85,10 +85,11 @@ The loops follow the [bridge density](#bridge-density) like the straight lines d
 
 Straight lines need something to hold them at both ends. Some bridges don't have that: a ledge that reaches out from a wall, a cap on a post, or a bridge with a hole that nothing holds.
 
-**Auto** finds them and prints them as waves. With any other external bridge pattern, they have their own setting, **Cantilever bridge pattern**:
+**Auto** detects these bridges and chooses their pattern automatically. When using another external bridge pattern, they have their own setting, **Cantilever bridge pattern**:
 
 - **Same as external bridge pattern:** cantilever bridges print like all the others. This is the default.
-- **Auto:** Wave, or the external bridge pattern if supports are enabled.
+- **Auto:** Uses Wave when supports are disabled, or the external bridge pattern when supports are enabled.
+- **Wave:** Always uses the Wave pattern for cantilever bridges.
 - **Any other pattern:** only for cantilever bridges.
 
 | Ledge | Cap on a post | Ledge with a hole |
