@@ -5,7 +5,7 @@
 - [Flow ratio](#flow-ratio)
 - [Bridge density](#bridge-density)
 - [Bridge pattern](#bridge-pattern)
-    - [One-sided bridges](#one-sided-bridges)
+    - [Cantilever bridges](#cantilever-bridges)
     - [Waves](#waves)
     - [Bridge fill order](#bridge-fill-order)
     - [Bridge global fill](#bridge-global-fill)
@@ -52,8 +52,8 @@ The density changes the spacing between bridge lines, not the [flow ratio](#flow
 ## Bridge pattern
 
 [Mode](option_mode): `Advanced`.  
-[Variables](built_in_placeholders_variables): `bridge_pattern`, `one_sided_bridge_pattern`, `bridge_fill_order`, `bridge_global_fill`.  
-[Type](option_type): `bridge_pattern` (Choice: auto, rectilinear, onewayrectilinear, contourconcentric, spiralinset, wave, wavezigzag), `one_sided_bridge_pattern` (Choice: same, auto, rectilinear, onewayrectilinear, contourconcentric, spiralinset, wave, wavezigzag), `bridge_fill_order` (Choice: default, outward, inward), `bridge_global_fill` (Boolean).  
+[Variables](built_in_placeholders_variables): `bridge_pattern`, `cantilever_bridge_pattern`, `bridge_fill_order`, `bridge_global_fill`.
+[Type](option_type): `bridge_pattern` (Choice: auto, rectilinear, onewayrectilinear, contourconcentric, spiralinset, wave, wavezigzag), `cantilever_bridge_pattern` (Choice: same, auto, rectilinear, onewayrectilinear, contourconcentric, spiralinset, wave, wavezigzag), `bridge_fill_order` (Choice: default, outward, inward), `bridge_global_fill` (Boolean).
 [CLI Example](cli_mode#setting-overrides): `--bridge-pattern=auto` (`bridge_pattern` shown; other variables above follow their own type).  
 
 > [!IMPORTANT]
@@ -66,7 +66,7 @@ Line pattern of the external bridges. Internal bridges always use straight lines
 |---|---|---|
 | ![bridge-pattern-rectilinear](https://github.com/OrcaSlicer/OrcaSlicer_WIKI/blob/main/images/bridging/bridge-pattern-rectilinear.png?raw=true) | ![bridge-pattern-contour-concentric](https://github.com/OrcaSlicer/OrcaSlicer_WIKI/blob/main/images/bridging/bridge-pattern-contour-concentric.png?raw=true) | ![bridge-pattern-spiral-inset](https://github.com/OrcaSlicer/OrcaSlicer_WIKI/blob/main/images/bridging/bridge-pattern-spiral-inset.png?raw=true) |
 
-- **Auto:** Rectilinear where the bridge is held from both sides, and [Wave](#waves) where it is [held from one side only](#one-sided-bridges). With [supports](support_settings_support) enabled, Rectilinear everywhere, as the supports hold the bridge.
+- **Auto:** Rectilinear where the bridge is held from both sides, and [Wave](#waves) for [cantilever bridges](#cantilever-bridges). With [supports](support_settings_support) enabled, Rectilinear everywhere, as the supports hold the bridge.
 - **[Rectilinear](strength_settings_patterns#rectilinear):** straight lines from support to support, in the [bridge infill direction](strength_settings_advanced#bridge-infill-direction). This is the default, and the best choice for a gap between two supports.
 - **One-way Rectilinear:** the same lines, but each one is printed on its own and all of them start on the same side. Every line has time to cool while the nozzle travels back, before the next one is laid beside it. It takes longer because of that travel.
 - **[Contour Concentric](strength_settings_patterns#contour-concentric):** loops that follow the outer edge of the bridge and stop at its holes.
@@ -81,21 +81,21 @@ With the two loop patterns, each loop holds on to the one printed before it. The
 
 The loops follow the [bridge density](#bridge-density) like the straight lines do, but they ignore the bridge infill direction.
 
-### One-sided bridges
+### Cantilever bridges
 
 Straight lines need something to hold them at both ends. Some bridges don't have that: a ledge that reaches out from a wall, a cap on a post, or a bridge with a hole that nothing holds.
 
-**Auto** finds them and prints them as waves. With any other external bridge pattern, they have their own setting, **One-sided bridge pattern**:
+**Auto** finds them and prints them as waves. With any other external bridge pattern, they have their own setting, **Cantilever bridge pattern**:
 
-- **Same as external bridge pattern:** one-sided bridges print like all the others. This is the default.
+- **Same as external bridge pattern:** cantilever bridges print like all the others. This is the default.
 - **Auto:** Wave, or the external bridge pattern if supports are enabled.
-- **Any other pattern:** only for one-sided bridges.
+- **Any other pattern:** only for cantilever bridges.
 
 | Ledge | Cap on a post | Ledge with a hole |
 |---|---|---|
 | ![bridge-pattern-one-sided-ledge](https://github.com/OrcaSlicer/OrcaSlicer_WIKI/blob/main/images/bridging/bridge-pattern-one-sided-ledge.png?raw=true) | ![bridge-pattern-one-sided-cap](https://github.com/OrcaSlicer/OrcaSlicer_WIKI/blob/main/images/bridging/bridge-pattern-one-sided-cap.png?raw=true) | ![bridge-pattern-one-sided-hole](https://github.com/OrcaSlicer/OrcaSlicer_WIKI/blob/main/images/bridging/bridge-pattern-one-sided-hole.png?raw=true) |
 
-The external bridge pattern is Rectilinear by default, so one-sided bridges also print as straight lines unless you change one of the two settings.
+The external bridge pattern is Rectilinear by default, so cantilever bridges also print as straight lines unless you change one of the two settings.
 
 Counterbore holes are a common example. With [Bridge counterbore holes](#bridge-counterbore-hole) on None, nothing holds the walls of the hole in the first layer over the recess:
 
