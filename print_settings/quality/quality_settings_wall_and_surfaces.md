@@ -6,6 +6,7 @@
     - [Outer/Inner](#outerinner)
     - [Narrow walls](#narrow-walls)
     - [Print infill first](#print-infill-first)
+        - [Print infill first on first layer](#print-infill-first-on-first-layer)
 - [Wall loop direction](#wall-loop-direction)
 - [Surface flow ratio](#surface-flow-ratio)
 - [Only one wall](#only-one-wall)
@@ -77,7 +78,7 @@ For example, a tube with 0.5mm walls and 3 wall loops, with Arachne:
 [Variable](built_in_placeholders_variables): `is_infill_first`.  
 [Type](option_type#boolean): `Boolean`.  
 [CLI Example](cli_mode#setting-overrides): `--is-infill-first=1`.  
-When this option is enabled, the [infill](strength_settings_infill) and [top/bottom shells](strength_settings_top_bottom_shells) are printed first, followed by the walls. The first layer always prints the walls first, for better bed adhesion. This can be useful for some overhangs where the infill can support the walls.
+When this option is enabled, the [infill](strength_settings_infill) and [top/bottom shells](strength_settings_top_bottom_shells) are printed first, followed by the walls. The first layer prints the walls first, for better bed adhesion, unless [Print infill first on first layer](#print-infill-first-on-first-layer) is enabled. This can be useful for some overhangs where the infill can support the walls.
 
 ![infill-first](https://github.com/OrcaSlicer/OrcaSlicer_WIKI/blob/main/images/Wall-Order/infill-first.gif?raw=true)
 
@@ -86,6 +87,16 @@ When this option is enabled, the [infill](strength_settings_infill) and [top/bot
 ![infill-ghosting](https://github.com/OrcaSlicer/OrcaSlicer_WIKI/blob/main/images/Wall-Order/infill-ghosting.png?raw=true)
 
 When using this option, it is recommended to use the [Precise Wall](quality_settings_precision#precise-wall), [Inner/Outer/Inner](#innerouterinner) wall printing order or reduce [Infill/Wall Overlap](strength_settings_infill#infill-wall-overlap) to avoid the infill pushing out the external wall.
+
+#### Print infill first on first layer
+
+[Mode](option_mode): `Expert`.  
+[Variable](built_in_placeholders_variables): `first_layer_infill_first`.  
+[Type](option_type#boolean): `Boolean`.  
+[CLI Example](cli_mode#setting-overrides): `--first-layer-infill-first=1`.  
+Applies [Print infill first](#print-infill-first) to the first layer too. When disabled, the first layer prints its walls first, so their edge is laid on a clean bed before the bottom surface pushes against it.
+
+Enable it with [Global fill](strength_settings_top_bottom_shells#global-fill) on the bottom surface: its travels cross the holes, and walls already printed around them can get dragged over or oozed on.
 
 ## Wall loop direction
 

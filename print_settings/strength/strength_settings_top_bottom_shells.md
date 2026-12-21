@@ -239,7 +239,7 @@ With Contour Concentric, Archimedean Chords and Octagram Spiral, the **Outward**
 
 > [!TIP]
 > Enable [Print infill first](quality_settings_wall_and_surfaces#print-infill-first) together with global fill to avoid marks on the walls. The nozzle passes over the walls of a hole each time it travels across it, and if they are already printed, it can drag or ooze on them. With the infill first, the walls are printed after the surface.  
-> The first layer always prints its walls first, so this doesn't help the bottom surface on the build plate. Printing the infill first can also affect the outer walls: see [Print infill first](quality_settings_wall_and_surfaces#print-infill-first) for how to limit it.
+> On the first layer the walls still print first, unless [Print infill first on first layer](quality_settings_wall_and_surfaces#print-infill-first-on-first-layer) is enabled too. Printing the infill first can also affect the outer walls: see [Print infill first](quality_settings_wall_and_surfaces#print-infill-first) for how to limit it.
 
 > [!NOTE]
 > A Bambu Studio project that uses the *Global monotonic line* pattern opens as Monotonic line with global fill.
