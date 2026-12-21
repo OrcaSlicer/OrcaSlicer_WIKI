@@ -94,6 +94,11 @@ When using this option, it is recommended to use the [Precise Wall](quality_sett
 [Variable](built_in_placeholders_variables): `first_layer_infill_first`.  
 [Type](option_type#boolean): `Boolean`.  
 [CLI Example](cli_mode#setting-overrides): `--first-layer-infill-first=1`.  
+
+> [!IMPORTANT]
+> NEW FEATURE: **Print infill first on first layer**  
+> Available in: [Nightly builds](https://github.com/OrcaSlicer/OrcaSlicer/releases/tag/nightly-builds).
+
 Applies [Print infill first](#print-infill-first) to the first layer too. When disabled, the first layer prints its walls first, so their edge is laid on a clean bed before the bottom surface pushes against it.
 
 Enable it with [Global fill](strength_settings_top_bottom_shells#global-fill) on the bottom surface: its travels cross the holes, and walls already printed around them can get dragged over or oozed on.
