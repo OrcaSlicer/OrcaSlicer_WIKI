@@ -188,6 +188,8 @@ If enabled, the prime tower is not printed on layers with no tool changes. The t
 
 Because the tower ends up below the model, the toolhead has to reach down to it past everything already printed. Orca checks the plate for that before slicing and rejects layouts where the nozzle, the toolhead body or the gantry rod would hit an object, highlighting the collision area and the height limit it would exceed. Move the model further from the tower, lower its height, or turn this option off.
 
+Since the tower no longer follows the model's layers, support keeps its [Independent support layer height](support_settings_advanced#independent-support-layer-height), which any other prime tower turns off. When support is printed with its own filament, its filament changes then fall between the object's layers, so the tower takes them on thinner layers and grows wider.
+
 > [!TIP]
 > If the plate layout can't avoid a collision, [Combine sparse layers](#combine-sparse-layers) also cuts the time spent on sparse tower layers while keeping the tower level with the model.
 
