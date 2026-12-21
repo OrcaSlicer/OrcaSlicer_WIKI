@@ -33,7 +33,7 @@ Otherwise the provided angle will be used according to:
 - The absolute coordinates + Model rotation: If [Align directions to model](#align-directions-to-model) is enabled
 - The optimal automatic angle + this value: If [Relative Bridge Angle](#relative-bridge-angle) is enabled
 
-External bridges with the Contour Concentric or Spiral Inset [bridge pattern](quality_settings_bridging#bridge-pattern) ignore this angle.
+Only the Rectilinear and One-way Rectilinear [bridge patterns](quality_settings_bridging#bridge-pattern) of external bridges use this angle. The loops and waves of the others ignore it.
 
 > [!NOTE]
 > Use 180° for zero absolute angle.
