@@ -90,6 +90,22 @@ As the seam location forms a weak point in the print, staggering the seam on the
 
 ![seam-staggered-inner](https://github.com/OrcaSlicer/OrcaSlicer_WIKI/blob/main/images/seam/seam-staggered-inner.gif?raw=true)
 
+> [!IMPORTANT]
+> NEW FEATURE: **Staggering that follows the wall order**  
+> Available in: [Nightly builds](https://github.com/OrcaSlicer/OrcaSlicer/releases/tag/nightly-builds).
+
+Each wall starts a little ahead of where the previous one ended, so the nozzle keeps going in the print direction instead of jumping back between walls. The side the inner seams move to depends on the [Walls printing order](quality_settings_wall_and_surfaces#walls-printing-order):
+
+- **Inner/Outer**: the inner walls print before the outer wall, so their seams sit behind the outer seam.
+- **Outer/Inner**: the inner walls print after the outer wall, so their seams sit ahead of it.
+- **Inner/Outer/Inner**: the inner wall next to the outer one has its seam ahead of the outer seam, the deeper walls behind it.
+
+![seam-staggered-inner-orders](https://github.com/OrcaSlicer/OrcaSlicer_WIKI/blob/main/images/seam/seam-staggered-inner-orders.png?raw=true)
+
+The numbers mark where each wall starts, in print order. The black arrow is the print direction.
+
+With [Reverse on even](quality_settings_overhangs#reverse-on-even), the inner seams of the reversed layers move to the opposite side. If only the [internal walls are reversed](quality_settings_overhangs#reverse-internal-only), the nozzle still has to turn around between the inner and outer walls of those layers.
+
 ### Seam gap
 
 [Mode](option_mode): `Advanced`.  
