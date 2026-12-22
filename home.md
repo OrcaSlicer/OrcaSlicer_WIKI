@@ -212,6 +212,8 @@ OrcaSlicer is a powerful open source slicer for FFF (FDM) 3D Printers. This wiki
     - [Assembly Tools](prepare_assembly_tools)
         - [<img alt="toolbar_assembly_dark" src="https://github.com/OrcaSlicer/OrcaSlicer/blob/main/resources/images/toolbar_assembly_dark.svg?raw=true" height="22"> Assemble](prepare_assembly_tools#assemble)
         - [<img alt="toolbar_assemble_dark" src="https://github.com/OrcaSlicer/OrcaSlicer/blob/main/resources/images/toolbar_assemble_dark.svg?raw=true" height="22"> Assembly View](prepare_assembly_tools#assembly-view)
+- Preview
+    - [Pauses, Custom G-code and Filament Changes](prepare_pauses_and_filament_changes)
 
 ## Calibrations
 
