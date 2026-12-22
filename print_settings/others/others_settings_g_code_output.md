@@ -8,6 +8,7 @@ These settings control how G-code is generated and formatted. They impact readab
 - [High precision G-code](#high-precision-g-code)
 - [Label Objects](#label-objects)
 - [Exclude Objects](#exclude-objects)
+- [Overhang metadata](#overhang-metadata)
 - [Filename Format](#filename-format)
 - [Change extrusion role G-code](#change-extrusion-role-g-code)
 
@@ -92,6 +93,51 @@ Controls the precision of the exclude-object outlines simplified via the Douglas
 * **Default:** `0.1 mm`.
 * **When to adjust:** If your printer has a limited CPU capacity and you are printing a full plate with many objects, highly detailed outlines can generate very large arrays. Processing these lines or running macros that iterate over them (such as KAMP adaptive meshing) can cause Klipper to trigger a `Timer too close` error.
 * **Recommendation:** Raising this value to `0.2 mm` - `0.4 mm` significantly reduces the total number of points and prevents printer timeouts, with a negligible impact on outline precision. Setting it to `0` retains every point of the convex hull.
+
+## Overhang metadata
+
+[Mode](option_mode): `Advanced`.  
+[Variable](built_in_placeholders_variables): `gcode_overhangs`.  
+[Type](option_type#boolean): `Boolean`.  
+[CLI Example](cli_mode#setting-overrides): `--gcode-overhangs=1`.  
+
+> [!IMPORTANT]
+> NEW FEATURE: **Overhang view in Preview**  
+> Available in: [Nightly builds](https://github.com/OrcaSlicer/OrcaSlicer/releases/tag/nightly-builds).
+
+In **Advanced** mode, open **Process > Others > G-code output** and enable **Overhang metadata**. Slice the plate again, then select **Overhang** from the color scheme menu in **Preview**. If the option is missing from the menu, check that the G-code contains overhang comments. You can reopen a file that contains them even with the setting turned off.
+
+The setting is off by default. It adds comments only for **walls, top and bottom surfaces, and external bridges**, even when [Verbose G-code](#verbose-g-code) is off. This can increase slicing time and file size. The printer commands stay the same.
+
+### Reading the colors
+
+By default, the legend shows angles from 0° to 90° on a linear scale. On an outer wall, 0° means vertical and 90° means horizontal. In the yellow band halfway up this bowl, the wall extends 0.2 mm outward per 0.2 mm layer. That gives an angle of **45°**.
+
+![overhang_preview_angle](https://github.com/OrcaSlicer/OrcaSlicer_WIKI/blob/main/images/overhangs/overhang_preview_angle.png?raw=true)
+
+Turn on **Show as percentage** to see how much of the line width is unsupported. The same band reads **50%** because the 0.2 mm offset is half the 0.4 mm outer wall width. With a different line width or layer height, the same angle can give a different percentage. The scale stops at 100%, even if a wall extends farther than one line width.
+
+![overhang_preview_percentage](https://github.com/OrcaSlicer/OrcaSlicer_WIKI/blob/main/images/overhangs/overhang_preview_percentage.png?raw=true)
+
+**Show as logarithmic scale** makes small differences near 0 easier to see. It works in both units.
+
+OrcaSlicer compares walls with the outline of the layer below. An inner wall shows the angle of its own outer edge, which can differ from the angle of the model surface. For very wide lines, Preview may limit the displayed width. The angle calculation still uses the full width.
+
+For top and bottom surfaces and external bridges, OrcaSlicer checks how much of the line width extends over gaps between walls and fills printed on the layer below. A fully unsupported section reads 90° or 100%. On a flat top surface, small colored spots near the walls mark such gaps. Measured lines on the first layer or the first object layer above a raft read 0.
+
+A single G-code move can change color along its length. With **Arc fitting** enabled, each segment used to draw an arc shows the largest overhang on that segment. This can make a short overhang look longer. The position marker and line properties show the largest value for the entire G-code line.
+
+### Gray lines and supports
+
+Gray means **N/A**. OrcaSlicer skips overhang measurements for sparse and internal solid infill, internal bridges, gap fill, ironing, supports, skirts, brims and the wipe tower. In this cross-section, the gray gyroid infill has no reading. The dark blue walls around it have a reading close to 0°.
+
+![overhang_preview_infill](https://github.com/OrcaSlicer/OrcaSlicer_WIKI/blob/main/images/overhangs/overhang_preview_infill.png?raw=true)
+
+Turn on **Hide supports** to inspect the underside of a model. This hides support material, transitions and interfaces only in the **Overhang** view. The option is off by default. You can switch it on and off without slicing again. Supports are excluded from the overhang calculation either way.
+
+| Supports visible (default) | Hide supports enabled |
+| --- | --- |
+| ![overhang_preview_supports_visible](https://github.com/OrcaSlicer/OrcaSlicer_WIKI/blob/main/images/overhangs/overhang_preview_supports_visible.png?raw=true) | ![overhang_preview_supports_hidden](https://github.com/OrcaSlicer/OrcaSlicer_WIKI/blob/main/images/overhangs/overhang_preview_supports_hidden.png?raw=true) |
 
 ## Filename Format
 
