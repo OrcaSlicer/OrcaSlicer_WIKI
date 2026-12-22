@@ -108,7 +108,7 @@ Each wall starts a little ahead of where the previous one ended, so the nozzle k
 |---|---|---|
 | ![seam-staggered-inner-outer](https://github.com/OrcaSlicer/OrcaSlicer_WIKI/blob/main/images/seam/seam-staggered-inner-outer.png?raw=true) | ![seam-staggered-outer-inner](https://github.com/OrcaSlicer/OrcaSlicer_WIKI/blob/main/images/seam/seam-staggered-outer-inner.png?raw=true) | ![seam-staggered-inner-outer-inner](https://github.com/OrcaSlicer/OrcaSlicer_WIKI/blob/main/images/seam/seam-staggered-inner-outer-inner.png?raw=true) |
 
-With [Reverse on even](quality_settings_overhangs#reverse-on-even), the inner seams of the reversed layers move to the opposite side. If only the [internal walls are reversed](quality_settings_overhangs#reverse-internal-only), the nozzle still has to turn around between the inner and outer walls of those layers.
+With [Reverse on even](quality_settings_overhangs#reverse-on-even), the inner seams of the reversed layers move to the opposite side. If only the [internal walls are reversed](quality_settings_overhangs#reverse-internal-only), the nozzle has to turn around between the inner and outer walls of those layers, but each wall still starts ahead in the direction the previous one was printed.
 
 ### Seam gap
 
