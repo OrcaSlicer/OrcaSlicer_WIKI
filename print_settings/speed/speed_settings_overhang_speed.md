@@ -149,12 +149,24 @@ The points must follow these rules:
 
 Slicing prints a speed below 1 mm/s at 1 mm/s.
 
-**Import CSV** and **Paste** replace the whole table, so they take the table as **Export CSV** writes it: two columns, overhang and speed, a first row at 0% with the wall speed the editor shows, and the speeds as plain numbers in the editor's unit, without `%`.
-
-In the setting's text, each point is an `overhang,speed` pair, and the pairs are separated by `;`. A speed in % ends with `%`. The point at 0% isn't written, so this text can't be pasted into the editor. The curve in the picture above is written as:
+**Import CSV** and **Paste** replace the whole table, so the points start with the one at 0%, at the wall speed the editor shows. The speeds are plain numbers in the editor's unit, without `%`. With an outer wall speed of 200 mm/s, this text pastes the curve in the picture above:
 
 ```text
-10,200;25,200;50,50;75,30;87,10;100,50
+0,200;
+10,200;
+25,200;
+50,50;
+75,30;
+87,10;
+100,50;
+```
+
+A preset or project file keeps the curve as one line of text for each nozzle variant. The point at 0% is left out there, because it is always the wall speed, and speeds in % end with `%`. The same curve is saved as:
+
+```json
+"overhang_speed_model": [
+    "10,200;25,200;50,50;75,30;87,10;100,50"
+]
 ```
 
 While the model is in use, a curve that breaks the rules, written by hand for example, stops slicing before it starts, with an error that names its row in the editor's table. The error also names the object if the curve is set for an object or one of its parts, and the extruder and its nozzle variant if each nozzle has a curve of its own. The curves of all the printer's nozzles with the model on are checked, including those of nozzles the plate does not use.
