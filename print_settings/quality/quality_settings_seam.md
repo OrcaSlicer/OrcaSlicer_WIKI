@@ -88,15 +88,15 @@ This option places the seam randomly across the object, which can help to distri
 [CLI Example](cli_mode#setting-overrides): `--staggered-inner-seams=1`.  
 As the seam location forms a weak point in the print, staggering the seam on the internal perimeters can help reduce stress points. This setting shifts the seam of each internal wall along the loop, away from the external perimeter seam, by an amount based on the wall's depth, forming a zigzag pattern. This way, the internal and external seams don't all align at the same point, distributing those weak points further away from the seam location, hence making the part stronger. It can also help improve the water tightness of your model.
 
+> [!IMPORTANT]
+> NEW FEATURE: **Staggering that follows the wall order**  
+> Available in: [Nightly builds](https://github.com/OrcaSlicer/OrcaSlicer/releases/tag/nightly-builds).
+
 | Disabled | Enabled |
 |---|---|
 | ![seam-staggered-disabled](https://github.com/OrcaSlicer/OrcaSlicer_WIKI/blob/main/images/seam/seam-staggered-disabled.png?raw=true) | ![seam-staggered-inner-outer](https://github.com/OrcaSlicer/OrcaSlicer_WIKI/blob/main/images/seam/seam-staggered-inner-outer.png?raw=true) |
 
 The numbers mark where each wall starts, in print order. The gray arrow is the print direction.
-
-> [!IMPORTANT]
-> NEW FEATURE: **Staggering that follows the wall order**  
-> Available in: [Nightly builds](https://github.com/OrcaSlicer/OrcaSlicer/releases/tag/nightly-builds).
 
 Each wall starts a little ahead of where the previous one ended, so the nozzle keeps going in the print direction instead of jumping back between walls. The side the inner seams move to depends on the [Walls printing order](quality_settings_wall_and_surfaces#walls-printing-order):
 
