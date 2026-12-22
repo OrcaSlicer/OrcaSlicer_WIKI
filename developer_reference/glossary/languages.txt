@@ -20,3 +20,4 @@ zh_TW
 th
 vi
 eu
+gl

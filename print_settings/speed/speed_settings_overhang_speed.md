@@ -196,13 +196,19 @@ A speed above the wall speed prints faster only with [Allow overhang speeds abov
 ## Bridge speed
 
 [Mode](option_mode): `Advanced`.  
-[Variables](built_in_placeholders_variables): `bridge_speed`, `internal_bridge_speed`, `bridge_volumetric_flow`, `internal_bridge_volumetric_flow`.  
-[Type](option_type): `bridge_speed` (Float list), `internal_bridge_speed` (Float or Percentage list), `bridge_volumetric_flow` (Float or Percentage list), `internal_bridge_volumetric_flow` (Float or Percentage list).  
+[Variables](built_in_placeholders_variables): `bridge_speed`, `internal_bridge_speed`, `bridge_volumetric_flow`, `internal_bridge_volumetric_flow`, `wave_bridge_speed`.  
+[Type](option_type): `bridge_speed` (Float list), `internal_bridge_speed` (Float or Percentage list), `bridge_volumetric_flow` (Float or Percentage list), `internal_bridge_volumetric_flow` (Float or Percentage list), `wave_bridge_speed` (Float or Percentage list).  
 [CLI Example](cli_mode#setting-overrides): `--bridge-speed=1` (`bridge_speed` shown; other variables above follow their own type).  
 Set speed for external and internal bridges.  
 It's usually recommended to increase internal bridge speed to reduce print time, while external bridge speed should be reduced to improve print quality.  
 The internal bridge speed can be set in mm/s or as a percentage of the external bridge speed (default 150%).  
 With [Volumetric speeds](speed_settings_other_layers_speed#volumetric-speeds) enabled, both are set as volumetric speeds instead, 25% for external and 40% for internal bridges by default.  
 The external bridge speed is also limited by the filament's [Max external volumetric speed](material_volumetric_speed_limitation#max-external-volumetric-speed).
+
+The wave bridge speed is for the external bridges printed as [waves](quality_settings_bridging#waves), and only shows when a bridge can print that way. It can be set in mm/s (default 2 mm/s) or as a percentage of the external bridge speed, also with Volumetric speeds enabled. Each line of a wave has to cool before the next one holds on to it, so waves need a much lower speed than other bridges.
+
+> [!IMPORTANT]
+> NEW FEATURE: **Wave bridge speed**  
+> Available in: [Nightly builds](https://github.com/OrcaSlicer/OrcaSlicer/releases/tag/nightly-builds).
 
 When [Slow down for overhang](#slow-down-for-overhang) is enabled and [Slow down for curled perimeters](#slow-down-for-curled-perimeters) is disabled, the external bridge speed also applies to overhang walls supported by less than 13% of their line width: their speed blends from the 75–100% [overhang speed](#speed) to the external bridge speed as the support drops to 0%. An [overhang speed model](#overhang-speed-model) in use sets their speed instead, except for the walls that [Detect overhang wall](quality_settings_overhangs#detect-overhang-wall) prints with the bridge settings, which it can only slow down.
