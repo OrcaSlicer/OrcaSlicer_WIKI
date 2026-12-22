@@ -164,7 +164,7 @@ Presets are a convenient way to save and manage specific settings and configurat
 This tool allows you to export a bundle of presets that you can use to share specific settings and configurations with others or to back up your presets for future use.
 
 - **Printer config bundle:** Export Printer and all the filament and process presets that belongs to the printer in a `.orca_printer` format.
-- **Filament bundle:** Export user's filamnets presets set in a `.orca_filaments` format.
+- **Filament bundle:** Export user's filaments presets set in a `.orca_filaments` format.
 - **Printer presets:** Export user's printer presets set in a `.zip` file.
 - **Filament presets:** Export user's filament presets set in a `.zip` file.
 - **Process presets:** Export user's process presets set in a `.zip` file.
