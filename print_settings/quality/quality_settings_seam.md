@@ -88,7 +88,27 @@ This option places the seam randomly across the object, which can help to distri
 [CLI Example](cli_mode#setting-overrides): `--staggered-inner-seams=1`.  
 As the seam location forms a weak point in the print, staggering the seam on the internal perimeters can help reduce stress points. This setting shifts the seam of each internal wall along the loop, away from the external perimeter seam, by an amount based on the wall's depth, forming a zigzag pattern. This way, the internal and external seams don't all align at the same point, distributing those weak points further away from the seam location, hence making the part stronger. It can also help improve the water tightness of your model.
 
-![seam-staggered-inner](https://github.com/OrcaSlicer/OrcaSlicer_WIKI/blob/main/images/seam/seam-staggered-inner.gif?raw=true)
+> [!IMPORTANT]
+> NEW FEATURE: **Staggering that follows the wall order**  
+> Available in: [Nightly builds](https://github.com/OrcaSlicer/OrcaSlicer/releases/tag/nightly-builds).
+
+| Disabled | Enabled |
+|---|---|
+| ![seam-staggered-disabled](https://github.com/OrcaSlicer/OrcaSlicer_WIKI/blob/main/images/seam/seam-staggered-disabled.png?raw=true) | ![seam-staggered-inner-outer](https://github.com/OrcaSlicer/OrcaSlicer_WIKI/blob/main/images/seam/seam-staggered-inner-outer.png?raw=true) |
+
+The numbers mark where each wall starts, in print order. The gray arrow is the print direction.
+
+Each wall starts a little ahead of where the previous one ended, so the nozzle keeps going in the print direction instead of jumping back between walls. The side the inner seams move to depends on the [Walls printing order](quality_settings_wall_and_surfaces#walls-printing-order):
+
+- **Inner/Outer**: the inner walls print before the outer wall, so their seams sit behind the outer seam.
+- **Outer/Inner**: the inner walls print after the outer wall, so their seams sit ahead of it.
+- **Inner/Outer/Inner**: the inner wall next to the outer one has its seam ahead of the outer seam, the deeper walls behind it.
+
+| Inner/Outer | Outer/Inner | Inner/Outer/Inner |
+|---|---|---|
+| ![seam-staggered-inner-outer](https://github.com/OrcaSlicer/OrcaSlicer_WIKI/blob/main/images/seam/seam-staggered-inner-outer.png?raw=true) | ![seam-staggered-outer-inner](https://github.com/OrcaSlicer/OrcaSlicer_WIKI/blob/main/images/seam/seam-staggered-outer-inner.png?raw=true) | ![seam-staggered-inner-outer-inner](https://github.com/OrcaSlicer/OrcaSlicer_WIKI/blob/main/images/seam/seam-staggered-inner-outer-inner.png?raw=true) |
+
+With [Reverse on even](quality_settings_overhangs#reverse-on-even), the inner seams of the reversed layers move to the opposite side. If only the [internal walls are reversed](quality_settings_overhangs#reverse-internal-only), the nozzle has to turn around between the inner and outer walls of those layers, but each wall still starts ahead in the direction the previous one was printed.
 
 ### Seam gap
 
