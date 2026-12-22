@@ -103,7 +103,7 @@ Controls the precision of the exclude-object outlines simplified via the Douglas
 
 > [!IMPORTANT]
 > NEW FEATURE: **Overhang view in Preview**  
-> This view requires a build that includes [OrcaSlicer #15446](https://github.com/OrcaSlicer/OrcaSlicer/pull/15446).
+> Available in: [Nightly builds](https://github.com/OrcaSlicer/OrcaSlicer/releases/tag/nightly-builds).
 
 In **Advanced** mode, open **Process > Others > G-code output** and enable **Overhang metadata**. Slice the plate again, then select **Overhang** from the color scheme menu in **Preview**. If the option is missing from the menu, check that the G-code contains overhang comments. You can reopen a file that contains them even with the setting turned off.
 
