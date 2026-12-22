@@ -271,6 +271,7 @@ The editor shows the points on a graph and in a table, and draws the same curve 
 - **Add point** inserts a point in the middle of the gap after the selected point, or in the nearest gap with room for it. In an empty table it inserts a minimal valid curve.
 - **Remove point** deletes the selected point.
 - **Reset to defaults** restores the default model.
+- `Ctrl + Z` undoes the last change of the points: a moved or edited point, an added or removed one, a reset, an import or a paste. `Ctrl + Y` or `Ctrl + Shift + Z` redoes it. On macOS, use `Cmd` instead of `Ctrl`. While you type in a cell, these keys act on the typed text.
 
 A point that breaks one of the rules is reported below the graph with its table row. **OK**, **Export CSV** and **Add point** stay disabled until it is corrected, and the graph shows no curve meanwhile.
 

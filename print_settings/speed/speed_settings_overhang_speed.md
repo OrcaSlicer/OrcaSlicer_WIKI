@@ -115,9 +115,10 @@ While the model is empty, the five overhang speeds apply. Enabling **Use speed m
 
 - their speeds at 10%, 25%, 50%, 75% and 87%;
 - at 100%, the external bridge speed, or the 75–100% speed with [Slow down for curled perimeters](#slow-down-for-curled-perimeters) enabled, but not above the wall speed;
-- if the 0–10% speed is set, the wall speed up to the edge of the slicing inaccuracy, so that supported walls keep their speed.
+- if the 0–10% speed is set and the slicing inaccuracy is below 10%, the wall speed up to the edge of the inaccuracy, so that supported walls keep their speed.
 
-This curve passes through the same speeds as the five overhang speeds but blends between them smoothly instead of linearly, so walls between its points print at slightly different speeds. Disabling **Use speed model** again before the curve is changed empties the model again.
+This curve passes through the same speeds as the five overhang speeds but blends between them smoothly instead of linearly, so walls between its points print at slightly different speeds. Disabling **Use speed model** again before the curve is changed or saved in the preset empties the model again.  
+The model stays empty when these speeds, the bridge speed included, mix mm/s and % and there is no outer wall speed to convert them with. The five overhang speeds apply then, although the Expert mode hides them.
 
 > [!NOTE]
 > The filled curve uses the outer wall speed for its points at the wall speed, in mm/s, and to convert speeds set in the other unit. An inner wall with another speed than the outer wall can therefore print at other speeds than with the five overhang speeds. For example, with a 200 mm/s outer wall, a 300 mm/s inner wall and the 0–10% and 10–25% speeds unset, a curve in mm/s has 200 mm/s at 10% and 25%, so the inner wall slows down to 200 mm/s on small overhangs.  
@@ -134,8 +135,8 @@ Click **Set ...** next to **Speed model** to open the editor. It works like the 
 In this editor:
 
 - The first row, at 0%, is the wall speed: 100%, or the outer wall speed in mm/s. It is locked and isn't saved.
-- **Speed unit** switches the speeds between % and mm/s and converts the points with the outer wall speed. It is disabled when there is no outer wall speed to convert with.
-- On printers with several nozzle variants, the buttons at the top left choose the variant whose curve the editor shows. **OK** saves the curves of all variants.
+- **Speed unit** switches the speeds between % and mm/s and converts the points with the outer wall speed. It is disabled when there is no outer wall speed to convert with. Undo and redo restore the unit too.
+- On printers with several nozzle variants, the buttons at the top left choose the variant whose curve the editor shows. **OK** saves the curves of all variants. Each curve has its own undo history.
 - **Reset to defaults** loads the curve of the parent preset's five overhang speeds, at the wall and bridge speeds of the settings being edited. It empties the table when that curve can't be converted to the editor's unit, without an outer wall speed.
 - In an empty table, **Add point** inserts a flat curve at the wall speed, from 0% to 100%.
 - The hatched area at the left of the graph is the slicing inaccuracy: the overhang a fully supported wall can read because the wall and the layer below are simplified. It is the [Resolution](quality_settings_precision#resolution) plus 0.0025 mm, or with the [Arachne](quality_settings_wall_generator#arachne) wall generator the [Maximum wall deviation](quality_settings_wall_generator#maximum-wall-deviation) plus 0.0025 mm if that is larger, as a part of the outer wall line width. The note above the graph gives its width. The curve's speeds in this area also apply to those supported walls.
@@ -149,19 +150,13 @@ The points must follow these rules:
 
 Slicing prints a speed below 1 mm/s at 1 mm/s.
 
-**Import CSV** and **Paste** replace the whole table, so the points start with the one at 0%, at the wall speed the editor shows. The speeds are plain numbers in the editor's unit, without `%`. With an outer wall speed of 200 mm/s, this text pastes the curve in the picture above:
+**Import CSV** and **Paste** replace the whole table. The point at 0% can be left out, because it is always the wall speed; if it is there, its speed must be the one the editor shows. Speeds are in the unit the editor shows, or in % when they end with `%`. With the editor in mm/s, this text pastes the curve in the picture above:
 
 ```text
-0,200;
-10,200;
-25,200;
-50,50;
-75,30;
-87,10;
-100,50;
+10,200;25,200;50,50;75,30;87,10;100,50
 ```
 
-A preset or project file keeps the curve as one line of text for each nozzle variant. The point at 0% is left out there, because it is always the wall speed, and speeds in % end with `%`. The same curve is saved as:
+A preset or project file keeps the curve as the same text, one line for each nozzle variant, always without the point at 0%:
 
 ```json
 "overhang_speed_model": [
@@ -196,7 +191,7 @@ Each field is labelled with an overhang range. Across that range, the speed blen
 The 0–10% speed is off by default (0): walls that overhang less than 10% then print at the wall speed.  
 When it is set, its blend starts past the slicing inaccuracy, the [Resolution](quality_settings_precision#resolution) plus 0.0025 mm. With the [Arachne](quality_settings_wall_generator#arachne) wall generator, the [Maximum wall deviation](quality_settings_wall_generator#maximum-wall-deviation) replaces the Resolution if it is larger. A wall that reads as slightly overhanging only because it and the layer below were simplified keeps its speed. If this inaccuracy reaches 10% of the line width, the speed changes straight to the 0–10% speed at 10%.
 
-Above 87%, the 75–100% speed holds up to 100% while [Slow down for curled perimeters](#slow-down-for-curled-perimeters) is enabled. Otherwise, the speed blends into the external [bridge speed](#bridge-speed) at 100%. At 100%, the speed is never above the wall speed, so a 75–100% speed above the wall speed blends back down over this last range.
+Above 87%, the 75–100% speed holds up to 100% while [Slow down for curled perimeters](#slow-down-for-curled-perimeters) is enabled. Otherwise, the speed blends into the external [bridge speed](#bridge-speed) at 100%. At 100%, the speed is never above the wall speed, so a 75–100% speed above the wall speed blends back down over this last range. An [overhang speed model](#overhang-speed-model) in use has its own speeds there.
 
 If expressed as a percentage, the speed is calculated from the [outer wall speed](speed_settings_other_layers_speed#outer-wall) for outer walls and from the [inner wall speed](speed_settings_other_layers_speed#inner-wall) for inner walls, after the filament's volumetric speed limits and, on [scarf joint seams](quality_settings_seam#scarf-joint-seam), the scarf joint speed.  
 A speed above the wall speed prints faster only with [Allow overhang speeds above wall speed](#allow-overhang-speeds-above-wall-speed) enabled. Otherwise, the wall prints at the wall speed over that range.
