@@ -163,14 +163,16 @@ For example, the following sample G-codes can detect the selected bed type and a
 {endif}
 ```
 
-Available bed types are:
+`curr_bed_type` holds the bed type's internal name, which for three of them differs from the name the bed type list shows:
 
-- Smooth Cool Plate
-- Smooth High Temp Plate
-- Textured Cool Plate
-- Textured PEI Plate
-- Engineering Plate
-- Cool Plate (SuperTack)
+| Bed type list | `curr_bed_type` |
+| --- | --- |
+| Cool Plate (SuperTack) | `Supertack Plate` |
+| Smooth Cool Plate | `Cool Plate` |
+| Textured Cool Plate | `Textured Cool Plate` |
+| Engineering Plate | `Engineering Plate` |
+| Smooth High Temp Plate | `High Temp Plate` |
+| Textured PEI Plate | `Textured PEI Plate` |
 
 ## Best object position
 
