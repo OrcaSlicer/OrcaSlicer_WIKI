@@ -172,7 +172,7 @@ Example G-codes:
 [Variable](built_in_placeholders_variables): `machine_pause_gcode`.  
 [Type](option_type#text): `Text`.  
 [CLI Example](cli_mode#setting-overrides): `--machine-pause-gcode=value`.  
-This G-code will be used as a code for the pause print. Users can insert pause G-code in the G-code viewer.
+This G-code will be used as a code for the pause print. Users can [insert pause G-code in the Preview](prepare_pauses_and_filament_changes).
 
 ## Template Custom G-code
 
@@ -180,4 +180,5 @@ This G-code will be used as a code for the pause print. Users can insert pause G
 [Variable](built_in_placeholders_variables): `template_custom_gcode`.  
 [Type](option_type#text): `Text`.  
 [CLI Example](cli_mode#setting-overrides): `--template-custom-gcode=value`.  
-This section allows users to define custom G-code templates that can be reused across different print jobs. Users can create and manage their own G-code snippets for various purposes.
+This section allows users to define custom G-code templates that can be reused across different print jobs. Users can create and manage their own G-code snippets for various purposes.  
+The template can be [inserted in the Preview](prepare_pauses_and_filament_changes).

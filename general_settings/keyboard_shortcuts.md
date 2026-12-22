@@ -188,7 +188,8 @@ Available while the object list has focus.
 
 ## Preview
 
-Available while the 3D view on the Preview tab has focus.
+Available while the 3D view on the Preview tab has focus.  
+Right-click the handle of a slider to [add a pause, a custom G-code or a filament change](prepare_pauses_and_filament_changes).
 
 | Key | Action |
 | --- | --- |
