@@ -14,9 +14,15 @@ The prime tower can be used to clean up residue on the nozzle and stabilize the 
 [Mode](option_mode): `Advanced`.  
 [Variable](built_in_placeholders_variables): `prime_tower_skip_points`.  
 [Type](option_type#boolean): `Boolean`.  
-[CLI Example](cli_mode#setting-overrides): `--prime-tower-skip-points=1`.  
+[CLI Example](cli_mode#setting-overrides): `--prime-tower-skip-points=1`.
 
 Leaves a short gap in the outer wall of the prime tower where each tool change starts its purge, so the nozzle enters the tower through the gap instead of crossing the printed wall. Enabled by default. It has no effect on the [Cone](#cone) wall of the Type 2 tower.
+
+## Dry travel when leaving
+
+Keeps the tool from stopping on the tower after its retract: it travels 3 mm further out first. Any eventual drip then falls beside the tower instead of on top, where it could build up and be hit by the nozzle.
+
+Type 2 tower only, on a multi-tool printer with filament multitool ramming, [Skip points](#skip-points) on and a wall type other than [Cone](#cone). If the bed has no room beside the tower, the tool stops where its retract ends. Off by default.
 
 ## Enable tower interface features
 
@@ -182,7 +188,7 @@ Rounds the corners of the prime tower's rib wall.
 [Mode](option_mode): `Advanced`.  
 [Variable](built_in_placeholders_variables): `wipe_tower_no_sparse_layers`.  
 [Type](option_type#boolean): `Boolean`.  
-[CLI Example](cli_mode#setting-overrides): `--wipe-tower-no-sparse-layers=1`.  
+[CLI Example](cli_mode#setting-overrides): `--wipe-tower-no-sparse-layers=1`.
 
 If enabled, the prime tower is not printed on layers with no tool changes. The tower therefore stays low while the model keeps rising, and on the next layer that does have a tool change the extruder travels back down to print it.
 
@@ -199,7 +205,7 @@ Because the tower ends up below the model, the toolhead has to reach down to it 
 [Mode](option_mode): `Advanced`.  
 [Variable](built_in_placeholders_variables): `wipe_tower_sparse_layers_combination`.  
 [Type](option_type#boolean): `Boolean`.  
-[CLI Example](cli_mode#setting-overrides): `--wipe-tower-sparse-layers-combination=1`.  
+[CLI Example](cli_mode#setting-overrides): `--wipe-tower-sparse-layers-combination=1`.
 
 If enabled, consecutive layers on which the prime tower has no filament change (sparse layers) are printed as a single thicker tower layer instead of one thin layer each, the same way [Infill Combination](strength_settings_advanced#infill-combination) merges sparse infill. The merged layer is printed on the last layer of the run, at the combined height of all the layers it covers, and the layers below it skip the tower entirely.
 
@@ -233,7 +239,7 @@ With Marlin firmware, the printer beeps and pauses after priming: if the print o
 [Mode](option_mode): `Advanced`.  
 [Variable](built_in_placeholders_variables): `belt_purge_tower_width`.  
 [Type](option_type#integer-float-percentage): `Float`.  
-[CLI Example](cli_mode#setting-overrides): `--belt-purge-tower-width=1`.  
+[CLI Example](cli_mode#setting-overrides): `--belt-purge-tower-width=1`.
 
 Sets the width of the [belt purge tower](printer_multimaterial_wipe_tower#belt-purge-tower), measured across the belt. This tower replaces the prime tower on belt printers. The setting is shown when the belt purge tower is enabled in the printer settings.
 
