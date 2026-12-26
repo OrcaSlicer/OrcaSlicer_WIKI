@@ -246,9 +246,9 @@ If disabled, the number of inner walls that keeps them closest to their line wid
 
 [Mode](option_mode): `Advanced`.  
 [Variable](built_in_placeholders_variables): `argentum_min_inner_wall_length`.  
-[Type](option_type#integer-float-percentage): `Float`.  
-[CLI Example](cli_mode#setting-overrides): `--argentum-min-inner-wall-length=20`.  
-An inner wall shorter than this isn't printed on its own if there is a longer one beside it. Instead, the longer wall turns aside and runs around the short one on its way, which saves starts and stops.
+[Type](option_type#integer-float-percentage): `Float or Percentage`.  
+[CLI Example](cli_mode#setting-overrides): `--argentum-min-inner-wall-length=10`.  
+An inner wall shorter than this isn't printed on its own if there is a longer one beside it. Instead, the longer wall turns aside and runs around the short one on its way, which saves starts and stops. It can be a length in mm or a percentage of the diameter of the nozzle that prints the inner walls: with a 0.4 mm nozzle, `2500%` is 10 mm.
 
 Areas smaller than the [minimum sparse infill threshold](strength_settings_advanced#minimum-sparse-infill-threshold), or too narrow for infill, are then filled with inner walls too, instead of short lines of solid infill. Top and bottom surfaces keep their pattern.
 
