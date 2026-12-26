@@ -24,6 +24,7 @@ The Wall Generator defines how the outer and inner walls (perimeters) of the mod
     - [Argentum minimum line width](#argentum-minimum-line-width)
     - [Argentum maximum line width](#argentum-maximum-line-width)
     - [Argentum maximum gap fill width](#argentum-maximum-gap-fill-width)
+    - [Argentum maximum surface gap fill width](#argentum-maximum-surface-gap-fill-width)
     - [Argentum prefer wider walls](#argentum-prefer-wider-walls)
     - [Argentum minimum inner wall length](#argentum-minimum-inner-wall-length)
 
@@ -229,6 +230,21 @@ Set it to `0` to leave these strips to infill, which may not print anything in t
 
 > [!NOTE]
 > [Filter out tiny gaps](strength_settings_infill#filter-out-tiny-gaps) applies to these lines too. A strip whose line is filtered out stays empty.
+
+### Argentum maximum surface gap fill width
+
+[Mode](option_mode): `Advanced`.  
+[Variable](built_in_placeholders_variables): `argentum_max_surface_gap_fill_width`.  
+[Type](option_type#integer-float-percentage): `Percentage`.  
+[CLI Example](cli_mode#setting-overrides): `--argentum-max-surface-gap-fill-width=0%`.  
+The [maximum gap fill width](#argentum-maximum-gap-fill-width) for strips on a top or bottom surface. Expressed as a percentage of nozzle diameter.
+
+- **0** gives these strips the [surface pattern](strength_settings_top_bottom_shells#surface-pattern), like the rest of the surface. Narrow strips are then printed as many short lines.
+- **Higher values** close more of them with a single line of gap infill, which prints faster but looks different from the surface around it.
+
+Where only part of a strip is on a surface, only that part uses this value. It has no effect on surfaces without [shell layers](strength_settings_top_bottom_shells). Gaps that infill can't reach are always left to gap infill.
+
+![argentum-maximum-surface-gap-fill-width](https://github.com/OrcaSlicer/OrcaSlicer_WIKI/blob/main/images/WallGenerator/argentum-maximum-surface-gap-fill-width.png?raw=true)
 
 ### Argentum prefer wider walls
 
