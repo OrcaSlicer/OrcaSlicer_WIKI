@@ -185,8 +185,9 @@ The Argentum wall generator places the walls like [Classic](#classic), each one 
 Where there is room for infill, every wall keeps its [line width](quality_settings_line_width). In thinner parts:
 
 - The inner walls change first. The outer wall only changes where there is no room for inner walls, or where they can't close the gap on their own.
-- Both sides of the part get the same number of walls, so the walls are closed loops.
+- Both sides of the part get the same number of walls, so nearly all walls are closed loops.
 - A part with room for only one line gets a single line along its middle. [Detect thin wall](strength_settings_walls#detect-thin-wall) is not needed.
+- A short line beside a small outline, such as a serif of a small letter, prints together with it. The outline opens there, so that is where its [seam](quality_settings_seam) is.
 - What the walls can't close gets a line of gap infill.
 
 Narrow spaces are also closed in parts without infill.
