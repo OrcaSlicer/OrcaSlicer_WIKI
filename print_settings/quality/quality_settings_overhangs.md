@@ -38,7 +38,7 @@ Anchorage spreads outwards, so a loop leaning on a loop that is itself anchored 
 - A loop running alongside a supported wall belongs to the same wall stack and keeps its place before the infill, which needs it as an anchor.
 - A loop that touches nothing has only the infill to rest on, so it is held back and extruded in a second wall pass after the infill of its layer. This includes loops that only the bridges of the layer can anchor, which wait until those bridges are down.
 
-This works with both the classic and Arachne wall generators, and with either setting of [print infill first](quality_settings_wall_and_surfaces#print-infill-first).
+This works with all wall generators, and with either setting of [print infill first](quality_settings_wall_and_surfaces#print-infill-first).
 
 > [!NOTE]
 > Only available when [Detect overhang wall](#detect-overhang-wall) is enabled. If that condition is not met, this setting will be hidden.
