@@ -16,6 +16,7 @@ Support structures are used in 3D printing to provide stability to overhangs and
     - [Grid](#grid)
     - [Snug](#snug)
     - [Organic](#organic)
+        - [Floating support warning](#floating-support-warning)
     - [Tree Slim](#tree-slim)
     - [Tree Strong](#tree-strong)
     - [Tree Hybrid](#tree-hybrid)
@@ -79,7 +80,29 @@ Snug support towers save material and reduce object scarring.
 
 ### Organic
 
-Default style for tree supports. Like Tree Slim, it merges branches more aggressively and saves a lot of material.
+Default style for tree supports. Like Tree Slim, it merges branches more aggressively and saves a lot of material. See [Tree Support](support_settings_tree) for the settings of its branches.
+
+#### Floating support warning
+
+> [!IMPORTANT]
+> NEW FEATURE: **Floating support warning for Organic supports**  
+> Available in: [Nightly builds](https://github.com/OrcaSlicer/OrcaSlicer/releases/tag/nightly-builds).
+
+After slicing, OrcaSlicer checks Organic supports for parts that would be printed with nothing under them. If it finds any, a warning names the object and lists the heights where these parts start. It shows up to five heights, the lowest ones. If there are more, the warning also gives the total number of places.
+
+![support-floating-warning](https://github.com/OrcaSlicer/OrcaSlicer_WIKI/blob/main/images/support/support-floating-warning.png?raw=true)
+
+The warning does not stop you from printing. It is an estimate and can be a false alarm: it can also list lines that hold well enough in practice. Check the places before you change anything:
+
+1. In **Preview**, move the layer slider to one of the listed heights and compare that layer with the one below.
+2. If only a short line or a small piece hangs there and nothing rests on it, you can usually ignore it.
+3. If a larger part starts in the air, try one of these:
+    - Choose a filled [Base Pattern](support_settings_advanced#base-pattern), such as `Rectilinear`. The warning suggests this when the base is hollow.
+    - Reduce the top [Interface spacing](support_settings_advanced#interface-spacing), above all if it is 1 mm or more with the `Rectilinear Interlaced` pattern.
+    - Turn the model, so that the overhang lies differently.
+
+> [!NOTE]
+> No warning does not mean that every line is held. With a filled base, only separate pieces that start in the air are reported, not single lines of the base or the interface that run out over nothing. If the warning goes away after you choose a filled base, check the same heights in the preview again. Organic supports on [belt printers](belt_printing) are not checked.
 
 ### Tree Slim
 

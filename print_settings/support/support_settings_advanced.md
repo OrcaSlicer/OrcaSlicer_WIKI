@@ -44,6 +44,21 @@ Line pattern for the base of the support.
 
 `Default` depends on the support type: normal supports use `Rectilinear`, and tree supports are left `Hollow`, with only the branch walls printed. With the [Tree Hybrid](support_settings_support#tree-hybrid) style, `Default` fills the parts printed as normal support with `Rectilinear` and leaves the branches hollow, while choosing `Rectilinear` fills the branches too.
 
+> [!IMPORTANT]
+> NEW FEATURE: **Inner trees in hollow Organic supports**  
+> Available in: [Nightly builds](https://github.com/OrcaSlicer/OrcaSlicer/releases/tag/nightly-builds).
+
+With the [Organic](support_settings_support#organic) style:
+
+- `Default` and `Hollow` print only the walls of the branches where that is enough. Where an interface or a wall higher up would hang over the empty inside of a branch, thin inner trees grow inside it to hold that part.
+- The other patterns fill the branches with lines, which hold what is above them, so no inner trees are needed. `Lightning` is not supported by this style: OrcaSlicer shows a warning and prints `Rectilinear` instead.
+
+One layer of a support with thick branches, with each kind of base. The small rings in the hollow base are inner trees:
+
+| Hollow (Default) | Filled (Rectilinear) |
+| --- | --- |
+| ![support-organic-base-hollow](https://github.com/OrcaSlicer/OrcaSlicer_WIKI/blob/main/images/support/support-organic-base-hollow.png?raw=true) | ![support-organic-base-filled](https://github.com/OrcaSlicer/OrcaSlicer_WIKI/blob/main/images/support/support-organic-base-filled.png?raw=true) |
+
 ### Base pattern spacing
 
 [Mode](option_mode): `Advanced`.  
@@ -51,6 +66,8 @@ Line pattern for the base of the support.
 [Type](option_type#integer-float-percentage): `Float`.  
 [CLI Example](cli_mode#setting-overrides): `--support-base-pattern-spacing=1`.  
 Spacing between support lines.
+
+A hollow [Organic](support_settings_support#organic) support has no such lines. The setting is therefore disabled for this style when the [Base Pattern](#base-pattern) is `Default` or `Hollow`, unless a [raft](support_settings_raft) is used, whose base layers need the spacing.
 
 ## Pattern angle
 
@@ -72,7 +89,7 @@ The number you set is the total thickness of the dense interface, counted in pri
 
 The top and bottom interfaces are set separately:
 
-- **Top interface layers** (`support_interface_top_layers`) are the layers printed under an overhang, below the [Z distance](#z-distance) gap. These are the ones that determine the finish of the supported surface.
+- **Top interface layers** (`support_interface_top_layers`) are the layers printed under an overhang, below the [Z distance](#z-distance) gap. These are the ones that determine the finish of the supported surface. With the [Organic](support_settings_support#organic) style, a branch that holds a small spot on its own gets them at its tip as well.
 - **Bottom interface layers** (`support_interface_bottom_layers`) are the layers printed where a support lands on top of the model, protecting that surface from the support body. `Same as top` reuses the top value. You can use bottom interfaces on their own, with top interface layers set to `0`.
 
 With both set to `0` there is no interface at all: the support prints all the way through with the [Base Pattern](#base-pattern), which is fastest and easiest to remove but leaves the roughest overhangs.
@@ -101,6 +118,9 @@ Each option lays the interface lines out differently, and all of them are measur
 | `Grid` | Straight lines crossing in a grid on every layer: one set runs along Pattern angle, in line with the [Base Pattern](#base-pattern) below, and the other at 90° to it. |
 
 If [Interface spacing](#interface-spacing) is wide enough that the interface is no longer solid, `Default` and `Rectilinear` switch to the base support pattern so that the sparse lines still anchor to each other.
+
+> [!NOTE]
+> With the [Organic](support_settings_support#organic) style, the interface leaves out the parts of an overhang that are narrower than about one line, such as thin arms and sharp tips. This applies to loops and to straight lines. If an overhang has long parts that thin, set the [Interface spacing](#interface-spacing) to `0`: OrcaSlicer then checks that the interface covers them, and where it cannot, it holds that overhang with separate branch tips instead.
 
 ## Interface spacing
 
@@ -137,6 +157,12 @@ XY separation between an object and its support.
 [Type](option_type#integer-float-percentage): `Float`.  
 [CLI Example](cli_mode#setting-overrides): `--support-object-first-layer-gap=1`.  
 XY separation between an object and its support at the first layer.
+
+> [!IMPORTANT]
+> NEW FEATURE: **Organic supports next to the first layer gap**  
+> Available in: [Nightly builds](https://github.com/OrcaSlicer/OrcaSlicer/releases/tag/nightly-builds).
+
+With the [Organic](support_settings_support#organic) style, the support above the first layer closes this gap gradually over the next layers, so that it does not start in the air next to the model. A branch that stands completely inside the gap, for example in a narrow hole, keeps its base there even though it is closer to the model than the gap.
 
 ## Don't support bridges
 

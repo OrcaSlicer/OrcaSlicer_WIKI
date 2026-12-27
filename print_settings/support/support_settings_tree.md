@@ -2,7 +2,7 @@
 
 This section contains specific settings for tree support structures.
 
-[Tip Diameter](#tip-diameter), [Branch Density](#branch-density), [Branch Diameter Angle](#branch-diameter-angle) and [Preferred Branch Angle](#preferred-branch-angle) apply only to the [Organic](support_settings_support#organic) style. [Branch Distance](#branch-distance), [Branch Diameter](#branch-diameter) and [Branch Angle](#branch-angle) have separate values for the Organic style and for the Tree Slim, Tree Strong and Tree Hybrid styles. [Auto brim width](#auto-brim-width) and [Tree support brim width](#tree-support-brim-width) apply only to the Tree Slim, Tree Strong and Tree Hybrid styles.
+[Tip Diameter](#tip-diameter), [Branch Density](#branch-density), [Branch Diameter Angle](#branch-diameter-angle), [First Layer Diameter](#first-layer-diameter), [Trunk Diameter](#trunk-diameter) and [Preferred Branch Angle](#preferred-branch-angle) apply only to the [Organic](support_settings_support#organic) style. [Branch Distance](#branch-distance), [Branch Diameter](#branch-diameter) and [Branch Angle](#branch-angle) have separate values for the Organic style and for the Tree Slim, Tree Strong and Tree Hybrid styles. [Auto brim width](#auto-brim-width) and [Tree support brim width](#tree-support-brim-width) apply only to the Tree Slim, Tree Strong and Tree Hybrid styles.
 
 ## Tip Diameter
 
@@ -28,6 +28,8 @@ This setting determines the distance between neighboring tree support nodes.
 [CLI Example](cli_mode#setting-overrides): `--tree-support-top-rate=20%`.  
 Adjusts the density of the support structure used to generate the tips of the branches. A higher value results in better overhangs, but the supports are harder to remove. It is therefore recommended to enable top support interfaces instead of using a high branch density value if dense interfaces are needed.
 
+The range is 5% to 100%. A higher value in a project or preset is read as 100%.
+
 ## Branch Diameter
 
 [Mode](option_mode): `Advanced`.  
@@ -43,6 +45,56 @@ This setting determines the initial diameter of support nodes.
 [Type](option_type#integer-float-percentage): `Float`.  
 [CLI Example](cli_mode#setting-overrides): `--tree-support-branch-diameter-angle=1`.  
 The angle of the branches' diameter as they gradually become thicker towards the bottom. An angle of 0 will cause the branches to have uniform thickness over their length. A bit of an angle can increase the stability of the organic support.
+
+Two settings change this near the build plate and for tall trees: [First Layer Diameter](#first-layer-diameter) widens the branches just above the plate, even with an angle of 0, and [Trunk Diameter](#trunk-diameter) limits how thick they get.
+
+## First Layer Diameter
+
+[Mode](option_mode): `Advanced`.  
+[Variable](built_in_placeholders_variables): `tree_support_initial_layer_diameter`.  
+[Type](option_type#integer-float-percentage): `Float`.  
+[CLI Example](cli_mode#setting-overrides): `--tree-support-initial-layer-diameter=1`.  
+
+> [!IMPORTANT]
+> NEW FEATURE: **First Layer Diameter**  
+> Available in: [Nightly builds](https://github.com/OrcaSlicer/OrcaSlicer/releases/tag/nightly-builds).
+
+The diameter every branch tries to reach on the build plate. In the last few millimeters above the plate, thinner branches widen towards it. A wide base holds the support on the plate better, but takes more space on it. The default is 7.5 mm.
+
+| 7.5 mm (default) | 2.5 mm |
+| --- | --- |
+| ![support-tree-first-layer-diameter-default](https://github.com/OrcaSlicer/OrcaSlicer_WIKI/blob/main/images/support/support-tree-first-layer-diameter-default.png?raw=true) | ![support-tree-first-layer-diameter-small](https://github.com/OrcaSlicer/OrcaSlicer_WIKI/blob/main/images/support/support-tree-first-layer-diameter-small.png?raw=true) |
+
+- A tree widens only until its base is as wide as the tree is tall, so supports under low overhangs keep small bases.
+- A value that is not larger than the [Branch Diameter](#branch-diameter) turns the widening off.
+- Branches that stand on the model are not widened.
+- On the first layer, the [Initial layer expansion](support_settings_support#initial-layer-expansion) is added around the base.
+
+> [!TIP]
+> For small models, 2 to 3 mm is recommended. If the supports then come off the plate during printing, raise the value again.
+
+## Trunk Diameter
+
+[Mode](option_mode): `Advanced`.  
+[Variable](built_in_placeholders_variables): `tree_support_trunk_diameter`.  
+[Type](option_type#integer-float-percentage): `Float`.  
+[CLI Example](cli_mode#setting-overrides): `--tree-support-trunk-diameter=1`.  
+
+> [!IMPORTANT]
+> NEW FEATURE: **Trunk Diameter**  
+> Available in: [Nightly builds](https://github.com/OrcaSlicer/OrcaSlicer/releases/tag/nightly-builds).
+
+The largest diameter a branch may reach, including its base on the build plate. The default is 0, which means no limit.
+
+Branches get thicker towards the bottom by the [Branch Diameter Angle](#branch-diameter-angle). With the default angle of 5°, that is about 1.75 mm of diameter for every 10 mm of height, so the trunks under a tall model can become very wide. A thicker trunk is sturdier, while a thinner one takes less space on the plate.
+
+| 0 (no limit) | 4 mm |
+| --- | --- |
+| ![support-tree-trunk-diameter-unlimited](https://github.com/OrcaSlicer/OrcaSlicer_WIKI/blob/main/images/support/support-tree-trunk-diameter-unlimited.png?raw=true) | ![support-tree-trunk-diameter-limited](https://github.com/OrcaSlicer/OrcaSlicer_WIKI/blob/main/images/support/support-tree-trunk-diameter-limited.png?raw=true) |
+
+- The limit also applies to the [First Layer Diameter](#first-layer-diameter): with a trunk diameter of 4 mm, no branch gets a base wider than 4 mm, apart from the [Initial layer expansion](support_settings_support#initial-layer-expansion).
+- A value smaller than the [Branch Diameter](#branch-diameter) keeps every branch at the branch diameter.
+- The limit applies to each branch. Branches that stand close together can still print as one wider piece.
 
 ## Branch Angle
 
