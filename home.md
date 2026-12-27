@@ -279,6 +279,7 @@ OrcaSlicer can run headless from the command line for automation, batch processi
 
 See the [all releases](releases_index) overview, or jump straight to a version:
 
+- [OrcaSlicer V2.5.5](release_2_5_5)
 - [OrcaSlicer V2.5.4](release_2_5_4)
 - [OrcaSlicer V2.5.3](release_2_5_3)
 - [OrcaSlicer V2.5.2](release_2_5_2)
