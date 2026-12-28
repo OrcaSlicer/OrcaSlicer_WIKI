@@ -4,27 +4,62 @@
 [Variables](built_in_placeholders_variables): `sparse_infill_rotate_template`, `solid_infill_rotate_template`.  
 [Type](option_type#text): `Text`.  
 [CLI Example](cli_mode#setting-overrides): `--sparse-infill-rotate-template=value` (same pattern for the other variables above).  
-This metalanguage provides a way to define the [direction and rotation](strength_settings_infill#direction-and-rotation) of [patterns](strength_settings_patterns) in 3D printing.
+This metalanguage defines the [direction](strength_settings_infill#direction-and-rotation), position, density and number of lines of the infill [patterns](strength_settings_patterns) layer by layer.
 
-- [Basic instructions](#basic-instructions)
-- [Quick examples](#quick-examples)
-    - [Defined angle](#defined-angle)
-    - [Runtime instructions](#runtime-instructions)
-    - [Joint sign](#joint-sign)
-    - [Counting](#counting)
-    - [Length modifier](#length-modifier)
-- [Description of instructions and examples](#description-of-instructions-and-examples)
-    - [Simple absolute instructions](#simple-absolute-instructions)
-    - [Relative instructions](#relative-instructions)
-    - [Repetitive, adjusting and one-time instructions](#repetitive-adjusting-and-one-time-instructions)
-    - [Range instructions](#range-instructions)
-    - [Constant layer number instructions](#constant-layer-number-instructions)
+- [How a template works](#how-a-template-works)
+    - [Parts of an instruction](#parts-of-an-instruction)
+    - [Quick examples](#quick-examples)
+- [Angle](#angle)
+- [Position and shift](#position-and-shift)
+- [Density and multiline](#density-and-multiline)
+    - [D and d](#d-and-d)
+    - [Changing the density](#changing-the-density)
+    - [Changing the multiline](#changing-the-multiline)
+- [Height](#height)
+    - [Joints](#joints)
+    - [Length](#length)
+    - [Shell layers](#shell-layers)
+- [Runtime instructions](#runtime-instructions)
+- [Supported patterns](#supported-patterns)
 - [Complex template examples](#complex-template-examples)
 - [Credits](#credits)
 
-## Basic instructions
+## How a template works
 
-## Quick examples
+A template is a list of instructions separated by commas or spaces. Each instruction prints **one layer**, unless it has a [height](#height). When the list ends, it starts again from the first instruction, until the top of the model.
+
+- When a template is set, the infill [direction](strength_settings_infill#direction) setting is ignored and the template starts at 0° (the X axis).
+- A value **without a sign** is absolute: the infill goes to that value. A value with `+` or `-` is relative: it is added to the current one. Because `-` means relative, a negative absolute value is written with `_`.
+- Decimals use a point: `22.5`. The field formats the text when you leave it, and removes what it doesn't recognize.
+- Upper and lower case letters have different meanings.
+
+> [!TIP]
+> Two options in **Preferences → Control → Infill rotation template** correct the text as you enter it. Both are off by default:
+>
+> - **Decimal separator corrector** changes a decimal comma to a point. With it on, separate the instructions with a comma and a space.
+> - **Keyboard layout corrector** changes letters typed with a non-Latin keyboard layout to the Latin ones in the same position.
+
+> [!NOTE]
+> All examples are shown on a 20x20x20 mm cube with 100 layers of 0.2 mm, without walls, top and bottom shells or infill anchors, using the [Aligned Rectilinear](strength_settings_patterns#aligned-rectilinear) pattern at 5% density unless another one is given.
+
+### Parts of an instruction
+
+An instruction is written without spaces. The first three parts can be combined in any order and more than once. The height and the runtime parts go last.
+
+| Part | What it does | Examples |
+| --- | --- | --- |
+| [Angle](#angle) | Turns the infill | `45`, `+30`, `X5A45` |
+| [Position and shift](#position-and-shift) | Moves the infill | `X10`, `Y+2`, `45X10Y_5` |
+| [Density and multiline](#density-and-multiline) | Changes the density or the number of lines (sparse infill only) | `D15%`, `D2:`, `d+10%` |
+| [Height](#height) | Applies the change over several layers | `+45/50%`, `+15#10` |
+| [Runtime](#runtime-instructions) | Repeats the instruction, runs it only once or uses it only to set values | `10*5`, `45!`, `5*` |
+
+You can add `;` between the parts to make long instructions easier to read. It has no effect: `+90;D50%;X+10;/100%` is the same as `+90D50%X+10/100%`.
+
+> [!TIP]
+> Write an absolute value before a relative one of the same kind: `D50%D-40%/100%` starts at 50% and goes down to 10%.
+
+### Quick examples
 
 - `0` - fixed direction at 0° (X-axis)
 - `0, 90` - alternate 0° and 90° each layer
@@ -36,180 +71,323 @@ This metalanguage provides a way to define the [direction and rotation](strength
 - `+15#10` - rotate +15° and keep that angle for 10 layers; repeats every 10 layers
 - `B!, +30` - skip the first bottom shell layers from rotation, then rotate 30° per layer
 - `0, +30, +90` - use a repeating sequence of 0°, +30°, +90°
+- `0y+8/100%` - lean the infill, moving it 8 mm sideways over the model height
+- `0D30%D-20%/100%` - reduce the density from 30% at the bottom to 10% at the top
 
-`[±]α[*ℤ or !][joint sign, or its combinations][-][ℕ, B or T][length modifier][* or !]` - full length template instruction for the **sparse** infill
+## Angle
 
-`[±]α*` - just setting an initial rotation angle
+An instruction can start with a number, which is the angle in degrees. Anywhere else, write `A` before it: `X5A45`.
 
-> [!NOTE]
-> `[...]` - values in square brackets are optional
+| Form | Meaning | Examples |
+| --- | --- | --- |
+| `α` | Absolute angle, counterclockwise from the X axis | `45`, `22.5` |
+| `_α` | Absolute negative angle | `_45` |
+| `+α` | Turn counterclockwise | `+30` |
+| `-α` | Turn clockwise | `-30` |
+| `α%` | Percentage of a full turn (360°) | `25%` = 90°, `+15%` = +54° |
+| `α:β` | Fraction of half a turn (180°) | `1:2` = 90°, `+5:8` = +112.5° |
+| `α:β%` | Fraction of a full turn (360°) | `+1:5%` = +72° |
 
-### Defined angle
+Absolute angles set the direction of each layer:
 
-`[±]α` - command for setting the infill rotation angle (for joint infills over a height range, this is the angle reached at the end of the range):
-
-- `α%` - set the angle α value as a percentage of the full 360 degree rotation.  
-  e.g. `100%` means 360°, `50%` = 180°, `25%` = 90°, `75%` = 270°, `12%` = 43.2° and so on.
-- `+α` - set positive relative angle CCW
-- `-α` - set negative relative angle CW
-
-> [!NOTE]
-> Relative instructions indicate that the infill direction will change by this angle from one layer to the next.
-
-### Runtime instructions
-
-`[*, *ℤ or !]` - runtime instructions:
-
-- `*` - the mark of "dummy" instruction. It's needed for setting an initial angle. No further action will be taken
-- `*ℤ` - repeat the instruction ℤ times
-- `!` - the one-time running instruction
-
-### Joint sign
-
-`[joint sign]` - the symbol which determines the method of connection for turning of the infill:
-
-- `/` - linear displacement of the infill. e.g. `+22.5/50%`.<br>
-This results in the layers rotating smoothly by 22.5 degrees over half the model's height. Since this is the only instruction, it will repeat until the entire height of the model is filled. An equivalent instruction would be `+6.25%/50%`.<br>
-  ![linear-joint](https://github.com/OrcaSlicer/OrcaSlicer_WIKI/blob/main/images/fill/Template-metalanguage/linear-joint.png?raw=true)
-- `#` - infill of multiple layers with vertical displacement at finish angle. e.g. `+22.5#50%`  
-  ![multiple-joint](https://github.com/OrcaSlicer/OrcaSlicer_WIKI/blob/main/images/fill/Template-metalanguage/multiple-joint.png?raw=true)
-- `#-` - infill of multiple layers with vertical displacement at initial angle. e.g. `+22.5#-50%`.<br>
-Here and further, a negative sign before the height value reverses the instruction's action: where a regular instruction begins at angle `α` and ends at `α+22.5`, the reversed one begins at `α+22.5` and ends at `α`.<br>
-  ![multiple-joint-initial-angle](https://github.com/OrcaSlicer/OrcaSlicer_WIKI/blob/main/images/fill/Template-metalanguage/multiple-joint-initial-angle.png?raw=true)
-- `|` - infill of multiple layers with vertical displacement at middle angle. e.g. `+22.5|50%`  
-  ![multiple-joint-middle-angle](https://github.com/OrcaSlicer/OrcaSlicer_WIKI/blob/main/images/fill/Template-metalanguage/multiple-joint-middle-angle.png?raw=true)
-- `N` - infill formed by sine function (vertical connection). e.g. `+22.5N50%`.  
-  Halving both the angle and the height keeps the same overall rotation of the infill, but increases the frequency of the waves.  
-  ![v-sinus-joint](https://github.com/OrcaSlicer/OrcaSlicer_WIKI/blob/main/images/fill/Template-metalanguage/v-sinus-joint.png?raw=true)
-- `n` - infill formed by sine function (vertical connection, lazy). e.g. `+22.5n50%`  
-  ![v-sinus-joint-lazy](https://github.com/OrcaSlicer/OrcaSlicer_WIKI/blob/main/images/fill/Template-metalanguage/v-sinus-joint-lazy.png?raw=true)
-- `Z` - infill formed by sine function (horizontal connection). e.g. `+22.5Z50%`  
-  ![z-h-sinus-joint](https://github.com/OrcaSlicer/OrcaSlicer_WIKI/blob/main/images/fill/Template-metalanguage/z-h-sinus-joint.png?raw=true)
-- `z` - infill formed by sine function (horizontal connection, lazy). e.g. `+22.5z50%`  
-  ![h-sinus-joint-lazy](https://github.com/OrcaSlicer/OrcaSlicer_WIKI/blob/main/images/fill/Template-metalanguage/h-sinus-joint-lazy.png?raw=true)
-- `L` - infill formed by quarter circle (horizontal to vertical connection). e.g. `+22.5L50%`  
-  ![vh-quarter-joint](https://github.com/OrcaSlicer/OrcaSlicer_WIKI/blob/main/images/fill/Template-metalanguage/vh-quarter-joint.png?raw=true)
-- `l` - infill formed by quarter circle (vertical to horizontal connection). e.g. `+22.5l50%`  
-  ![hv-quarter-joint](https://github.com/OrcaSlicer/OrcaSlicer_WIKI/blob/main/images/fill/Template-metalanguage/hv-quarter-joint.png?raw=true)
-- `U` - infill formed by squared function. e.g. `+22.5U50%`  
-  ![squared-joint](https://github.com/OrcaSlicer/OrcaSlicer_WIKI/blob/main/images/fill/Template-metalanguage/squared-joint.png?raw=true)
-- `u-` - infill formed by squared function (inverse). e.g. `+22.5u-50%`  
-  ![squared-joint-inverse](https://github.com/OrcaSlicer/OrcaSlicer_WIKI/blob/main/images/fill/Template-metalanguage/squared-joint-inverse.png?raw=true)
-- `Q` - infill formed by cubic function. e.g. `+22.5Q50%`  
-  ![cubic-joint](https://github.com/OrcaSlicer/OrcaSlicer_WIKI/blob/main/images/fill/Template-metalanguage/cubic-joint.png?raw=true)
-- `q-` - infill formed by cubic function (inverse). e.g. `+22.5q-50%`  
-  ![cubic-joint-inverse](https://github.com/OrcaSlicer/OrcaSlicer_WIKI/blob/main/images/fill/Template-metalanguage/cubic-joint-inverse.png?raw=true)
-- `$` - infill formed by arcsine function. e.g. `+22.5$50%`  
-  ![arcsinus-joint](https://github.com/OrcaSlicer/OrcaSlicer_WIKI/blob/main/images/fill/Template-metalanguage/arcsinus-joint.png?raw=true)
-- `~` - infill formed with random angle. e.g. `+22.5~50%`  
-  ![random-joint](https://github.com/OrcaSlicer/OrcaSlicer_WIKI/blob/main/images/fill/Template-metalanguage/random-joint.png?raw=true)
-- `^` - infill formed with pseudorandom angle. e.g. `+22.5^50%`  
-  ![pseudorandom-joint](https://github.com/OrcaSlicer/OrcaSlicer_WIKI/blob/main/images/fill/Template-metalanguage/pseudorandom-joint.png?raw=true)
-
-### Counting
-
-`[-]ℕ` - counting the distance over which the turn will take place:
-
-- `ℕ` - the count will take place by ℕ layers. e.g. `+22.5/50`  
-  ![infill-counting](https://github.com/OrcaSlicer/OrcaSlicer_WIKI/blob/main/images/fill/Template-metalanguage/infill-counting.png?raw=true)
-- `-ℕ` - indicates that the joint form will be flipped upward. e.g. `+22.5/-50`  
-  ![infill-counting-flipped](https://github.com/OrcaSlicer/OrcaSlicer_WIKI/blob/main/images/fill/Template-metalanguage/infill-counting-flipped.png?raw=true)
-- `B` - the count will take place over a number of layers equal to the [Bottom shell layers](strength_settings_top_bottom_shells#shell-layers) setting
-- `T` - the count will take place over a number of layers equal to the [Top shell layers](strength_settings_top_bottom_shells#shell-layers) setting
-
-### Length modifier
-
-`ℕ[length modifier]` - the distance over which the specified turn will take place:
-
-- `ℕmm` - the distance in millimeters
-- `ℕcm` - the distance in centimeters
-- `ℕm` - the distance in meters
-- `ℕ'` - the distance in feet
-- `ℕ"` - the distance in inches
-- `ℕ#` - the height of ℕ layers at the standard layer height
-- `ℕ%` - the distance as a percentage of model height
-
-## Description of instructions and examples
-
-Each instruction is a combination of symbols and numbers, separated by a comma or a space.
-For more complex instructions, autoformatting is used to make the template easier to read.
-
-> [!NOTE]
-> All examples are shown with a 5% density rectilinear infill on a 20x20x20 mm cube with 100 layers of 0.2 mm, without walls or top and bottom shells. The initial angle is 0.
-
-### Simple absolute instructions
-
-They simply define the angle for each layer. Note that when a template is set, the infill [direction](strength_settings_infill#direction) setting is ignored.
-
-- `0`, `15`, `45.5`, `256.5605`... - just fill at the given angle. The initial direction starts at the X-axis, and the acceptable range of values is from 0 to 360  
-    - `0` as well as `+0`, `-0` or just empty template  
+- `0`  
   ![0](https://github.com/OrcaSlicer/OrcaSlicer_WIKI/blob/main/images/fill/Template-metalanguage/0.png?raw=true)
-    - `45`  
+- `45`  
   ![45](https://github.com/OrcaSlicer/OrcaSlicer_WIKI/blob/main/images/fill/Template-metalanguage/45.png?raw=true)
-    - `0, 30` - is a simple alternation through each layer in the direction of 0 and 30 degrees.  
-  ![0-30](https://github.com/OrcaSlicer/OrcaSlicer_WIKI/blob/main/images/fill/Template-metalanguage/0-30.png?raw=true)
-- `0%`, `10%`, `25%`, `100%`... - infill angle as a percentage of a full 360 degree turn. Rotate by 0, 36, 90, and 0 degrees.  
-    - `25%` - the equivalent of `90` instruction.  
+- `90`, or `25%`  
   ![90](https://github.com/OrcaSlicer/OrcaSlicer_WIKI/blob/main/images/fill/Template-metalanguage/90.png?raw=true)
-- `30, 60, 90, 120, 150, 0` - a more complex command that turns the infill by 30 degrees every layer. At the end of the template, it starts again from the first instruction, and this process continues until the entire height of the model is filled.
+- `0, 30` - alternates 0° and 30°.  
+  ![0-30](https://github.com/OrcaSlicer/OrcaSlicer_WIKI/blob/main/images/fill/Template-metalanguage/0-30.png?raw=true)
 
-### Relative instructions
+Relative angles turn each layer from the previous one:
 
-- `+30` - this is a short instruction for counterclockwise rotation. The equivalent of `30, 60, 90, 120, 150, 180, 210, 240, 270, 300, 330, 0` or `30, 60, 90, 120, 150, 0` instruction.  
+- `+30` - the angles are 30, 60, 90, 120, 150, 180 ... As a line looks the same after half a turn, it is equivalent to `30, 60, 90, 120, 150, 0`.  
   ![+30](https://github.com/OrcaSlicer/OrcaSlicer_WIKI/blob/main/images/fill/Template-metalanguage/+30.png?raw=true)
-- `-30` - this is the same instruction, but with clockwise rotation. The equivalent of `330, 300, 270, 240, 210, 180, 150, 120, 90, 60, 30, 0` or `330, 300, 270, 240, 210, 0` instruction.  
-- `+150` - you can use an angle that does not divide 360° evenly for better fill dispersion = `150, 300, 90, 240, 30, 180, 330, 120, 270, 60, 210, 0` ...  
-- `+45` - The equivalent of `45, 90, 135, 180, 225, 270, 315, 0` or `45, 90, 135, 0` instruction.  
+- `+45` - equivalent to `45, 90, 135, 0`.  
   ![+45](https://github.com/OrcaSlicer/OrcaSlicer_WIKI/blob/main/images/fill/Template-metalanguage/+45.png?raw=true)
-- `+90` - The equivalent of `90, 180, 270, 0` or `90, 0` instruction.  
+- `+90` - equivalent to `90, 0`.  
   ![+90](https://github.com/OrcaSlicer/OrcaSlicer_WIKI/blob/main/images/fill/Template-metalanguage/+90.png?raw=true)
-- `+15%` - useful for dividing angles on a decimal basis = `54, 108, 162, 216, 270, 324, 18, 72, 126, 180, 234, 288, 342, 36, 90, 144, 198, 252, 306, 0` ...  
-- `+30, +90` - a complex instruction setting the rotation of each layer in these positions = `30, 120, 150, 240, 270, 0` ...  
+- `+150` - an angle that puts consecutive layers in very different directions: 150, 300, 90, 240, 30, 180 ...
+- `+15%` - turns 54° each layer: 54, 108, 162, 216, 270, 324, 18 ...
+- `+30, +90` - the angles are 30, 120, 150, 240, 270, 0 ...  
   ![+30+90](https://github.com/OrcaSlicer/OrcaSlicer_WIKI/blob/main/images/fill/Template-metalanguage/+30+90.png?raw=true)
-- `0, +30, +90` - a complex instruction setting the rotation of each layer in these positions = `0, 30, 120` ...  
+- `0, +30, +90` - as the first angle is absolute, the sequence is always 0, 30, 120.  
   ![0+30+90](https://github.com/OrcaSlicer/OrcaSlicer_WIKI/blob/main/images/fill/Template-metalanguage/0+30+90.png?raw=true)
 
-### Repetitive, adjusting and one-time instructions
+## Position and shift
 
-- `5, 10, +20` - simple instructions without modifiers. Sets the angles in sequence = 5, 10, 30, 5, 10, 30, 5, 10 ...
-- `5, 10*, +20` - the `*` sign without a number sets the initial angle without processing a layer. It is useful for setting the orientation of a group of layers, which will be described below. Sets the angles in sequence = 5, 30, 5, 30, 5, 30, 5 ...
-- `5, 10!, +20` - the `!` sign indicates that the instruction will be executed only once for the entire height of the model. Sets the angles in sequence = 5, 10, 30, 5, 25, 5, 25, 5 ...
-- `5, 10*!, +20` - the combination of `*` and `!` signs is also usable = 5, 30, 5, 25, 5, 25, 5, 25 ...
-- `5, 10*3, +20` - if a number is written after the `*` sign, it indicates the number of repetitions of this instruction. Sets the angles in sequence = 5, 10, 10, 10, 30, 5, 10, 10, 10, 30, 5, 10 ...
+The letters move the infill, and its center of rotation, from the center of the model.
 
-### Range instructions
+| Letter | Direction |
+| --- | --- |
+| `X`, `Y` | Along the X or Y axis |
+| `x` | Along the infill lines |
+| `y` | Across the infill lines |
+| `XY`, `xy` | The same distance in both directions |
+| `X-Y`, `x-y` | The same distance in both directions, with the second one reversed |
 
-A range instruction groups a set of layers and predetermines the rotation of each layer relative to the others.
-You can specify how many layers will be rotated by a certain angle, and according to which mathematical law this rotation will be performed. This law is determined by writing a certain symbol and specifying a numeric value after it.
-The following signs are available that determine the shape of the turn: `/` `#` `#-` `|` `N` `n` `Z` `z` `L` `l` `U` `u` `Q` `q` `$` `~` `^`. For their purpose, see [joint sign](#joint-sign).
+As with the angle, `X5` and `X_5` are absolute positions, and `X+5` and `X-5` are shifts from the current one. Fractions are also accepted: `X1:2` is 0.5 mm.
 
-If a length modifier follows the numeric value, the rotation occurs over the described length.
-The following modifiers are available that determine the range of turn: `mm` `cm` `m` `'` `"` `#` `%`. For their purpose, see [length modifier](#length-modifier).
+| Unit | Meaning | Example |
+| --- | --- | --- |
+| None or `mm` | Millimeters | `X10`, `X10mm` |
+| `c` or `cm` | Centimeters | `Y1.5cm` |
+| `m` | Meters | `X0.01m` |
+| `"` | Inches | `X1"` |
+| `'` | Feet | `X0.1'` |
+| `%` | Percentage of the model height | `y+10%` |
+| `&` | Infill line widths | `y+2&` |
+| `@` | Approximate distance between infill lines | `y+1@` |
 
-If there is a `-` sign before the numeric value, the initial and final fill angles are swapped. This is useful for joining the linear infills in some cases. Range instructions have no effect on absolute rotation angles.
-It is important to know that this will not be the exact length, but will be tied to the nearest layer from below.
+Examples:
 
-- `+45/100` - rotate linearly by 45 degrees over the next 100 layers. For this model, this instruction is equivalent to `+45/100%` as it contains 100 layers.  
+- `45X5Y_3` - lines at 45°, with the infill centered 5 mm to the right and 3 mm to the front of the model center.
+- `X5X2` - values of the same kind are added: 7 mm.
+- `0y+8/100%` - moves the lines 8 mm sideways over the model height, so the infill leans.  
+  ![shift-lean](https://github.com/OrcaSlicer/OrcaSlicer_WIKI/blob/main/images/fill/Template-metalanguage/shift-lean.png?raw=true)
+- `0Y+8C100%` - moves the lines 8 mm and back, following a [half circle](#joints).  
+  ![shift-arc](https://github.com/OrcaSlicer/OrcaSlicer_WIKI/blob/main/images/fill/Template-metalanguage/shift-arc.png?raw=true)
+- `+90/100%` - turns the infill around the center of the model.  
+  ![turn-center](https://github.com/OrcaSlicer/OrcaSlicer_WIKI/blob/main/images/fill/Template-metalanguage/turn-center.png?raw=true)
+- `0X6*!, +90/100%` - moves the center of rotation 6 mm to the right first, then turns around it.  
+  ![turn-shifted](https://github.com/OrcaSlicer/OrcaSlicer_WIKI/blob/main/images/fill/Template-metalanguage/turn-shifted.png?raw=true)
+
+> [!TIP]
+> Set an absolute position in an instruction of its own that [runs once](#runtime-instructions), as in the last example. Otherwise the shift starts again from that position every time the template repeats, and leaves gaps between layers.
+
+> [!NOTE]
+> With [Align directions to model](strength_settings_advanced#align-directions-to-model), the angles and the shifts written with `+` or `-` follow the model when you rotate it on the plate.
+
+## Density and multiline
+
+These instructions change the [density](strength_settings_infill#sparse-infill-density) and the [number of lines](strength_settings_infill#fill-multiline) of the sparse infill. They have no effect on solid infill. What the template doesn't set keeps the value of its setting.
+
+| Form | Meaning | Examples |
+| --- | --- | --- |
+| `Dρ%` | Set the density | `D15%` |
+| `D+ρ%`, `D-ρ%` | Increase or reduce the density | `D+20%`, `D-10%` |
+| `Dμ:` | Set the number of lines | `D2:` |
+| `D+μ:`, `D-μ:` | Increase or reduce the number of lines | `D+1:/50%` |
+| `Dμ:ρ%` | Set the number of lines and the density | `D3:15%` |
+
+> [!IMPORTANT]
+> The `:` tells the number of lines apart from the density. `D2:` prints 2 lines, while `D2` is a density of 2%.
+
+> [!NOTE]
+> A density without `%` that is not greater than 1 is a fraction: `D0.15` is 15%, and `D1` is 100%. The result always stays between 0% and 100%, and at least one line is printed.
+
+### D and d
+
+Both letters accept the same values. They differ in what stays the same when several lines are printed together:
+
+- `D` keeps the **distance** between the groups of lines, so more lines use more material.
+- `d` keeps the **amount of material**, so more lines are placed further apart. It works like the Sparse infill density and Fill multiline settings.
+
+For example, with a line spacing of 0.5 mm:
+
+| Instruction | Lines in a group | Distance between groups | Total density |
+| --- | :---: | :---: | :---: |
+| `D1:20%` | 1 | 2.5 mm | 20% |
+| `D2:20%` | 2 | 2.5 mm | 40% |
+| `D3:20%` | 3 | 2.5 mm | 60% |
+| `d1:20%` | 1 | 2.5 mm | 20% |
+| `d2:20%` | 2 | 5 mm | 20% |
+| `d3:20%` | 3 | 7.5 mm | 20% |
+
+These are `0D3:` and `0d3:` with the Sparse infill density set to 15%:
+
+| `0D3:` | `0d3:` |
+| :---: | :---: |
+| ![three-lines-same-distance](https://github.com/OrcaSlicer/OrcaSlicer_WIKI/blob/main/images/fill/Template-metalanguage/three-lines-same-distance.png?raw=true) | ![three-lines-same-density](https://github.com/OrcaSlicer/OrcaSlicer_WIKI/blob/main/images/fill/Template-metalanguage/three-lines-same-density.png?raw=true) |
+
+> [!WARNING]
+> With `d`, write the number of lines before the density, or both together: `d3:20%`. After `d20%`, an instruction such as `D3:` multiplies the material by 3.
+
+### Changing the density
+
+With a [height](#height), the density changes gradually. Two joints are straight, but in different ways:
+
+- `/` changes the **density** evenly. The distance between lines grows slowly at high densities and quickly at low ones.
+- `\` changes the **distance between lines** evenly, so the infill walls are straight.
+
+| `0D30%D-25%/100%` | `0D30%D-25%\100%` |
+| :---: | :---: |
+| ![density-linear](https://github.com/OrcaSlicer/OrcaSlicer_WIKI/blob/main/images/fill/Template-metalanguage/density-linear.png?raw=true) | ![density-straight](https://github.com/OrcaSlicer/OrcaSlicer_WIKI/blob/main/images/fill/Template-metalanguage/density-straight.png?raw=true) |
+
+### Changing the multiline
+
+The number of lines can also change with the height. As only whole lines can be printed, the value is rounded on each layer:
+
+- `:` changes the lines and the density in **steps**.
+- `=` changes the distance between lines **gradually**.
+
+These examples start at a Sparse infill density of 20% and add one line over each half of the model:
+
+| Instruction | Result | View |
+| --- | --- | --- |
+| `0D+1:/50%` | 1, 2 and 3 lines at the same distance. The walls line up. | ![add-lines-same-distance](https://github.com/OrcaSlicer/OrcaSlicer_WIKI/blob/main/images/fill/Template-metalanguage/add-lines-same-distance.png?raw=true) |
+| `0D+1=/50%` | Always one line, further apart as the value grows. | ![add-lines-same-distance-gradual](https://github.com/OrcaSlicer/OrcaSlicer_WIKI/blob/main/images/fill/Template-metalanguage/add-lines-same-distance-gradual.png?raw=true) |
+| `0d+1:/50%` | 1, 2 and 3 lines, with the same amount of material. The distance changes in steps. | ![add-lines-same-density](https://github.com/OrcaSlicer/OrcaSlicer_WIKI/blob/main/images/fill/Template-metalanguage/add-lines-same-density.png?raw=true) |
+| `0d+1=/50%` | 1, 2 and 3 lines, with the distance changing on every layer. | ![add-lines-same-density-gradual](https://github.com/OrcaSlicer/OrcaSlicer_WIKI/blob/main/images/fill/Template-metalanguage/add-lines-same-density-gradual.png?raw=true) |
+
+Values are rounded to the nearest whole number of lines. Write `<` before the `:` or `=` to round down, or `>` to round up:
+
+- `0D+1:/50%` - 2 lines from 25% to 75% of the height, then 3 lines.
+- `0D+1<:/50%` - 1 line in the first half, and 2 lines in the second one.
+- `0D+1>:/50%` - 2 lines in the first half, and 3 lines in the second one.
+
+> [!NOTE]
+> The template keeps the exact value between instructions, even if it isn't a whole number. With `d`, the density is divided by that exact value: `d2.5:20%` prints 3 lines, but at 20% / 2.5 x 3 = 24%.
+
+> [!WARNING]
+> Below 0.5 lines, the density is 0% until the value rises again. Check templates that remove lines, such as `D-1:/10`, in the preview.
+
+## Height
+
+A height applies the change over several layers instead of one. It is written after the angle, shift and density, as a [joint](#joints) sign followed by a [length](#length): `+45/50%` turns 45° in a straight line over half the model.
+
+The range ends at the exact height given. A layer belongs to the range where its bottom is.
+
+### Joints
+
+The joint sign is the shape of the change. It works in the same way for the angle, the position and the density. A `-` after the sign reverses the shape, so the range begins at the final value and ends at the initial one.
+
+These are all shown with `+22.5` over 50% of the height, twice:
+
+| Joint | Shape | Example | View |
+| --- | --- | --- | --- |
+| `/` | Straight line | `+22.5/50%` | ![linear-joint](https://github.com/OrcaSlicer/OrcaSlicer_WIKI/blob/main/images/fill/Template-metalanguage/linear-joint.png?raw=true) |
+| `\` | Straight line, for a [density change](#changing-the-density) | | |
+| `#` | No transition, at the final value | `+22.5#50%` | ![multiple-joint](https://github.com/OrcaSlicer/OrcaSlicer_WIKI/blob/main/images/fill/Template-metalanguage/multiple-joint.png?raw=true) |
+| `#-` | No transition, at the initial value | `+22.5#-50%` | ![multiple-joint-initial-angle](https://github.com/OrcaSlicer/OrcaSlicer_WIKI/blob/main/images/fill/Template-metalanguage/multiple-joint-initial-angle.png?raw=true) |
+| `M` | No transition, at the middle value. | `+22.5M50%` | ![multiple-joint-middle-angle](https://github.com/OrcaSlicer/OrcaSlicer_WIKI/blob/main/images/fill/Template-metalanguage/multiple-joint-middle-angle.png?raw=true) |
+| `N` | Sine, vertical at both ends | `+22.5N50%` | ![v-sinus-joint](https://github.com/OrcaSlicer/OrcaSlicer_WIKI/blob/main/images/fill/Template-metalanguage/v-sinus-joint.png?raw=true) |
+| `n` | Sine, vertical at both ends, softer | `+22.5n50%` | ![v-sinus-joint-lazy](https://github.com/OrcaSlicer/OrcaSlicer_WIKI/blob/main/images/fill/Template-metalanguage/v-sinus-joint-lazy.png?raw=true) |
+| `Z` | Sine, horizontal at both ends | `+22.5Z50%` | ![z-h-sinus-joint](https://github.com/OrcaSlicer/OrcaSlicer_WIKI/blob/main/images/fill/Template-metalanguage/z-h-sinus-joint.png?raw=true) |
+| `z` | Sine, horizontal at both ends, softer | `+22.5z50%` | ![h-sinus-joint-lazy](https://github.com/OrcaSlicer/OrcaSlicer_WIKI/blob/main/images/fill/Template-metalanguage/h-sinus-joint-lazy.png?raw=true) |
+| `$` | Arcsine | `+22.5$50%` | ![arcsinus-joint](https://github.com/OrcaSlicer/OrcaSlicer_WIKI/blob/main/images/fill/Template-metalanguage/arcsinus-joint.png?raw=true) |
+| `L` | Quarter circle, horizontal to vertical | `+22.5L50%` | ![vh-quarter-joint](https://github.com/OrcaSlicer/OrcaSlicer_WIKI/blob/main/images/fill/Template-metalanguage/vh-quarter-joint.png?raw=true) |
+| `l` | Quarter circle, vertical to horizontal | `+22.5l50%` | ![hv-quarter-joint](https://github.com/OrcaSlicer/OrcaSlicer_WIKI/blob/main/images/fill/Template-metalanguage/hv-quarter-joint.png?raw=true) |
+| `U` | Square function | `+22.5U50%` | ![squared-joint](https://github.com/OrcaSlicer/OrcaSlicer_WIKI/blob/main/images/fill/Template-metalanguage/squared-joint.png?raw=true) |
+| `u-` | Square function, inverse | `+22.5u-50%` | ![squared-joint-inverse](https://github.com/OrcaSlicer/OrcaSlicer_WIKI/blob/main/images/fill/Template-metalanguage/squared-joint-inverse.png?raw=true) |
+| `Q` | Cubic function | `+22.5Q50%` | ![cubic-joint](https://github.com/OrcaSlicer/OrcaSlicer_WIKI/blob/main/images/fill/Template-metalanguage/cubic-joint.png?raw=true) |
+| `q-` | Cubic function, inverse | `+22.5q-50%` | ![cubic-joint-inverse](https://github.com/OrcaSlicer/OrcaSlicer_WIKI/blob/main/images/fill/Template-metalanguage/cubic-joint-inverse.png?raw=true) |
+| `~` | Random, over the whole range | `+22.5~50%` | ![random-joint](https://github.com/OrcaSlicer/OrcaSlicer_WIKI/blob/main/images/fill/Template-metalanguage/random-joint.png?raw=true) |
+| `^` | Random, around the straight line | `+22.5^50%` | ![pseudorandom-joint](https://github.com/OrcaSlicer/OrcaSlicer_WIKI/blob/main/images/fill/Template-metalanguage/pseudorandom-joint.png?raw=true) |
+
+Older templates may use `|`, which is the same as `M`.
+
+The following joints change direction inside the range, so they can go to a value and **come back**. They are shown with an absolute angle, so that every range starts from the same place:
+
+| Joint | Shape | Example | View |
+| --- | --- | --- | --- |
+| `C` | Half circle: goes to the final value and returns to the initial one | `0A+22.5C50%` | ![half-circle-joint](https://github.com/OrcaSlicer/OrcaSlicer_WIKI/blob/main/images/fill/Template-metalanguage/half-circle-joint.png?raw=true) |
+| `C-` | Half circle: goes to the initial value and returns to the final one | `0A+22.5C-50%` | ![half-circle-joint-reversed](https://github.com/OrcaSlicer/OrcaSlicer_WIKI/blob/main/images/fill/Template-metalanguage/half-circle-joint-reversed.png?raw=true) |
+| `O` | Cosine wave: starts at the final value, reaches the initial one at the middle and returns | `0A+22.5O50%` | ![cosine-joint](https://github.com/OrcaSlicer/OrcaSlicer_WIKI/blob/main/images/fill/Template-metalanguage/cosine-joint.png?raw=true) |
+| `O-` | Cosine wave, starting at the initial value | `0A+22.5O-50%` | ![cosine-joint-reversed](https://github.com/OrcaSlicer/OrcaSlicer_WIKI/blob/main/images/fill/Template-metalanguage/cosine-joint-reversed.png?raw=true) |
+| `o` | Sine wave: starts at the middle value and goes to the final one first | `0A+22.5o50%` | ![sine-wave-joint](https://github.com/OrcaSlicer/OrcaSlicer_WIKI/blob/main/images/fill/Template-metalanguage/sine-wave-joint.png?raw=true) |
+| `o-` | Sine wave, going to the initial value first | `0A+22.5o-50%` | ![sine-wave-joint-reversed](https://github.com/OrcaSlicer/OrcaSlicer_WIKI/blob/main/images/fill/Template-metalanguage/sine-wave-joint-reversed.png?raw=true) |
+
+> [!IMPORTANT]
+> After these joints, the template continues from the final value, even if the infill ended somewhere else. Start with an absolute angle, as in these examples, or undo the turn without printing a layer: `+22.5C50%, -22.5*`.
+
+### Length
+
+| Form | Meaning | Examples |
+| --- | --- | --- |
+| `ℕ` | Number of layers | `+22.5/50` |
+| `ℕ%` | Percentage of the model height | `+22.5/50%` |
+| `ℕ#` | Height of ℕ layers at the [Layer height](quality_settings_layer_height#layer-height) setting | `+45/10#` |
+| `ℕmm`, `ℕcm`, `ℕm` | Millimeters, centimeters, meters | `+30/5mm`, `+30/1cm` |
+| `ℕ"`, `ℕ'` | Inches, feet | `+30/0.5"` |
+| `ℕ&` | Infill line widths | `+30/10&` |
+| `ℕ@` | Approximate distances between infill lines | `+30/1@` |
+
+A fraction can replace the number: `+30/1:3%` is a third of 1%, and `+30/100:3%` is a third of the model height.
+
+- `+22.5/50` - turns 22.5° over 50 layers.  
+  ![infill-counting](https://github.com/OrcaSlicer/OrcaSlicer_WIKI/blob/main/images/fill/Template-metalanguage/infill-counting.png?raw=true)
+- `+22.5/-50` - the same turn, reversed.  
+  ![infill-counting-flipped](https://github.com/OrcaSlicer/OrcaSlicer_WIKI/blob/main/images/fill/Template-metalanguage/infill-counting-flipped.png?raw=true)
+- `+45/100` - turns 45° over the 100 layers of the model, the same as `+45/100%` here.  
   ![+45-100](https://github.com/OrcaSlicer/OrcaSlicer_WIKI/blob/main/images/fill/Template-metalanguage/+45-100.png?raw=true)
-- When the height of the instruction is halved, `+45/50` or `+45/50%`, the final angle will be 90, as the turn will occur twice.  
+- `+45/50` - as the height is halved, the turn happens twice and the final angle is 90°.  
   ![+45-50](https://github.com/OrcaSlicer/OrcaSlicer_WIKI/blob/main/images/fill/Template-metalanguage/+45-50.png?raw=true)
-- `-50%Z1cm` - rotate the infill 180 degrees CW over one centimeter of height, following a sine function.
+- `-50%Z1cm` - turns 180° clockwise over one centimeter, following a sine.
 
-### Constant layer number instructions
+### Shell layers
 
-The letter signs `T` and `B` take the number of top and bottom shell layers of the model. They are useful for skipping that many layers to align the fill.
+`B` and `T` take the number of layers from the [Bottom shell layers and Top shell layers](strength_settings_top_bottom_shells#shell-layers) settings. The shell thickness settings are not considered.
 
-- `B!, +30` - skip the first bottom shell layers from rotation, then fill with a 30 degree turn each layer  
-- `+30/1cm, T` - rotate the infill linearly by 30 degrees over one centimeter, then skip a number of layers equal to the top shell layers without rotation.  
+| Form | Meaning |
+| --- | --- |
+| `B`, `T` | Repeat the instruction once per bottom or top shell layer. With 3 bottom layers, `+10B` is the same as `+10, +10, +10`. |
+| `/B`, `/T` | A range of as many layers as the bottom or top shell has. |
+| `/B#`, `/T#` | The same, measured as a height with the Layer height setting. |
+| `/B-` | A range that ends where the bottom shell ends. |
+| `/T_` | A range that ends where the top shell begins. |
+| `/T-` | A range that ends one layer higher than `/T_`, after the first top shell layer. |
+
+As `/B-`, `/T_` and `/T-` end at a fixed height, use them once per template, with a `!` when something else follows.
+
+Any other [joint](#joints) can replace the `/`.
+
+- `B!, +30` - keeps the bottom shell layers without rotation, then turns 30° each layer.
+- `+30/1cm, T` - turns 30° over one centimeter, then keeps the angle for as many layers as the top shell has.
+- `B!, +90/T_` - turns 90° between the bottom and the top shell.
+
+## Runtime instructions
+
+| Form | Meaning |
+| --- | --- |
+| `*` | Set the values without printing a layer. |
+| `*ℤ` | Repeat the instruction ℤ times. Relative values are only added once. |
+| `!` | Run the instruction only the first time. It must be the last character. |
+
+- `5, 10, +20` - without runtime instructions, the angles are 5, 10, 30, 5, 10, 30 ...
+- `5, 10*, +20` - 10° is only the start for the next instruction: 5, 30, 5, 30 ...
+- `5, 10!, +20` - 10° is printed once: 5, 10, 30, 5, 25, 5, 25 ...
+- `5, 10*!, +20` - 10° is used once, without printing it: 5, 30, 5, 25, 5, 25 ...
+- `5, 10*3, +20` - 10° is printed 3 times: 5, 10, 10, 10, 30, 5, 10, 10, 10, 30 ...
+- `+10/2*5` - the same range of 2 layers is printed 5 times: 5, 10, 5, 10 ... Then it goes on from 10°: 15, 20, 15, 20 ...
+
+> [!NOTE]
+> `*` can go before or after the height. If both places have a repeat count, only the second one is used.
+
+## Supported patterns
+
+| Pattern | Angle | Position and shift | Density | Multiline |
+| --- | :---: | :---: | :---: | :---: |
+| Rectilinear, Aligned Rectilinear, Zig Zag, Cross Zag, Line | Yes | Yes | Yes | Yes |
+| Grid, Triangles, Tri-hexagon, Cubic, Quarter Cubic | Yes | Yes | Yes | Yes |
+| Lateral Honeycomb, Lateral Lattice | Yes | Yes | Yes | Yes |
+| Hilbert Curve, Archimedean Chords, Octagram Spiral | Yes | Yes | Yes | Yes |
+| Honeycomb, 3D Honeycomb, Cross Hatch | Yes | No | Yes | Yes |
+| Gyroid, TPMS-D, TPMS-FK | Yes | No | Yes | Yes |
+| Concentric | No | No | Yes | Yes |
+| Locked Zag | Yes | Yes | No | No |
+| Lightning | No | No | No | Yes |
+| Adaptive Cubic, Support Cubic | No | No | No | No |
+
+- The template is not available for Adaptive Cubic and Support Cubic.
+- Locked Zag takes its density from its own skin and skeleton settings.
+- With a template, Hilbert Curve is drawn as a spiral of small Hilbert curves around the center, so that it can turn.
+
+> [!TIP]
+> Use Aligned Rectilinear for templates that turn, move or lean the infill gradually. Patterns that already change from one layer to the next, such as Gyroid or Cubic, can lose their support when they are turned.
 
 ## Complex template examples
 
-- `+10L25%, -10l25%, -10L25%, +10l25%` - fill the model with one sine period of 10 degree amplitude  
+- `+10L25%, -10l25%, -10L25%, +10l25%` - one sine period with an amplitude of 10°.  
   ![10period](https://github.com/OrcaSlicer/OrcaSlicer_WIKI/blob/main/images/fill/Template-metalanguage/10period.png?raw=true)
-- `+30/-10#` - rotate the infill inverse linearly by 30 degrees over the height of 10 standard layers (with a standard layer height of 0.2 mm, 10 x 0.2 mm = 2 mm).  
+- `+30/-10#` - reversed turns of 30° over the height of 10 standard layers.  
   ![+30-10](https://github.com/OrcaSlicer/OrcaSlicer_WIKI/blob/main/images/fill/Template-metalanguage/+30-10.png?raw=true)
-- `+360~100%` or `+100%~100%` - fill the model with a random infill direction at each layer.  
+- `+360~100%`, or `+100%~100%` - a random direction on each layer.  
   ![+360-100p](https://github.com/OrcaSlicer/OrcaSlicer_WIKI/blob/main/images/fill/Template-metalanguage/+360-100p.png?raw=true)
+- `0A+45y+5C100%` - turns and moves the infill, and comes back.  
+  ![turn-shift-arc](https://github.com/OrcaSlicer/OrcaSlicer_WIKI/blob/main/images/fill/Template-metalanguage/turn-shift-arc.png?raw=true)
+- `0D5%D+20%q100%` - starts at 25% density and drops quickly to 5%.  
+  ![density-cubic](https://github.com/OrcaSlicer/OrcaSlicer_WIKI/blob/main/images/fill/Template-metalanguage/density-cubic.png?raw=true)
 
 ## Credits
 
