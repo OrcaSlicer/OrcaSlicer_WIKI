@@ -108,7 +108,15 @@ Each wall starts a little ahead of where the previous one ended, so the nozzle k
 |---|---|---|
 | ![seam-staggered-inner-outer](https://github.com/OrcaSlicer/OrcaSlicer_WIKI/blob/main/images/seam/seam-staggered-inner-outer.png?raw=true) | ![seam-staggered-outer-inner](https://github.com/OrcaSlicer/OrcaSlicer_WIKI/blob/main/images/seam/seam-staggered-outer-inner.png?raw=true) | ![seam-staggered-inner-outer-inner](https://github.com/OrcaSlicer/OrcaSlicer_WIKI/blob/main/images/seam/seam-staggered-inner-outer-inner.png?raw=true) |
 
-With [Reverse on even](quality_settings_overhangs#reverse-on-even), the inner seams of the reversed layers move to the opposite side. If only the [internal walls are reversed](quality_settings_overhangs#reverse-internal-only), the nozzle has to turn around between the inner and outer walls of those layers. It turns on the inner walls, inside the part, so it reaches and leaves the outer wall in the direction the outer wall is printed.
+With [Reverse on even](quality_settings_overhangs#reverse-on-even), the inner seams of the reversed layers move to the opposite side.
+
+If only the [internal walls are reversed](quality_settings_overhangs#reverse-internal-only), the nozzle has to turn around between the inner and outer walls of those layers. It turns on the inner walls, inside the part, so it reaches and leaves the outer wall in the direction the outer wall is printed.
+
+| Inner/Outer | Outer/Inner | Inner/Outer/Inner |
+|---|---|---|
+| ![seam-staggered-reversed-inner-outer](https://github.com/OrcaSlicer/OrcaSlicer_WIKI/blob/main/images/seam/seam-staggered-reversed-inner-outer.png?raw=true) | ![seam-staggered-reversed-outer-inner](https://github.com/OrcaSlicer/OrcaSlicer_WIKI/blob/main/images/seam/seam-staggered-reversed-outer-inner.png?raw=true) | ![seam-staggered-reversed-inner-outer-inner](https://github.com/OrcaSlicer/OrcaSlicer_WIKI/blob/main/images/seam/seam-staggered-reversed-inner-outer-inner.png?raw=true) |
+
+The orange arrow is the print direction of the outer wall, the yellow arrow that of the inner walls.
 
 ### Seam gap
 
