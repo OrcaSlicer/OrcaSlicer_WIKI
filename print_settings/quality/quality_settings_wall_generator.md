@@ -19,6 +19,7 @@ The Wall Generator defines how the outer and inner walls (perimeters) of the mod
     - [Minimum wall length](#minimum-wall-length)
     - [Maximum wall resolution](#maximum-wall-resolution)
     - [Maximum wall deviation](#maximum-wall-deviation)
+    - [Sharp inner corners](#sharp-inner-corners)
 
 ## Classic
 
@@ -131,3 +132,28 @@ Defines the maximum allowed geometric error (in mm) when simplifying wall paths.
 Increasing this value allows stronger simplification (smaller G-code and fewer tiny moves), but can reduce wall accuracy.
 Decreasing this value keeps walls closer to the original geometry, but retains more segments.
 If this setting conflicts with [Maximum wall resolution](#maximum-wall-resolution), this deviation limit takes precedence.
+
+### Sharp inner corners
+
+[Mode](option_mode): `Advanced`.  
+[Variable](built_in_placeholders_variables): `wall_sharp_inner_corners`.  
+[Type](option_type#boolean): `Boolean`.  
+[CLI Example](cli_mode#setting-overrides): `--wall-sharp-inner-corners=1`.  
+
+> [!IMPORTANT]
+> NEW FEATURE: **Arachne sharp inner corners**  
+> Available in: [Nightly builds](https://github.com/OrcaSlicer/OrcaSlicer/releases/tag/nightly-builds).
+
+Arachne rounds its walls at the inner corners of the model. Where thin walls meet, such as the dividers of a box, the ribs of a bracket or the strokes of a letter, this leaves a space in the middle that gets filled with tiny loops. They take time and add retractions.
+
+With this option on, the walls turn sharply at those corners instead, and the space in the middle is too small for more lines. A tiny gap can remain there.
+
+In the image, two 2 mm walls cross (top) and one meets another (bottom), with the option off (left) and on (right):
+
+![arachne-sharp-inner-corners-off-on](https://github.com/OrcaSlicer/OrcaSlicer_WIKI/blob/main/images/WallGenerator/arachne-sharp-inner-corners-off-on.png?raw=true)
+
+It makes the biggest difference where the walls fill the whole thickness of thin parts. Corners stay round:
+
+- Where there is infill between the walls.
+- In notches no deeper than two lines.
+- At very acute angles, such as the tip of an A.
