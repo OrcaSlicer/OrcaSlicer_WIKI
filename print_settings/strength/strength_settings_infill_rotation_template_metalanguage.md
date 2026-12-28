@@ -137,7 +137,7 @@ As with the angle, `X5` and `X_5` are absolute positions, and `X+5` and `X-5` ar
 | `'` | Feet | `X0.1'` |
 | `%` | Percentage of the model height | `y+10%` |
 | `&` | Infill line widths | `y+2&` |
-| `@` | Approximate distance between infill lines | `y+1@` |
+| `@` | Distance between infill lines at the current density | `y+1@` |
 
 Examples:
 
@@ -156,7 +156,7 @@ Examples:
 > Set an absolute position in an instruction of its own that [runs once](#runtime-instructions), as in the last example. Otherwise the shift starts again from that position every time the template repeats, and leaves gaps between layers.
 
 > [!NOTE]
-> With [Align directions to model](strength_settings_advanced#align-directions-to-model), the angles and the shifts written with `+` or `-` follow the model when you rotate it on the plate.
+> With [Align directions to model](strength_settings_advanced#align-directions-to-model), the angles, positions and shifts follow the model when you rotate it on the plate.
 
 ## Density and multiline
 
@@ -301,7 +301,7 @@ The following joints change direction inside the range, so they can go to a valu
 | `ℕmm`, `ℕcm`, `ℕm` | Millimeters, centimeters, meters | `+30/5mm`, `+30/1cm` |
 | `ℕ"`, `ℕ'` | Inches, feet | `+30/0.5"` |
 | `ℕ&` | Infill line widths | `+30/10&` |
-| `ℕ@` | Approximate distances between infill lines | `+30/1@` |
+| `ℕ@` | Distances between infill lines at the current density | `+30/1@` |
 
 A fraction can replace the number: `+30/1:3%` is a third of 1%, and `+30/100:3%` is a third of the model height.
 
