@@ -163,6 +163,7 @@ nav:
   - Emboss: print_prepare/prepare_emboss.md
   - "Brim ears Painting": print_prepare/prepare_brim_ears_painting.md
   - "Assembly Tools": print_prepare/prepare_assembly_tools.md
+  - "Pauses, Custom G-code and Filament Changes": print_prepare/prepare_pauses_and_filament_changes.md
 - "User Profiles":
   - "OrcaSlicer User Profiles": user_profiles/user_profiles.md
 - "Printer Settings":
