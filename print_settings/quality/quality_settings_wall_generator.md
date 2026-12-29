@@ -156,3 +156,11 @@ It makes the biggest difference where the walls fill the whole thickness of thin
 
 - In notches no deeper than two lines.
 - At very acute angles, such as the tip of an A.
+
+Leave it off when:
+
+- The model has inner corners but no thin walls that meet, such as a thick L-shaped part. There are no tiny loops to remove, and round corners are the smoother path: the nozzle changes direction gradually instead of braking for a sharp turn, which can cause more vibration.
+- The part is very small. Without the loops, its layers can be [slowed down more for cooling](material_cooling#slow-printing-down-for-better-layer-cooling), so the print can take longer.
+- The model has many shallow recesses, such as engraved text. A few short lines and retractions can be added there.
+
+The effect depends on the thickness of the walls, so compare the estimated time and the Preview with the option off and on.
