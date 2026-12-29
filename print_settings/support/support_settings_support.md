@@ -90,6 +90,8 @@ Default style for tree supports. Like Tree Slim, it merges branches more aggress
 
 After slicing, OrcaSlicer checks Organic supports for parts that would be printed with nothing under them. If it finds any, a warning names the object and lists the heights where these parts start. It shows up to five heights, the lowest ones. If there are more, the warning also gives the total number of places.
 
+The warning takes the layer height into account. Very thin layers bridge poorly, so at layer heights up to 20% of the support line width it reports every stretch it finds hanging. Thicker layers can print a short stretch over nothing. So from 27% of the line width it leaves out stretches of up to five line widths that end in the air or bend, and straight bridges of up to ten line widths. In between, the limits grow with the layer height. Loose pieces with nothing under them are reported at any layer height.
+
 ![support-floating-warning](https://github.com/OrcaSlicer/OrcaSlicer_WIKI/blob/main/images/support/support-floating-warning.png?raw=true)
 
 The warning does not stop you from printing. It is an estimate and can be a false alarm: it can also list lines that hold well enough in practice. Check the places before you change anything:
