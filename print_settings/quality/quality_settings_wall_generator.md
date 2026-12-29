@@ -152,8 +152,7 @@ In the image, two 2 mm walls cross (top) and one meets another (bottom), with th
 
 ![arachne-sharp-inner-corners-off-on](https://github.com/OrcaSlicer/OrcaSlicer_WIKI/blob/main/images/WallGenerator/arachne-sharp-inner-corners-off-on.png?raw=true)
 
-It makes the biggest difference where the walls fill the whole thickness of thin parts. Corners stay round:
+It makes the biggest difference where the walls fill the whole thickness of thin parts. Where there is infill inside, the infill also gets sharper corners. Corners stay round:
 
-- Where there is infill between the walls.
 - In notches no deeper than two lines.
 - At very acute angles, such as the tip of an A.
