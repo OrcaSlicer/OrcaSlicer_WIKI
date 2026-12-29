@@ -355,7 +355,7 @@ Every pull request that touches the glossary files or this page runs `--check` i
 
 ## Language specifics
 
-This is a place for translators to specify some unique caracteristics for their translations.
+This is a place for translators to specify some unique characteristics for their translations.
 
 ### Russian (ru)
 

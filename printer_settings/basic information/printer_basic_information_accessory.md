@@ -239,7 +239,7 @@ You can use chamber temperature variables in your `Machine G-code` to control th
 ### Klipper Chamber Temperature
 
 If you are using Klipper, you can define these macros to control the active chamber heater.
-Bellow is a reference configuration for Klipper.
+Below is a reference configuration for Klipper.
 
 > [!IMPORTANT]
 > Don't forget to change the pin name/values to the actual values you are using in the configuration.
