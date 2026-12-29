@@ -216,7 +216,7 @@ Other examples:
 > If there are more layers than angles, the sequence repeats.
 
 > [!TIP]
-> You can use [Template Metalanguage for infill rotation](strength_settings_infill_rotation_template_metalanguage) to create more complex patterns.
+> You can use [Template Metalanguage for infill rotation](strength_settings_infill_rotation_template_metalanguage) to create more complex patterns, which can also move the infill and change its density.
 
 > [!IMPORTANT]
 > Not all sparse [patterns](strength_settings_patterns) support rotation.
