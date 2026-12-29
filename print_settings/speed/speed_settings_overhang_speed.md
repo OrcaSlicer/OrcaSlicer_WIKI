@@ -158,8 +158,8 @@ An [overhang speed model](#overhang-speed-model) in use sets the speed of all th
 Enable **Use speed model** to set the overhang speeds with a curve instead of the separate [overhang speeds](#speed).  
 The curve gives the wall speed for each overhang, the part of the wall's [line width](quality_settings_line_width) that has nothing under it: from 0%, a fully supported wall, to 100%, a wall over nothing. Its points can go anywhere along it, so a range such as 0–10% can be tuned with several points.
 
-Both settings are shown in the Expert [mode](option_mode), below the [bridge speeds](#bridge-speed), while [Slow down for overhang](#slow-down-for-overhang) is enabled.  
-**Speed model** can be edited while **Use speed model** is enabled. The separate overhang speeds are disabled then, in every mode.
+**Use speed model** is shown in the Expert [mode](option_mode), below the [bridge speeds](#bridge-speed), while [Slow down for overhang](#slow-down-for-overhang) is enabled.  
+Enabling it shows **Speed model**, the setting with the curve, and disables the separate overhang speeds in every mode.
 
 ![overhang-speed-model-set](https://github.com/OrcaSlicer/OrcaSlicer_WIKI/blob/main/images/speed/overhang-speed-model-set.png?raw=true)
 
