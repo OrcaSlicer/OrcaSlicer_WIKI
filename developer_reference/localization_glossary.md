@@ -37,7 +37,7 @@ Languages with non-Latin scripts (ja, ko, zh, ru, uk, th) keep the Latin acronym
 | **UTF-8** / UTF8 | Unicode text-encoding standard. Standard name. |
 | **I3**, **CoreXY**, **H-bot**, **Delta** | Printer motion-system / frame types (I3 is Prusa i3 style; CoreXY and H-bot are belt arrangements; Delta is the parallel-arm type). Established machine-design names. |
 | **IDEX**, **IQEX** | *Independent Dual Extruder* / *Independent Quad Extruder* — printers with two or four independently moving carriages, which OrcaSlicer drives in parallel printing. Established hardware acronyms, written together as *IDEX/IQEX* in the UI. |
-| **Arachne**, **Argentum** | Names of variable-width wall-generation engines. Proper names of the algorithms. |
+| **Arachne**, **Tango** | Names of variable-width wall-generation engines. Proper names of the algorithms. |
 | **Pressure Advance**, **Linear Advance** | Firmware feature that compensates for extrusion-pressure lag (*Linear Advance* is Marlin's name for it). Established firmware term shared across slicers and firmware — kept in English so it matches firmware settings and documentation. In *"Adaptive Pressure Advance"*, only the *"Pressure Advance"* part stays in English; the qualifier *"Adaptive"* is translatable (e.g. es: *"Pressure Advance adaptativo"*). |
 | **Bowden** | Extruder drive type, named after the Bowden cable. Proper noun / established term. |
 | **Hotend** | The heated end of the extrusion system — heat sink, heat break, heater block, heater cartridge and thermistor — that melts the filament, with the **nozzle** screwed into it. Established hardware term shared across slicers, firmware and printer documentation. |

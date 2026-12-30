@@ -252,7 +252,7 @@ For the option to take effect:
 - [Wipe while retracting](printer_extruder_retraction#wipe-while-retracting) must be enabled for the filament in use, and the length of the move is limited by the [Wipe distance](printer_extruder_retraction#wipe-distance).
 - An inner wall beside the seam must already be on the plate when the wipe runs, so the region needs more than one wall and a wall order that prints the inner walls first. With [Outer/Inner](quality_settings_wall_and_surfaces#outerinner) order the inner wall has not been printed yet, so the regular wipe is kept.
 
-Orca keeps the regular wipe path whenever no supported inward path exists: single wall areas, places where the inner wall is locally missing, tight corners, narrow features or a wide [seam gap](#seam-gap). The fallback is silent and only affects the loops concerned. All wall generators are supported, and the real width of each path is used, so automatic [line widths](quality_settings_line_width) and the variable widths of Arachne and Argentum are taken into account.
+Orca keeps the regular wipe path whenever no supported inward path exists: single wall areas, places where the inner wall is locally missing, tight corners, narrow features or a wide [seam gap](#seam-gap). The fallback is silent and only affects the loops concerned. All wall generators are supported, and the real width of each path is used, so automatic [line widths](quality_settings_line_width) and the variable widths of Arachne and Tango are taken into account.
 
 > [!NOTE]
 > Inward wiping is switched off automatically during the [Pressure Advance](pressure_advance_calib) and [Retraction](retraction_calib) calibrations so that it cannot mask the behavior being measured.

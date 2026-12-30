@@ -94,7 +94,7 @@ The fuzzy skin effect is created by varying the amount of extruded plastic while
 
 > [!CAUTION]
 > In this mode, **Fuzzy skin thickness** sets how much the line width varies. A line can't be extruded thinner than about 23% of the layer height, so Orca clamps the thinnest parts to that minimum. Once the thickness exceeds the wall line width, higher values only make the wide parts wider.  
-> The [Arachne](quality_settings_wall_generator#arachne) or [Argentum](quality_settings_wall_generator#argentum) wall generator must also be enabled.
+> The [Arachne](quality_settings_wall_generator#arachne) or [Tango](quality_settings_wall_generator#tango) wall generator must also be enabled.
 
 ### Combined
 

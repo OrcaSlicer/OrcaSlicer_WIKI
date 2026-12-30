@@ -3,7 +3,7 @@
 [Mode](option_mode): `Advanced`.  
 [Variable](built_in_placeholders_variables): `wall_generator`.  
 [Type](option_type#choice): `Choice`.  
-[Options](option_type#choice): `classic, arachne, argentum`.  
+[Options](option_type#choice): `classic, arachne, tango`.  
 [CLI Example](cli_mode#setting-overrides): `--wall-generator=classic`.  
 The Wall Generator defines how the outer and inner walls (perimeters) of the model are printed.
 
@@ -20,17 +20,17 @@ The Wall Generator defines how the outer and inner walls (perimeters) of the mod
     - [Maximum wall resolution](#maximum-wall-resolution)
     - [Maximum wall deviation](#maximum-wall-deviation)
     - [Sharp inner corners](#sharp-inner-corners)
-- [Argentum](#argentum)
-    - [Argentum minimum line width](#argentum-minimum-line-width)
-    - [Argentum maximum line width](#argentum-maximum-line-width)
-    - [Argentum corner type](#argentum-corner-type)
-    - [Argentum corner walls](#argentum-corner-walls)
-    - [Argentum fill narrow spaces](#argentum-fill-narrow-spaces)
-    - [Argentum max gap fill](#argentum-max-gap-fill)
-    - [Argentum max surface gap fill](#argentum-max-surface-gap-fill)
-    - [Argentum small area filling](#argentum-small-area-filling)
-    - [Argentum wall count preference](#argentum-wall-count-preference)
-    - [Argentum minimum inner wall length](#argentum-minimum-inner-wall-length)
+- [Tango](#tango)
+    - [Tango minimum line width](#tango-minimum-line-width)
+    - [Tango maximum line width](#tango-maximum-line-width)
+    - [Tango corner type](#tango-corner-type)
+    - [Tango corner walls](#tango-corner-walls)
+    - [Tango fill narrow spaces](#tango-fill-narrow-spaces)
+    - [Tango max gap fill](#tango-max-gap-fill)
+    - [Tango max surface gap fill](#tango-max-surface-gap-fill)
+    - [Tango small area filling](#tango-small-area-filling)
+    - [Tango wall count preference](#tango-wall-count-preference)
+    - [Tango minimum inner wall length](#tango-minimum-inner-wall-length)
 
 ## Classic
 
@@ -176,15 +176,15 @@ Leave it off when:
 
 The effect depends on the thickness of the walls, so compare the estimated time and the Preview with the option off and on.
 
-## Argentum
+## Tango
 
 > [!IMPORTANT]
-> NEW FEATURE: **Argentum wall generator**  
+> NEW FEATURE: **Tango wall generator**  
 > Available in: [Nightly builds](https://github.com/OrcaSlicer/OrcaSlicer/releases/tag/nightly-builds).
 
-The Argentum wall generator places the walls like [Classic](#classic), each one parallel to the previous one, and changes their width where a whole number of walls doesn't fit. Walls that would overlap get narrower, and walls that would leave a gap get wider. Thin parts are then filled by their walls, without the many short lines of gap infill that Classic needs there.
+The Tango wall generator places the walls like [Classic](#classic), each one parallel to the previous one, and changes their width where a whole number of walls doesn't fit. Walls that would overlap get narrower, and walls that would leave a gap get wider. Thin parts are then filled by their walls, without the many short lines of gap infill that Classic needs there.
 
-![wallgenerator-argentum](https://github.com/OrcaSlicer/OrcaSlicer_WIKI/blob/main/images/WallGenerator/wallgenerator-argentum.png?raw=true)
+![wallgenerator-tango](https://github.com/OrcaSlicer/OrcaSlicer_WIKI/blob/main/images/WallGenerator/wallgenerator-tango.png?raw=true)
 
 Where there is room for infill, every wall keeps its [line width](quality_settings_line_width). In thinner parts:
 
@@ -198,37 +198,37 @@ Narrow spaces are also closed in parts without infill.
 
 Compared with [Arachne](#arachne), it prints fewer short lines, leaves less empty space between the walls and has fewer settings. In thin parts it changes the width of the outer wall more often, though.
 
-### Argentum minimum line width
+### Tango minimum line width
 
 [Mode](option_mode): `Advanced`.  
-[Variable](built_in_placeholders_variables): `argentum_min_line_width`.  
+[Variable](built_in_placeholders_variables): `tango_min_line_width`.  
 [Type](option_type#integer-float-percentage): `Percentage`.  
-[CLI Example](cli_mode#setting-overrides): `--argentum-min-line-width=75%`.  
-The narrowest line Argentum may print where walls would overlap. Expressed as a percentage of nozzle diameter, so the default of 75% is 0.3 mm with a 0.4 mm nozzle.
+[CLI Example](cli_mode#setting-overrides): `--tango-min-line-width=75%`.  
+The narrowest line Tango may print where walls would overlap. Expressed as a percentage of nozzle diameter, so the default of 75% is 0.3 mm with a 0.4 mm nozzle.
 
 - **Lower values** follow sharp tips and thin features more closely, but lines much narrower than the nozzle extrude unevenly.
 - **Higher values** print lines that are easier to extrude, but the thinnest features come out wider than the model.
 
 > [!TIP]
-> Keep it a little below half of the [maximum line width](#argentum-maximum-line-width). Otherwise there are thicknesses that one number of walls can't fill and that have no room for one more.
+> Keep it a little below half of the [maximum line width](#tango-maximum-line-width). Otherwise there are thicknesses that one number of walls can't fill and that have no room for one more.
 
-### Argentum maximum line width
+### Tango maximum line width
 
 [Mode](option_mode): `Advanced`.  
-[Variable](built_in_placeholders_variables): `argentum_max_line_width`.  
+[Variable](built_in_placeholders_variables): `tango_max_line_width`.  
 [Type](option_type#integer-float-percentage): `Percentage`.  
-[CLI Example](cli_mode#setting-overrides): `--argentum-max-line-width=160%`.  
-The widest line Argentum may print to close a gap between walls. Expressed as a percentage of nozzle diameter, so the default of 160% is 0.64 mm with a 0.4 mm nozzle. Gaps that remain at this width are left to gap infill.
+[CLI Example](cli_mode#setting-overrides): `--tango-max-line-width=160%`.  
+The widest line Tango may print to close a gap between walls. Expressed as a percentage of nozzle diameter, so the default of 160% is 0.64 mm with a 0.4 mm nozzle. Gaps that remain at this width are left to gap infill.
 
 - **Lower values** keep the walls closer to their line width, but leave more gap infill.
 - **Higher values** close more gaps, but overhangs can come out rougher.
 
-### Argentum corner type
+### Tango corner type
 
 [Mode](option_mode): `Advanced`.  
-[Variable](built_in_placeholders_variables): `argentum_corner_type`.  
+[Variable](built_in_placeholders_variables): `tango_corner_type`.  
 [Type](option_type#choice): `Choice`.  
-[CLI Example](cli_mode#setting-overrides): `--argentum-corner-type=automatic`.  
+[CLI Example](cli_mode#setting-overrides): `--tango-corner-type=automatic`.  
 How the walls turn around an inner corner of the part, like the one of an L shape.
 
 - **Sharp** turns at a point. Where thin parts meet, this leaves the fewest short lines.
@@ -241,101 +241,101 @@ Outer corners always stay sharp.
 > [!NOTE]
 > **Round** and **Chamfer** also apply where thin parts meet. They leave a small hole there, which is closed with a small loop or gap infill, or with solid infill if it is large. Use **Auto** or **Sharp** to avoid it.
 
-![argentum-corner-type-auto](https://github.com/OrcaSlicer/OrcaSlicer_WIKI/blob/main/images/WallGenerator/argentum-corner-type-auto.png?raw=true)
+![tango-corner-type-auto](https://github.com/OrcaSlicer/OrcaSlicer_WIKI/blob/main/images/WallGenerator/tango-corner-type-auto.png?raw=true)
 
-![argentum-corner-type](https://github.com/OrcaSlicer/OrcaSlicer_WIKI/blob/main/images/WallGenerator/argentum-corner-type.png?raw=true)
+![tango-corner-type](https://github.com/OrcaSlicer/OrcaSlicer_WIKI/blob/main/images/WallGenerator/tango-corner-type.png?raw=true)
 
-### Argentum corner walls
+### Tango corner walls
 
 [Mode](option_mode): `Advanced`.  
-[Variable](built_in_placeholders_variables): `argentum_corner_walls`.  
+[Variable](built_in_placeholders_variables): `tango_corner_walls`.  
 [Type](option_type#choice): `Choice`.  
-[CLI Example](cli_mode#setting-overrides): `--argentum-corner-walls=inner_walls`.  
-The walls that get round or chamfered corners. It has no effect if the [corner type](#argentum-corner-type) is **Sharp**.
+[CLI Example](cli_mode#setting-overrides): `--tango-corner-walls=inner_walls`.  
+The walls that get round or chamfered corners. It has no effect if the [corner type](#tango-corner-type) is **Sharp**.
 
 - **Inner walls** keeps the outer wall sharp.
 - **All walls** also changes the outer wall. The corner of the part keeps its shape, as the wall turns around it.
 
-### Argentum fill narrow spaces
+### Tango fill narrow spaces
 
 [Mode](option_mode): `Advanced`.  
-[Variable](built_in_placeholders_variables): `argentum_fill_narrow_spaces`.  
+[Variable](built_in_placeholders_variables): `tango_fill_narrow_spaces`.  
 [Type](option_type#choice): `Choice`.  
-[CLI Example](cli_mode#setting-overrides): `--argentum-fill-narrow-spaces=with_walls`.  
+[CLI Example](cli_mode#setting-overrides): `--tango-fill-narrow-spaces=with_walls`.  
 What fills the narrow space that is left between the innermost walls where all of them fit.
 
-- **Walls** closes it with wider walls and [gap infill](#argentum-max-gap-fill). Thin parts print solid and with fewer short lines.
+- **Walls** closes it with wider walls and [gap infill](#tango-max-gap-fill). Thin parts print solid and with fewer short lines.
 - **Infill** keeps the walls at their line width as soon as there is room for one more line between them, and infill gets the space, as with Arachne. This takes less material, but at a low density infill may not print anything in the narrowest places.
 
 Parts too thin for all the walls print the same with both. Areas smaller than the [minimum sparse infill threshold](strength_settings_advanced#minimum-sparse-infill-threshold) are solid with both too.
 
-![argentum-fill-narrow-spaces](https://github.com/OrcaSlicer/OrcaSlicer_WIKI/blob/main/images/WallGenerator/argentum-fill-narrow-spaces.png?raw=true)
+![tango-fill-narrow-spaces](https://github.com/OrcaSlicer/OrcaSlicer_WIKI/blob/main/images/WallGenerator/tango-fill-narrow-spaces.png?raw=true)
 
-### Argentum max gap fill
+### Tango max gap fill
 
 [Mode](option_mode): `Advanced`.  
-[Variable](built_in_placeholders_variables): `argentum_max_gap_fill_width`.  
+[Variable](built_in_placeholders_variables): `tango_max_gap_fill_width`.  
 [Type](option_type#integer-float-percentage): `Percentage`.  
-[CLI Example](cli_mode#setting-overrides): `--argentum-max-gap-fill-width=160%`.  
+[CLI Example](cli_mode#setting-overrides): `--tango-max-gap-fill-width=160%`.  
 Where all the walls fit, they can still leave a strip in the middle of the part that is too narrow for good infill. A strip narrower than this value is closed with a single line of gap infill, and wider ones are left to infill. Expressed as a percentage of nozzle diameter.
 
-Set it to `0` to leave these strips to infill, which may not print anything in them at a low density. Gaps that infill can't reach are always left to gap infill. It has no effect if [narrow spaces](#argentum-fill-narrow-spaces) are filled with infill.
+Set it to `0` to leave these strips to infill, which may not print anything in them at a low density. Gaps that infill can't reach are always left to gap infill. It has no effect if [narrow spaces](#tango-fill-narrow-spaces) are filled with infill.
 
 > [!NOTE]
 > [Filter out tiny gaps](strength_settings_infill#filter-out-tiny-gaps) applies to these lines too. A strip whose line is filtered out stays empty.
 
-### Argentum max surface gap fill
+### Tango max surface gap fill
 
 [Mode](option_mode): `Advanced`.  
-[Variable](built_in_placeholders_variables): `argentum_max_surface_gap_fill_width`.  
+[Variable](built_in_placeholders_variables): `tango_max_surface_gap_fill_width`.  
 [Type](option_type#integer-float-percentage): `Percentage`.  
-[CLI Example](cli_mode#setting-overrides): `--argentum-max-surface-gap-fill-width=0%`.  
-The [max gap fill](#argentum-max-gap-fill) for strips on a top or bottom surface. Expressed as a percentage of nozzle diameter.
+[CLI Example](cli_mode#setting-overrides): `--tango-max-surface-gap-fill-width=0%`.  
+The [max gap fill](#tango-max-gap-fill) for strips on a top or bottom surface. Expressed as a percentage of nozzle diameter.
 
 - **0** gives these strips the [surface pattern](strength_settings_top_bottom_shells#surface-pattern), like the rest of the surface. Narrow strips are then printed as many short lines.
 - **Higher values** close more of them with a single line of gap infill, which prints faster but looks different from the surface around it.
 
 Where only part of a strip is on a surface, only that part uses this value. It has no effect on surfaces without [shell layers](strength_settings_top_bottom_shells). Gaps that infill can't reach are always left to gap infill.
 
-![argentum-maximum-surface-gap-fill-width](https://github.com/OrcaSlicer/OrcaSlicer_WIKI/blob/main/images/WallGenerator/argentum-maximum-surface-gap-fill-width.png?raw=true)
+![tango-maximum-surface-gap-fill-width](https://github.com/OrcaSlicer/OrcaSlicer_WIKI/blob/main/images/WallGenerator/tango-maximum-surface-gap-fill-width.png?raw=true)
 
-### Argentum small area filling
+### Tango small area filling
 
 [Mode](option_mode): `Advanced`.  
-[Variable](built_in_placeholders_variables): `argentum_small_areas`.  
+[Variable](built_in_placeholders_variables): `tango_small_areas`.  
 [Type](option_type#choice): `Choice`.  
-[CLI Example](cli_mode#setting-overrides): `--argentum-small-areas=solid_infill`.  
+[CLI Example](cli_mode#setting-overrides): `--tango-small-areas=solid_infill`.  
 What fills an area inside the walls that is smaller than the [minimum sparse infill threshold](strength_settings_advanced#minimum-sparse-infill-threshold).
 
 - **Solid infill** is the same as with the other wall generators.
-- **Inner walls** fills it with more inner walls up to its middle, and also areas too narrow for infill. This prints fewer short lines, but adds loops. Short ones are joined as set in the [minimum inner wall length](#argentum-minimum-inner-wall-length). Top and bottom surfaces, bridges and areas above sparse infill still get infill.
+- **Inner walls** fills it with more inner walls up to its middle, and also areas too narrow for infill. This prints fewer short lines, but adds loops. Short ones are joined as set in the [minimum inner wall length](#tango-minimum-inner-wall-length). Top and bottom surfaces, bridges and areas above sparse infill still get infill.
 
-![argentum-small-area-filling](https://github.com/OrcaSlicer/OrcaSlicer_WIKI/blob/main/images/WallGenerator/argentum-small-area-filling.png?raw=true)
+![tango-small-area-filling](https://github.com/OrcaSlicer/OrcaSlicer_WIKI/blob/main/images/WallGenerator/tango-small-area-filling.png?raw=true)
 
-### Argentum wall count preference
+### Tango wall count preference
 
 [Mode](option_mode): `Advanced`.  
-[Variable](built_in_placeholders_variables): `argentum_wall_count_preference`.  
+[Variable](built_in_placeholders_variables): `tango_wall_count_preference`.  
 [Type](option_type#choice): `Choice`.  
-[CLI Example](cli_mode#setting-overrides): `--argentum-wall-count-preference=fewest`.  
+[CLI Example](cli_mode#setting-overrides): `--tango-wall-count-preference=fewest`.  
 How many inner walls fill a part that is too thin for all the [wall loops](strength_settings_walls#wall-loops).
 
-- **Fewest** uses as few as the [maximum line width](#argentum-maximum-line-width) allows. This prints fewer and wider lines.
+- **Fewest** uses as few as the [maximum line width](#tango-maximum-line-width) allows. This prints fewer and wider lines.
 - **Balanced** uses the number that keeps them closest to their line width.
-- **Most** uses as many as the [minimum line width](#argentum-minimum-line-width) allows. This prints more and narrower lines, which takes longer.
+- **Most** uses as many as the [minimum line width](#tango-minimum-line-width) allows. This prints more and narrower lines, which takes longer.
 
 It only makes a difference with three or more wall loops, and at most thicknesses the choices still print the same.
 
-![argentum-wall-count-preference](https://github.com/OrcaSlicer/OrcaSlicer_WIKI/blob/main/images/WallGenerator/argentum-wall-count-preference.png?raw=true)
+![tango-wall-count-preference](https://github.com/OrcaSlicer/OrcaSlicer_WIKI/blob/main/images/WallGenerator/tango-wall-count-preference.png?raw=true)
 
-### Argentum minimum inner wall length
+### Tango minimum inner wall length
 
 [Mode](option_mode): `Advanced`.  
-[Variable](built_in_placeholders_variables): `argentum_min_inner_wall_length`.  
+[Variable](built_in_placeholders_variables): `tango_min_inner_wall_length`.  
 [Type](option_type#integer-float-percentage): `Float or Percentage`.  
-[CLI Example](cli_mode#setting-overrides): `--argentum-min-inner-wall-length=1000%`.  
+[CLI Example](cli_mode#setting-overrides): `--tango-min-inner-wall-length=1000%`.  
 An inner wall shorter than this isn't printed on its own if there is a longer one beside it. Instead, the longer wall turns aside and runs around the short one on its way, which saves starts and stops. It can be a length in mm or a percentage of the diameter of the nozzle that prints the inner walls. The default of `1000%` is 4 mm with a 0.4 mm nozzle.
 
 Set it to `0` to print every inner wall on its own.
 
-![argentum-minimum-inner-wall-length](https://github.com/OrcaSlicer/OrcaSlicer_WIKI/blob/main/images/WallGenerator/argentum-minimum-inner-wall-length.png?raw=true)
+![tango-minimum-inner-wall-length](https://github.com/OrcaSlicer/OrcaSlicer_WIKI/blob/main/images/WallGenerator/tango-minimum-inner-wall-length.png?raw=true)

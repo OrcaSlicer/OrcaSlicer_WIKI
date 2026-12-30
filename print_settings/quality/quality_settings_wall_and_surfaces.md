@@ -72,7 +72,7 @@ For example, a tube with 0.5mm walls and 3 wall loops, with Arachne:
 
 [Classic](quality_settings_wall_generator#classic) fills the middle of a 3 line wall with [gap fill](strength_settings_infill#apply-gap-fill) instead, printed after both outer walls, which keep the 2 line order.
 
-[Argentum](quality_settings_wall_generator#argentum) has no 3 line walls. Both sides get the same number of lines, so it prints 2 wider lines or 4 narrower ones.
+[Tango](quality_settings_wall_generator#tango) has no 3 line walls. Both sides get the same number of lines, so it prints 2 wider lines or 4 narrower ones.
 
 ### Print infill first
 
