@@ -312,14 +312,22 @@ Set it to `0` to print every inner wall on its own.
 [Mode](option_mode): `Advanced`.  
 [Variable](built_in_placeholders_variables): `argentum_corner_type`.  
 [Type](option_type#choice): `Choice`.  
-[CLI Example](cli_mode#setting-overrides): `--argentum-corner-type=sharp`.  
+[CLI Example](cli_mode#setting-overrides): `--argentum-corner-type=automatic`.  
 How the walls turn around an inner corner of the part, like the one of an L shape.
 
-- **Sharp** turns at a point.
-- **Round** follows an arc around the corner, which is wider the deeper the wall is. This gives the smoothest motion.
+- **Sharp** turns at a point. Where thin parts meet, this leaves the fewest short lines.
+- **Round** follows an arc around the corner, which is wider the deeper the wall is. This gives the smoothest motion and leaves no gaps between the walls.
 - **Chamfer** cuts the corner with a short straight line. This is smoother than a sharp corner and takes fewer G-code commands than an arc.
+- **Auto** chooses the type for each corner:
+  - With infill behind the walls, it uses the type that takes the least time at the speed, acceleration and jerk (or junction deviation) of the walls. If there is no difference, it uses **Round**.
+  - Between thin parts, it uses **Sharp**.
 
-Outer corners always stay sharp. So do inner corners without infill behind the walls, as between thin parts, where another type would leave a hole.
+Outer corners always stay sharp.
+
+> [!NOTE]
+> **Round** and **Chamfer** also apply where thin parts meet. They leave a small hole there, which is closed with a small loop or gap infill, or with solid infill if it is large. Use **Auto** or **Sharp** to avoid it.
+
+![argentum-corner-type-auto](https://github.com/OrcaSlicer/OrcaSlicer_WIKI/blob/main/images/WallGenerator/argentum-corner-type-auto.png?raw=true)
 
 ![argentum-corner-type](https://github.com/OrcaSlicer/OrcaSlicer_WIKI/blob/main/images/WallGenerator/argentum-corner-type.png?raw=true)
 
