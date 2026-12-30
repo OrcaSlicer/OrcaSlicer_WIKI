@@ -318,9 +318,7 @@ How the walls turn around an inner corner of the part, like the one of an L shap
 - **Sharp** turns at a point. Where thin parts meet, this leaves the fewest short lines.
 - **Round** follows an arc around the corner, which is wider the deeper the wall is. This gives the smoothest motion and leaves no gaps between the walls.
 - **Chamfer** cuts the corner with a short straight line. This is smoother than a sharp corner and takes fewer G-code commands than an arc.
-- **Auto** chooses the type for each corner:
-  - With infill behind the walls, it uses the type that takes the least time at the speed, acceleration and jerk (or junction deviation) of the walls. If there is no difference, it uses **Round**.
-  - Between thin parts, it uses **Sharp**.
+- **Auto** uses **Round** where there is infill behind the walls, and **Sharp** where thin parts meet.
 
 Outer corners always stay sharp.
 
