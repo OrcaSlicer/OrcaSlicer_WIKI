@@ -23,14 +23,14 @@ The Wall Generator defines how the outer and inner walls (perimeters) of the mod
 - [Argentum](#argentum)
     - [Argentum minimum line width](#argentum-minimum-line-width)
     - [Argentum maximum line width](#argentum-maximum-line-width)
+    - [Argentum corner type](#argentum-corner-type)
+    - [Argentum corner walls](#argentum-corner-walls)
     - [Argentum fill narrow spaces](#argentum-fill-narrow-spaces)
-    - [Argentum maximum gap fill width](#argentum-maximum-gap-fill-width)
-    - [Argentum maximum surface gap fill width](#argentum-maximum-surface-gap-fill-width)
+    - [Argentum max gap fill](#argentum-max-gap-fill)
+    - [Argentum max surface gap fill](#argentum-max-surface-gap-fill)
     - [Argentum small area filling](#argentum-small-area-filling)
     - [Argentum wall count preference](#argentum-wall-count-preference)
     - [Argentum minimum inner wall length](#argentum-minimum-inner-wall-length)
-    - [Argentum corner type](#argentum-corner-type)
-    - [Argentum apply corner type to](#argentum-apply-corner-type-to)
 
 ## Classic
 
@@ -223,6 +223,39 @@ The widest line Argentum may print to close a gap between walls. Expressed as a 
 - **Lower values** keep the walls closer to their line width, but leave more gap infill.
 - **Higher values** close more gaps, but overhangs can come out rougher.
 
+### Argentum corner type
+
+[Mode](option_mode): `Advanced`.  
+[Variable](built_in_placeholders_variables): `argentum_corner_type`.  
+[Type](option_type#choice): `Choice`.  
+[CLI Example](cli_mode#setting-overrides): `--argentum-corner-type=automatic`.  
+How the walls turn around an inner corner of the part, like the one of an L shape.
+
+- **Sharp** turns at a point. Where thin parts meet, this leaves the fewest short lines.
+- **Round** follows an arc around the corner, which is wider the deeper the wall is. This gives the smoothest motion and leaves no gaps between the walls.
+- **Chamfer** cuts the corner with a short straight line. This is smoother than a sharp corner and takes fewer G-code commands than an arc.
+- **Auto** (default) uses **Round** where there is infill behind the walls, and **Sharp** where thin parts meet.
+
+Outer corners always stay sharp.
+
+> [!NOTE]
+> **Round** and **Chamfer** also apply where thin parts meet. They leave a small hole there, which is closed with a small loop or gap infill, or with solid infill if it is large. Use **Auto** or **Sharp** to avoid it.
+
+![argentum-corner-type-auto](https://github.com/OrcaSlicer/OrcaSlicer_WIKI/blob/main/images/WallGenerator/argentum-corner-type-auto.png?raw=true)
+
+![argentum-corner-type](https://github.com/OrcaSlicer/OrcaSlicer_WIKI/blob/main/images/WallGenerator/argentum-corner-type.png?raw=true)
+
+### Argentum corner walls
+
+[Mode](option_mode): `Advanced`.  
+[Variable](built_in_placeholders_variables): `argentum_corner_walls`.  
+[Type](option_type#choice): `Choice`.  
+[CLI Example](cli_mode#setting-overrides): `--argentum-corner-walls=inner_walls`.  
+The walls that get round or chamfered corners. It has no effect if the [corner type](#argentum-corner-type) is **Sharp**.
+
+- **Inner walls** keeps the outer wall sharp.
+- **All walls** also changes the outer wall. The corner of the part keeps its shape, as the wall turns around it.
+
 ### Argentum fill narrow spaces
 
 [Mode](option_mode): `Advanced`.  
@@ -231,14 +264,14 @@ The widest line Argentum may print to close a gap between walls. Expressed as a 
 [CLI Example](cli_mode#setting-overrides): `--argentum-fill-narrow-spaces=with_walls`.  
 What fills the narrow space that is left between the innermost walls where all of them fit.
 
-- **Walls** closes it with wider walls and [gap infill](#argentum-maximum-gap-fill-width). Thin parts print solid and with fewer short lines.
+- **Walls** closes it with wider walls and [gap infill](#argentum-max-gap-fill). Thin parts print solid and with fewer short lines.
 - **Infill** keeps the walls at their line width as soon as there is room for one more line between them, and infill gets the space, as with Arachne. This takes less material, but at a low density infill may not print anything in the narrowest places.
 
 Parts too thin for all the walls print the same with both. Areas smaller than the [minimum sparse infill threshold](strength_settings_advanced#minimum-sparse-infill-threshold) are solid with both too.
 
 ![argentum-fill-narrow-spaces](https://github.com/OrcaSlicer/OrcaSlicer_WIKI/blob/main/images/WallGenerator/argentum-fill-narrow-spaces.png?raw=true)
 
-### Argentum maximum gap fill width
+### Argentum max gap fill
 
 [Mode](option_mode): `Advanced`.  
 [Variable](built_in_placeholders_variables): `argentum_max_gap_fill_width`.  
@@ -251,13 +284,13 @@ Set it to `0` to leave these strips to infill, which may not print anything in t
 > [!NOTE]
 > [Filter out tiny gaps](strength_settings_infill#filter-out-tiny-gaps) applies to these lines too. A strip whose line is filtered out stays empty.
 
-### Argentum maximum surface gap fill width
+### Argentum max surface gap fill
 
 [Mode](option_mode): `Advanced`.  
 [Variable](built_in_placeholders_variables): `argentum_max_surface_gap_fill_width`.  
 [Type](option_type#integer-float-percentage): `Percentage`.  
 [CLI Example](cli_mode#setting-overrides): `--argentum-max-surface-gap-fill-width=0%`.  
-The [maximum gap fill width](#argentum-maximum-gap-fill-width) for strips on a top or bottom surface. Expressed as a percentage of nozzle diameter.
+The [max gap fill](#argentum-max-gap-fill) for strips on a top or bottom surface. Expressed as a percentage of nozzle diameter.
 
 - **0** gives these strips the [surface pattern](strength_settings_top_bottom_shells#surface-pattern), like the rest of the surface. Narrow strips are then printed as many short lines.
 - **Higher values** close more of them with a single line of gap infill, which prints faster but looks different from the surface around it.
@@ -306,36 +339,3 @@ An inner wall shorter than this isn't printed on its own if there is a longer on
 Set it to `0` to print every inner wall on its own.
 
 ![argentum-minimum-inner-wall-length](https://github.com/OrcaSlicer/OrcaSlicer_WIKI/blob/main/images/WallGenerator/argentum-minimum-inner-wall-length.png?raw=true)
-
-### Argentum corner type
-
-[Mode](option_mode): `Advanced`.  
-[Variable](built_in_placeholders_variables): `argentum_corner_type`.  
-[Type](option_type#choice): `Choice`.  
-[CLI Example](cli_mode#setting-overrides): `--argentum-corner-type=automatic`.  
-How the walls turn around an inner corner of the part, like the one of an L shape.
-
-- **Sharp** turns at a point. Where thin parts meet, this leaves the fewest short lines.
-- **Round** follows an arc around the corner, which is wider the deeper the wall is. This gives the smoothest motion and leaves no gaps between the walls.
-- **Chamfer** cuts the corner with a short straight line. This is smoother than a sharp corner and takes fewer G-code commands than an arc.
-- **Auto** uses **Round** where there is infill behind the walls, and **Sharp** where thin parts meet.
-
-Outer corners always stay sharp.
-
-> [!NOTE]
-> **Round** and **Chamfer** also apply where thin parts meet. They leave a small hole there, which is closed with a small loop or gap infill, or with solid infill if it is large. Use **Auto** or **Sharp** to avoid it.
-
-![argentum-corner-type-auto](https://github.com/OrcaSlicer/OrcaSlicer_WIKI/blob/main/images/WallGenerator/argentum-corner-type-auto.png?raw=true)
-
-![argentum-corner-type](https://github.com/OrcaSlicer/OrcaSlicer_WIKI/blob/main/images/WallGenerator/argentum-corner-type.png?raw=true)
-
-### Argentum apply corner type to
-
-[Mode](option_mode): `Advanced`.  
-[Variable](built_in_placeholders_variables): `argentum_corner_walls`.  
-[Type](option_type#choice): `Choice`.  
-[CLI Example](cli_mode#setting-overrides): `--argentum-corner-walls=inner_walls`.  
-The walls that get round or chamfered corners. It has no effect if the [corner type](#argentum-corner-type) is **Sharp**.
-
-- **Inner walls** keeps the outer wall sharp.
-- **All walls** also changes the outer wall. The corner of the part keeps its shape, as the wall turns around it.
