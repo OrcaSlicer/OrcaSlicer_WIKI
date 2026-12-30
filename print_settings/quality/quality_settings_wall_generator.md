@@ -23,9 +23,11 @@ The Wall Generator defines how the outer and inner walls (perimeters) of the mod
 - [Argentum](#argentum)
     - [Argentum minimum line width](#argentum-minimum-line-width)
     - [Argentum maximum line width](#argentum-maximum-line-width)
+    - [Argentum fill narrow spaces](#argentum-fill-narrow-spaces)
     - [Argentum maximum gap fill width](#argentum-maximum-gap-fill-width)
     - [Argentum maximum surface gap fill width](#argentum-maximum-surface-gap-fill-width)
-    - [Argentum prefer wider walls](#argentum-prefer-wider-walls)
+    - [Argentum small area filling](#argentum-small-area-filling)
+    - [Argentum wall count preference](#argentum-wall-count-preference)
     - [Argentum minimum inner wall length](#argentum-minimum-inner-wall-length)
 
 ## Classic
@@ -219,20 +221,20 @@ The widest line Argentum may print to close a gap between walls. Expressed as a 
 - **Lower values** keep the walls closer to their line width, but leave more gap infill.
 - **Higher values** close more gaps, but overhangs can come out rougher.
 
-### Argentum space between inner walls
+### Argentum fill narrow spaces
 
 [Mode](option_mode): `Advanced`.  
-[Variable](built_in_placeholders_variables): `argentum_inner_space`.  
+[Variable](built_in_placeholders_variables): `argentum_fill_narrow_spaces`.  
 [Type](option_type#choice): `Choice`.  
-[CLI Example](cli_mode#setting-overrides): `--argentum-inner-space=fill_with_walls`.  
-What to do with the narrow space that is left between the innermost walls where all of them fit.
+[CLI Example](cli_mode#setting-overrides): `--argentum-fill-narrow-spaces=with_walls`.  
+What fills the narrow space that is left between the innermost walls where all of them fit.
 
-- **Fill with walls** closes it with wider walls and [gap infill](#argentum-maximum-gap-fill-width). Thin parts print solid and with fewer short lines.
-- **Leave for infill** keeps the walls at their line width as soon as there is room for one more line between them, and infill gets the space, as with Arachne. This takes less material, but at a low density infill may not print anything in the narrowest places.
+- **Walls** closes it with wider walls and [gap infill](#argentum-maximum-gap-fill-width). Thin parts print solid and with fewer short lines.
+- **Infill** keeps the walls at their line width as soon as there is room for one more line between them, and infill gets the space, as with Arachne. This takes less material, but at a low density infill may not print anything in the narrowest places.
 
 Parts too thin for all the walls print the same with both. Areas smaller than the [minimum sparse infill threshold](strength_settings_advanced#minimum-sparse-infill-threshold) are solid with both too.
 
-![argentum-space-between-inner-walls](https://github.com/OrcaSlicer/OrcaSlicer_WIKI/blob/main/images/WallGenerator/argentum-space-between-inner-walls.png?raw=true)
+![argentum-fill-narrow-spaces](https://github.com/OrcaSlicer/OrcaSlicer_WIKI/blob/main/images/WallGenerator/argentum-fill-narrow-spaces.png?raw=true)
 
 ### Argentum maximum gap fill width
 
@@ -242,7 +244,7 @@ Parts too thin for all the walls print the same with both. Areas smaller than th
 [CLI Example](cli_mode#setting-overrides): `--argentum-max-gap-fill-width=160%`.  
 Where all the walls fit, they can still leave a strip in the middle of the part that is too narrow for good infill. A strip narrower than this value is closed with a single line of gap infill, and wider ones are left to infill. Expressed as a percentage of nozzle diameter.
 
-Set it to `0` to leave these strips to infill, which may not print anything in them at a low density. Gaps that infill can't reach are always left to gap infill. It has no effect if the [space between inner walls](#argentum-space-between-inner-walls) is left for infill.
+Set it to `0` to leave these strips to infill, which may not print anything in them at a low density. Gaps that infill can't reach are always left to gap infill. It has no effect if [narrow spaces](#argentum-fill-narrow-spaces) are filled with infill.
 
 > [!NOTE]
 > [Filter out tiny gaps](strength_settings_infill#filter-out-tiny-gaps) applies to these lines too. A strip whose line is filtered out stays empty.
@@ -275,17 +277,21 @@ What fills an area inside the walls that is smaller than the [minimum sparse inf
 
 ![argentum-small-area-filling](https://github.com/OrcaSlicer/OrcaSlicer_WIKI/blob/main/images/WallGenerator/argentum-small-area-filling.png?raw=true)
 
-### Argentum prefer wider walls
+### Argentum wall count preference
 
 [Mode](option_mode): `Advanced`.  
-[Variable](built_in_placeholders_variables): `argentum_prefer_wider_walls`.  
-[Type](option_type#boolean): `Boolean`.  
-[CLI Example](cli_mode#setting-overrides): `--argentum-prefer-wider-walls=1`.  
-Where a part is too thin for all the inner walls, fills it with as few of them as the [maximum line width](#argentum-maximum-line-width) allows. This prints fewer lines.
+[Variable](built_in_placeholders_variables): `argentum_wall_count_preference`.  
+[Type](option_type#choice): `Choice`.  
+[CLI Example](cli_mode#setting-overrides): `--argentum-wall-count-preference=fewest`.  
+How many inner walls fill a part that is too thin for all the [wall loops](strength_settings_walls#wall-loops).
 
-If disabled, the number of inner walls that keeps them closest to their line width is used, which may add walls. It only makes a difference with three or more [wall loops](strength_settings_walls#wall-loops).
+- **Fewest** uses as few as the [maximum line width](#argentum-maximum-line-width) allows. This prints fewer and wider lines.
+- **Balanced** uses the number that keeps them closest to their line width.
+- **Most** uses as many as the [minimum line width](#argentum-minimum-line-width) allows. This prints more and narrower lines, which takes longer.
 
-![argentum-prefer-wider-walls](https://github.com/OrcaSlicer/OrcaSlicer_WIKI/blob/main/images/WallGenerator/argentum-prefer-wider-walls.png?raw=true)
+It only makes a difference with three or more wall loops, and at most thicknesses the choices still print the same.
+
+![argentum-wall-count-preference](https://github.com/OrcaSlicer/OrcaSlicer_WIKI/blob/main/images/WallGenerator/argentum-wall-count-preference.png?raw=true)
 
 ### Argentum minimum inner wall length
 
