@@ -142,7 +142,6 @@ As with the angle, `X5` and `X_5` are absolute positions, and `X+5` and `X-5` ar
 Examples:
 
 - `45X5Y_3` - lines at 45°, with the infill centered 5 mm to the right and 3 mm to the front of the model center.
-- `X5X2` - values of the same kind are added: 7 mm.
 - `0y+8/100%` - moves the lines 8 mm sideways over the model height, so the infill leans.  
   ![shift-lean](https://github.com/OrcaSlicer/OrcaSlicer_WIKI/blob/main/images/fill/Template-metalanguage/shift-lean.png?raw=true)
 - `0Y+8C100%` - moves the lines 8 mm and back, following a [half circle](#joints).  
@@ -226,7 +225,7 @@ These examples start at a Sparse infill density of 20% and add one line over eac
 | Instruction | Result | View |
 | --- | --- | --- |
 | `0D+1:/50%` | 1, 2 and 3 lines at the same distance. The walls line up. | ![add-lines-same-distance](https://github.com/OrcaSlicer/OrcaSlicer_WIKI/blob/main/images/fill/Template-metalanguage/add-lines-same-distance.png?raw=true) |
-| `0D+1=/50%` | Always one line, further apart as the value grows. | ![add-lines-same-distance-gradual](https://github.com/OrcaSlicer/OrcaSlicer_WIKI/blob/main/images/fill/Template-metalanguage/add-lines-same-distance-gradual.png?raw=true) |
+| `0D+1=/50%` | The number of lines stays as set in Fill multiline (1 here). They get further apart as the value grows. | ![add-lines-same-distance-gradual](https://github.com/OrcaSlicer/OrcaSlicer_WIKI/blob/main/images/fill/Template-metalanguage/add-lines-same-distance-gradual.png?raw=true) |
 | `0d+1:/50%` | 1, 2 and 3 lines, with the same amount of material. The distance changes in steps. | ![add-lines-same-density](https://github.com/OrcaSlicer/OrcaSlicer_WIKI/blob/main/images/fill/Template-metalanguage/add-lines-same-density.png?raw=true) |
 | `0d+1=/50%` | 1, 2 and 3 lines, with the distance changing on every layer. | ![add-lines-same-density-gradual](https://github.com/OrcaSlicer/OrcaSlicer_WIKI/blob/main/images/fill/Template-metalanguage/add-lines-same-density-gradual.png?raw=true) |
 
@@ -370,6 +369,7 @@ Any other [joint](#joints) can replace the `/`.
 | Adaptive Cubic, Support Cubic | No | No | No | No |
 
 - The template is not available for Adaptive Cubic and Support Cubic.
+- Rectilinear, Zig Zag, Cross Zag, Locked Zag and Line normally turn 90° on every other layer. With a template they don't: like Aligned Rectilinear, they only take the angle from the template. To alternate them, use `0, 90`.
 - Locked Zag takes its density from its own skin and skeleton settings.
 - With a template, Hilbert Curve is drawn as a spiral of small Hilbert curves around the center, so that it can turn.
 
