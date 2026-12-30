@@ -219,6 +219,21 @@ The widest line Argentum may print to close a gap between walls. Expressed as a 
 - **Lower values** keep the walls closer to their line width, but leave more gap infill.
 - **Higher values** close more gaps, but overhangs can come out rougher.
 
+### Argentum space between inner walls
+
+[Mode](option_mode): `Advanced`.  
+[Variable](built_in_placeholders_variables): `argentum_inner_space`.  
+[Type](option_type#choice): `Choice`.  
+[CLI Example](cli_mode#setting-overrides): `--argentum-inner-space=fill_with_walls`.  
+What to do with the narrow space that is left between the innermost walls where all of them fit.
+
+- **Fill with walls** closes it with wider walls and [gap infill](#argentum-maximum-gap-fill-width). Thin parts print solid and with fewer short lines.
+- **Leave for infill** keeps the walls at their line width as soon as there is room for one more line between them, and infill gets the space, as with Arachne. This takes less material, but at a low density infill may not print anything in the narrowest places.
+
+Parts too thin for all the walls print the same with both. Areas smaller than the [minimum sparse infill threshold](strength_settings_advanced#minimum-sparse-infill-threshold) are solid with both too.
+
+![argentum-space-between-inner-walls](https://github.com/OrcaSlicer/OrcaSlicer_WIKI/blob/main/images/WallGenerator/argentum-space-between-inner-walls.png?raw=true)
+
 ### Argentum maximum gap fill width
 
 [Mode](option_mode): `Advanced`.  
@@ -227,7 +242,7 @@ The widest line Argentum may print to close a gap between walls. Expressed as a 
 [CLI Example](cli_mode#setting-overrides): `--argentum-max-gap-fill-width=160%`.  
 Where all the walls fit, they can still leave a strip in the middle of the part that is too narrow for good infill. A strip narrower than this value is closed with a single line of gap infill, and wider ones are left to infill. Expressed as a percentage of nozzle diameter.
 
-Set it to `0` to leave these strips to infill, which may not print anything in them at a low density. Gaps that infill can't reach are always left to gap infill.
+Set it to `0` to leave these strips to infill, which may not print anything in them at a low density. Gaps that infill can't reach are always left to gap infill. It has no effect if the [space between inner walls](#argentum-space-between-inner-walls) is left for infill.
 
 > [!NOTE]
 > [Filter out tiny gaps](strength_settings_infill#filter-out-tiny-gaps) applies to these lines too. A strip whose line is filtered out stays empty.
@@ -246,6 +261,19 @@ The [maximum gap fill width](#argentum-maximum-gap-fill-width) for strips on a t
 Where only part of a strip is on a surface, only that part uses this value. It has no effect on surfaces without [shell layers](strength_settings_top_bottom_shells). Gaps that infill can't reach are always left to gap infill.
 
 ![argentum-maximum-surface-gap-fill-width](https://github.com/OrcaSlicer/OrcaSlicer_WIKI/blob/main/images/WallGenerator/argentum-maximum-surface-gap-fill-width.png?raw=true)
+
+### Argentum small area filling
+
+[Mode](option_mode): `Advanced`.  
+[Variable](built_in_placeholders_variables): `argentum_small_areas`.  
+[Type](option_type#choice): `Choice`.  
+[CLI Example](cli_mode#setting-overrides): `--argentum-small-areas=solid_infill`.  
+What fills an area inside the walls that is smaller than the [minimum sparse infill threshold](strength_settings_advanced#minimum-sparse-infill-threshold).
+
+- **Solid infill** is the same as with the other wall generators.
+- **Inner walls** fills it with more inner walls up to its middle, and also areas too narrow for infill. This prints fewer short lines, but adds loops. Short ones are joined as set in the [minimum inner wall length](#argentum-minimum-inner-wall-length). Top and bottom surfaces, bridges and areas above sparse infill still get infill.
+
+![argentum-small-area-filling](https://github.com/OrcaSlicer/OrcaSlicer_WIKI/blob/main/images/WallGenerator/argentum-small-area-filling.png?raw=true)
 
 ### Argentum prefer wider walls
 
