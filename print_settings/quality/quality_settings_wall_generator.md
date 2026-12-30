@@ -29,6 +29,8 @@ The Wall Generator defines how the outer and inner walls (perimeters) of the mod
     - [Argentum small area filling](#argentum-small-area-filling)
     - [Argentum wall count preference](#argentum-wall-count-preference)
     - [Argentum minimum inner wall length](#argentum-minimum-inner-wall-length)
+    - [Argentum corner type](#argentum-corner-type)
+    - [Argentum apply corner type to](#argentum-apply-corner-type-to)
 
 ## Classic
 
@@ -304,3 +306,30 @@ An inner wall shorter than this isn't printed on its own if there is a longer on
 Set it to `0` to print every inner wall on its own.
 
 ![argentum-minimum-inner-wall-length](https://github.com/OrcaSlicer/OrcaSlicer_WIKI/blob/main/images/WallGenerator/argentum-minimum-inner-wall-length.png?raw=true)
+
+### Argentum corner type
+
+[Mode](option_mode): `Advanced`.  
+[Variable](built_in_placeholders_variables): `argentum_corner_type`.  
+[Type](option_type#choice): `Choice`.  
+[CLI Example](cli_mode#setting-overrides): `--argentum-corner-type=sharp`.  
+How the walls turn around an inner corner of the part, like the one of an L shape.
+
+- **Sharp** turns at a point.
+- **Round** follows an arc around the corner, which is wider the deeper the wall is. This gives the smoothest motion.
+- **Chamfer** cuts the corner with a short straight line. This is smoother than a sharp corner and takes fewer G-code commands than an arc.
+
+Outer corners always stay sharp. So do inner corners without infill behind the walls, as between thin parts, where another type would leave a hole.
+
+![argentum-corner-type](https://github.com/OrcaSlicer/OrcaSlicer_WIKI/blob/main/images/WallGenerator/argentum-corner-type.png?raw=true)
+
+### Argentum apply corner type to
+
+[Mode](option_mode): `Advanced`.  
+[Variable](built_in_placeholders_variables): `argentum_corner_walls`.  
+[Type](option_type#choice): `Choice`.  
+[CLI Example](cli_mode#setting-overrides): `--argentum-corner-walls=inner_walls`.  
+The walls that get round or chamfered corners. It has no effect if the [corner type](#argentum-corner-type) is **Sharp**.
+
+- **Inner walls** keeps the outer wall sharp.
+- **All walls** also changes the outer wall. The corner of the part keeps its shape, as the wall turns around it.
