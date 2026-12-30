@@ -8,6 +8,7 @@ This metalanguage defines the [direction](strength_settings_infill#direction-and
 
 - [How a template works](#how-a-template-works)
     - [Parts of an instruction](#parts-of-an-instruction)
+        - [Start and end values](#start-and-end-values)
     - [Quick examples](#quick-examples)
 - [Angle](#angle)
 - [Position and shift](#position-and-shift)
@@ -59,6 +60,23 @@ You can add `;` between the parts to make long instructions easier to read. It h
 > [!TIP]
 > Write an absolute value before a relative one of the same kind: `D50%D-40%/100%` starts at 50% and goes down to 10%.
 
+#### Start and end values
+
+Two absolute values of the same kind in one instruction are the **start** and the **end** of its [height](#height), so you don't need to calculate the difference. This works for the angle, each direction of the position, the density and the number of lines:
+
+| Instruction | Result | Same as |
+| --- | --- | --- |
+| `90A220/50%` | Turns from 90° to 220° | `90A+130/50%` |
+| `0X_5X5/100%` | Moves from -5 mm to 5 mm along the X axis | `0X_5X+10/100%` |
+| `0D50%D10%/100%` | Reduces the density from 50% to 10% | `0D50%D-40%/100%` |
+| `0D1:D3:/100%` | Goes from 1 to 3 lines | `0D1:D+2:/100%` |
+
+The infill goes straight from one value to the other: `0A300/50%` turns 300° counterclockwise, not 60° clockwise. Without a height, only the end value is used.
+
+> [!IMPORTANT]
+> NEW FEATURE: **Start and end values**  
+> Available in: [Nightly builds](https://github.com/OrcaSlicer/OrcaSlicer/releases/tag/nightly-builds).
+
 ### Quick examples
 
 - `0` - fixed direction at 0° (X-axis)
@@ -67,6 +85,7 @@ You can add `;` between the parts to make long instructions easier to read. It h
 - `+90` - rotate 90° each layer (sequence 90°, 180°, 270°, 0° ...)
 - `+45` - rotate 45° each layer for higher dispersion
 - `+30/50%` - linearly rotate by 30° over the next 50% of model height
+- `90A220/50%` - linearly rotate from 90° to 220° over 50% of the model height
 - `+45/10#` - linearly rotate by 45° across 10 standard layers
 - `+15#10` - rotate +15° and keep that angle for 10 layers; repeats every 10 layers
 - `B!, +30` - skip the first bottom shell layers from rotation, then rotate 30° per layer
