@@ -31,6 +31,7 @@ The Wall Generator defines how the outer and inner walls (perimeters) of the mod
     - [Tango small area filling](#tango-small-area-filling)
     - [Tango wall count preference](#tango-wall-count-preference)
     - [Tango minimum inner wall length](#tango-minimum-inner-wall-length)
+    - [Tango short inner walls](#tango-short-inner-walls)
 
 ## Classic
 
@@ -308,7 +309,7 @@ Where only part of a strip is on a surface, only that part uses this value. It h
 What fills an area inside the walls that is smaller than the [minimum sparse infill threshold](strength_settings_advanced#minimum-sparse-infill-threshold).
 
 - **Solid infill** is the same as with the other wall generators.
-- **Inner walls** fills it with more inner walls up to its middle, and also areas too narrow for infill. This prints fewer short lines, but adds loops. Short ones are joined as set in the [minimum inner wall length](#tango-minimum-inner-wall-length). Top and bottom surfaces, bridges and areas above sparse infill still get infill.
+- **Inner walls** fills it with more inner walls up to its middle, and also areas too narrow for infill. This prints fewer short lines, but adds loops. Those under the [minimum inner wall length](#tango-minimum-inner-wall-length) are combined or removed. Top and bottom surfaces, bridges and areas above sparse infill still get infill.
 
 ![tango-small-area-filling](https://github.com/OrcaSlicer/OrcaSlicer_WIKI/blob/main/images/WallGenerator/tango-small-area-filling.png?raw=true)
 
@@ -334,8 +335,24 @@ It only makes a difference with three or more wall loops, and at most thicknesse
 [Variable](built_in_placeholders_variables): `tango_min_inner_wall_length`.  
 [Type](option_type#integer-float-percentage): `Float or Percentage`.  
 [CLI Example](cli_mode#setting-overrides): `--tango-min-inner-wall-length=1000%`.  
-An inner wall shorter than this isn't printed on its own if there is a longer one beside it. Instead, the longer wall turns aside and runs around the short one on its way, which saves starts and stops. It can be a length in mm or a percentage of the diameter of the nozzle that prints the inner walls. The default of `1000%` is 4 mm with a 0.4 mm nozzle.
+Inner walls shorter than this are combined with a longer one or removed, as set in [short inner walls](#tango-short-inner-walls). It can be a length in mm or a percentage of the diameter of the nozzle that prints the inner walls. The default of `1000%` is 4 mm with a 0.4 mm nozzle.
 
 Set it to `0` to print every inner wall on its own.
+
+### Tango short inner walls
+
+[Mode](option_mode): `Advanced`.  
+[Variable](built_in_placeholders_variables): `tango_short_inner_walls`.  
+[Type](option_type#choice): `Choice`.  
+[CLI Example](cli_mode#setting-overrides): `--tango-short-inner-walls=combine`.  
+What happens to the inner walls that are shorter than the [minimum inner wall length](#tango-minimum-inner-wall-length).
+
+- **Combine** prints a short wall together with the longer one beside it. The longer wall turns aside and runs around the short one on its way, which saves starts and stops. A short wall without a longer one beside it prints on its own.
+- **Remove** doesn't print them. Infill takes the place of those around it, and the others leave an empty space inside the part.
+
+> [!WARNING]
+> **Remove** makes the part weaker where it leaves an empty space, and more so with a longer minimum inner wall length.
+
+Walls around holes and on top and bottom surfaces are never removed. They are combined instead.
 
 ![tango-minimum-inner-wall-length](https://github.com/OrcaSlicer/OrcaSlicer_WIKI/blob/main/images/WallGenerator/tango-minimum-inner-wall-length.png?raw=true)
