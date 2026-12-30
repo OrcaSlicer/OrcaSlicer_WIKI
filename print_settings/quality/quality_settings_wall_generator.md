@@ -239,7 +239,7 @@ How the walls turn around an inner corner of the part, like the one of an L shap
 Outer corners always stay sharp.
 
 > [!NOTE]
-> **Round** and **Chamfer** also apply where thin parts meet. They leave a small hole there, which is closed with a small loop or gap infill, or with solid infill if it is large. Use **Auto** or **Sharp** to avoid it.
+> **Round** and **Chamfer** also apply where thin parts meet. They leave a small hole there, which is closed with a small loop, or with solid infill if it is large. Where only gap infill could close it, the curve is made smaller instead. Use **Auto** or **Sharp** to avoid it.
 
 ![tango-corner-type-auto](https://github.com/OrcaSlicer/OrcaSlicer_WIKI/blob/main/images/WallGenerator/tango-corner-type-auto.png?raw=true)
 
