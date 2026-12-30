@@ -298,8 +298,8 @@ It only makes a difference with three or more wall loops, and at most thicknesse
 [Mode](option_mode): `Advanced`.  
 [Variable](built_in_placeholders_variables): `argentum_min_inner_wall_length`.  
 [Type](option_type#integer-float-percentage): `Float or Percentage`.  
-[CLI Example](cli_mode#setting-overrides): `--argentum-min-inner-wall-length=2000%`.  
-An inner wall shorter than this isn't printed on its own if there is a longer one beside it. Instead, the longer wall turns aside and runs around the short one on its way, which saves starts and stops. It can be a length in mm or a percentage of the diameter of the nozzle that prints the inner walls. The default of `2000%` is 8 mm with a 0.4 mm nozzle.
+[CLI Example](cli_mode#setting-overrides): `--argentum-min-inner-wall-length=1000%`.  
+An inner wall shorter than this isn't printed on its own if there is a longer one beside it. Instead, the longer wall turns aside and runs around the short one on its way, which saves starts and stops. It can be a length in mm or a percentage of the diameter of the nozzle that prints the inner walls. The default of `1000%` is 4 mm with a 0.4 mm nozzle.
 
 Set it to `0` to print every inner wall on its own.
 
