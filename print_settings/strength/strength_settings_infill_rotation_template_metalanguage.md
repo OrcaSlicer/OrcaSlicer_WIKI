@@ -8,6 +8,7 @@ This metalanguage defines the [direction](strength_settings_infill#direction-and
 
 - [How a template works](#how-a-template-works)
     - [Parts of an instruction](#parts-of-an-instruction)
+        - [Start and end values](#start-and-end-values)
     - [Quick examples](#quick-examples)
 - [Angle](#angle)
 - [Position and shift](#position-and-shift)
@@ -59,6 +60,23 @@ You can add `;` between the parts to make long instructions easier to read. It h
 > [!TIP]
 > Write an absolute value before a relative one of the same kind: `D50%D-40%/100%` starts at 50% and goes down to 10%.
 
+#### Start and end values
+
+Two absolute values of the same kind in one instruction are the **start** and the **end** of its [height](#height), so you don't need to calculate the difference. This works for the angle, each direction of the position, the density and the number of lines:
+
+| Instruction | Result | Same as |
+| --- | --- | --- |
+| `90A220/50%` | Turns from 90° to 220° | `90A+130/50%` |
+| `0X_5X5/100%` | Moves from -5 mm to 5 mm along the X axis | `0X_5X+10/100%` |
+| `0D50%D10%/100%` | Reduces the density from 50% to 10% | `0D50%D-40%/100%` |
+| `0D1:D3:/100%` | Goes from 1 to 3 lines | `0D1:D+2:/100%` |
+
+The infill goes straight from one value to the other: `0A300/50%` turns 300° counterclockwise, not 60° clockwise. Without a height, only the end value is used.
+
+> [!IMPORTANT]
+> NEW FEATURE: **Start and end values**  
+> Available in: [Nightly builds](https://github.com/OrcaSlicer/OrcaSlicer/releases/tag/nightly-builds).
+
 ### Quick examples
 
 - `0` - fixed direction at 0° (X-axis)
@@ -67,6 +85,7 @@ You can add `;` between the parts to make long instructions easier to read. It h
 - `+90` - rotate 90° each layer (sequence 90°, 180°, 270°, 0° ...)
 - `+45` - rotate 45° each layer for higher dispersion
 - `+30/50%` - linearly rotate by 30° over the next 50% of model height
+- `90A220/50%` - linearly rotate from 90° to 220° over 50% of the model height
 - `+45/10#` - linearly rotate by 45° across 10 standard layers
 - `+15#10` - rotate +15° and keep that angle for 10 layers; repeats every 10 layers
 - `B!, +30` - skip the first bottom shell layers from rotation, then rotate 30° per layer
@@ -142,7 +161,6 @@ As with the angle, `X5` and `X_5` are absolute positions, and `X+5` and `X-5` ar
 Examples:
 
 - `45X5Y_3` - lines at 45°, with the infill centered 5 mm to the right and 3 mm to the front of the model center.
-- `X5X2` - values of the same kind are added: 7 mm.
 - `0y+8/100%` - moves the lines 8 mm sideways over the model height, so the infill leans.  
   ![shift-lean](https://github.com/OrcaSlicer/OrcaSlicer_WIKI/blob/main/images/fill/Template-metalanguage/shift-lean.png?raw=true)
 - `0Y+8C100%` - moves the lines 8 mm and back, following a [half circle](#joints).  
@@ -226,7 +244,7 @@ These examples start at a Sparse infill density of 20% and add one line over eac
 | Instruction | Result | View |
 | --- | --- | --- |
 | `0D+1:/50%` | 1, 2 and 3 lines at the same distance. The walls line up. | ![add-lines-same-distance](https://github.com/OrcaSlicer/OrcaSlicer_WIKI/blob/main/images/fill/Template-metalanguage/add-lines-same-distance.png?raw=true) |
-| `0D+1=/50%` | Always one line, further apart as the value grows. | ![add-lines-same-distance-gradual](https://github.com/OrcaSlicer/OrcaSlicer_WIKI/blob/main/images/fill/Template-metalanguage/add-lines-same-distance-gradual.png?raw=true) |
+| `0D+1=/50%` | The number of lines stays as set in Fill multiline (1 here). They get further apart as the value grows. | ![add-lines-same-distance-gradual](https://github.com/OrcaSlicer/OrcaSlicer_WIKI/blob/main/images/fill/Template-metalanguage/add-lines-same-distance-gradual.png?raw=true) |
 | `0d+1:/50%` | 1, 2 and 3 lines, with the same amount of material. The distance changes in steps. | ![add-lines-same-density](https://github.com/OrcaSlicer/OrcaSlicer_WIKI/blob/main/images/fill/Template-metalanguage/add-lines-same-density.png?raw=true) |
 | `0d+1=/50%` | 1, 2 and 3 lines, with the distance changing on every layer. | ![add-lines-same-density-gradual](https://github.com/OrcaSlicer/OrcaSlicer_WIKI/blob/main/images/fill/Template-metalanguage/add-lines-same-density-gradual.png?raw=true) |
 
@@ -370,6 +388,7 @@ Any other [joint](#joints) can replace the `/`.
 | Adaptive Cubic, Support Cubic | No | No | No | No |
 
 - The template is not available for Adaptive Cubic and Support Cubic.
+- Rectilinear, Zig Zag, Cross Zag, Locked Zag and Line normally turn 90° on every other layer. With a template they don't: like Aligned Rectilinear, they only take the angle from the template. To alternate them, use `0, 90`.
 - Locked Zag takes its density from its own skin and skeleton settings.
 - With a template, Hilbert Curve is drawn as a spiral of small Hilbert curves around the center, so that it can turn.
 
