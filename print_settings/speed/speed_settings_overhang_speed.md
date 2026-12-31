@@ -172,9 +172,9 @@ With Allow overhang speeds above wall speed enabled, the point at 100% can speed
 With [Detect overhang wall](quality_settings_overhangs#detect-overhang-wall) enabled, a wall whose centerline lies more than half the nozzle diameter beyond the layer below, close to 100% overhang, is an overhang wall and never speeds up. When nothing at all supports it:
 
 - One that is not a straight line prints at the curve's speed at 100% along its whole length, but not above the outer wall speed. The curve takes the place of the 100% [overhang speed](#speed) there.
-- A straight one is the edge of a bridge and keeps the external [bridge speed](#bridge-speed). With [Slow down for curled perimeters](#slow-down-for-curled-perimeters) enabled, it prints at the curve's speed at 100% if that is lower.
+- A straight one is the edge of a bridge and keeps the external [bridge speed](#bridge-speed). At its ends, the speed blends from the curve's last point before 100% to the bridge speed. With [Slow down for curled perimeters](#slow-down-for-curled-perimeters) enabled, it prints at the curve's speed at 100% if that is lower.
 
-Bridge infill keeps the bridge speed too where nothing supports it. At the ends of a bridge, the speed blends from the curve's last point before 100% to the bridge speed.
+Bridges themselves print at their own speed along their whole length, with or without the model.
 
 A wall that prints at another speed than the wall speed, because of [Small perimeters](speed_settings_other_layers_speed#small-perimeters) for example, starts from its own speed and blends into the curve past the [slicing inaccuracy](#editing-the-curve).
 
