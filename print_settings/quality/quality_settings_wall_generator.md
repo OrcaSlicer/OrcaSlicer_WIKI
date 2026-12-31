@@ -36,16 +36,22 @@ The Wall Generator defines how the outer and inner walls (perimeters) of the mod
     - [Tango short inner walls](#tango-short-inner-walls)
     - [Tango steady outer wall](#tango-steady-outer-wall)
 
+The first picture of each generator shows the same part, the OrcaSlicer logo at a height of 17 mm, sliced with 2 walls and a 0.4 mm nozzle. Orange is the outer wall, yellow the inner wall, white gap infill, purple solid infill and red sparse infill.
+
 ## Classic
 
 The Classic wall generator is a simple and reliable method used in many slicers. It creates as many walls as possible (limited by [Wall Loops](strength_settings_walls#wall-loops)) by extruding along the model’s perimeter using the defined [Line Width](quality_settings_line_width).
 This method does not vary extrusion width and is ideal for fast, predictable slicing.
+
+The tapered stripe and the thin parts around the eye need gap infill:
 
 ![wallgenerator-classic](https://github.com/OrcaSlicer/OrcaSlicer_WIKI/blob/main/images/WallGenerator/wallgenerator-classic.png?raw=true)
 
 ## Arachne
 
 The Arachne wall generator dynamically adjusts extrusion width to follow the shape of the model more closely. This allows better handling of thin features and smooth transitions between wall counts.
+
+The inner walls get wider or narrower around the eye and in the stripe:
 
 ![wallgenerator-arachne](https://github.com/OrcaSlicer/OrcaSlicer_WIKI/blob/main/images/WallGenerator/wallgenerator-arachne.png?raw=true)
 
@@ -195,6 +201,8 @@ The effect depends on the thickness of the walls, so compare the estimated time 
 > Available in: [Nightly builds](https://github.com/OrcaSlicer/OrcaSlicer/releases/tag/nightly-builds).
 
 The Tango wall generator places the walls like [Classic](#classic), each one parallel to the previous one, and changes their width where a whole number of walls doesn't fit. Walls that would overlap get narrower, and walls that would leave a gap get wider. Thin parts are then filled by their walls, without the many short lines of gap infill that Classic needs there.
+
+The walls fill the stripe and the thin parts around the eye, and the stripe keeps more of its pointed end:
 
 ![wallgenerator-tango](https://github.com/OrcaSlicer/OrcaSlicer_WIKI/blob/main/images/WallGenerator/wallgenerator-tango.png?raw=true)
 
