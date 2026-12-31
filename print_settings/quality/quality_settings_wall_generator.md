@@ -36,7 +36,7 @@ The Wall Generator defines how the outer and inner walls (perimeters) of the mod
     - [Tango short inner walls](#tango-short-inner-walls)
     - [Tango steady outer wall](#tango-steady-outer-wall)
 
-The first pictures of each generator show the same two parts, the OrcaSlicer logo at a height of 17 mm and letters 7 mm tall, sliced with 2 walls and a 0.4 mm nozzle. Orange is the outer wall, yellow the inner wall, white gap infill, purple solid infill and red sparse infill.
+The first pictures of each generator show the same two parts, the OrcaSlicer logo at a height of 17 mm and letters 7 mm tall, sliced with 2 walls, a 0.4 mm nozzle and the default settings of each generator. Orange is the outer wall, yellow the inner wall, white gap infill, purple solid infill and red sparse infill.
 
 ## Classic
 
@@ -202,6 +202,9 @@ Leave it off when:
 
 The effect depends on the thickness of the walls, so compare the estimated time and the Preview with the option off and on.
 
+> [!TIP]
+> The [Tango](#tango) wall generator is an alternative. By default it also turns sharply where thin walls meet, at very acute angles too, and rounds only the corners with a wide area of infill behind the walls. See its [corner type](#tango-corner-type).
+
 ## Tango
 
 > [!IMPORTANT]
@@ -229,7 +232,7 @@ Where there is room for infill, every wall keeps its [line width](quality_settin
 
 Narrow spaces are also closed in parts without infill.
 
-Compared with [Arachne](#arachne), it prints fewer short lines, leaves less empty space between the walls and has fewer settings. In thin parts it changes the width of the outer wall more often, though.
+Compared with [Arachne](#arachne), it prints fewer short lines and leaves less empty space between the walls, even with [Sharp inner corners](#sharp-inner-corners) turned on there. In thin parts it changes the width of the outer wall more often, though.
 
 ### Tango minimum line width
 
@@ -299,6 +302,8 @@ How the walls turn around an inner corner of the part, like the one of an L shap
 - **Auto** (default) uses **Round** where there is a wide area of infill behind the walls (see [corner infill depth](#tango-corner-infill-depth)), and **Sharp** elsewhere, like where thin parts meet.
 
 Outer corners always stay sharp.
+
+The similar option of Arachne is [Sharp inner corners](#sharp-inner-corners), which applies to the whole model, while **Auto** decides at each corner.
 
 > [!NOTE]
 > **Round** and **Chamfer** also apply where thin parts meet. They leave a small hole there, which is closed with a small loop, or with solid infill if it is large. Where only gap infill could close it, the curve is made smaller instead. Use **Auto** or **Sharp** to avoid it.
