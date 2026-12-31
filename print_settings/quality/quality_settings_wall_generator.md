@@ -23,8 +23,10 @@ The Wall Generator defines how the outer and inner walls (perimeters) of the mod
 - [Tango](#tango)
     - [Tango minimum line width](#tango-minimum-line-width)
     - [Tango maximum line width](#tango-maximum-line-width)
+    - [Tango minimum feature size](#tango-minimum-feature-size)
     - [Tango corner type](#tango-corner-type)
     - [Tango corner walls](#tango-corner-walls)
+    - [Tango corner infill depth](#tango-corner-infill-depth)
     - [Tango fill narrow spaces](#tango-fill-narrow-spaces)
     - [Tango max gap fill](#tango-max-gap-fill)
     - [Tango max surface gap fill](#tango-max-surface-gap-fill)
@@ -32,6 +34,7 @@ The Wall Generator defines how the outer and inner walls (perimeters) of the mod
     - [Tango wall count preference](#tango-wall-count-preference)
     - [Tango minimum inner wall length](#tango-minimum-inner-wall-length)
     - [Tango short inner walls](#tango-short-inner-walls)
+    - [Tango steady outer wall](#tango-steady-outer-wall)
 
 ## Classic
 
@@ -102,6 +105,8 @@ Defines the width of the wall that replaces thin features (those above the [Mini
 [Type](option_type#integer-float-percentage): `Percentage`.  
 [CLI Example](cli_mode#setting-overrides): `--initial-layer-min-bead-width=20%`.  
 Specifies the minimum wall width for the first layer. It is recommended to match the nozzle diameter to improve adhesion and ensure stable base walls.
+
+[Tango](#tango) uses this setting too, in place of its [minimum line width](#tango-minimum-line-width).
 
 ### Minimum feature size
 
@@ -206,7 +211,7 @@ Compared with [Arachne](#arachne), it prints fewer short lines, leaves less empt
 [Variable](built_in_placeholders_variables): `tango_min_line_width`.  
 [Type](option_type#integer-float-percentage): `Percentage`.  
 [CLI Example](cli_mode#setting-overrides): `--tango-min-line-width=75%`.  
-The narrowest line Tango may print where walls would overlap. Expressed as a percentage of nozzle diameter, so the default of 75% is 0.3 mm with a 0.4 mm nozzle.
+The narrowest line Tango may print where walls would overlap. Expressed as a percentage of nozzle diameter, so the default of 75% is 0.3 mm with a 0.4 mm nozzle. The first layer uses the [first layer minimum wall width](#first-layer-minimum-wall-width) instead.
 
 - **Lower values** follow sharp tips and thin features more closely, but lines much narrower than the nozzle extrude unevenly.
 - **Higher values** print lines that are easier to extrude, but the thinnest features come out wider than the model.
@@ -225,6 +230,17 @@ The widest line Tango may print to close a gap between walls. Expressed as a per
 - **Lower values** keep the walls closer to their line width, but leave more gap infill.
 - **Higher values** close more gaps, but overhangs can come out rougher.
 
+### Tango minimum feature size
+
+[Mode](option_mode): `Expert`.  
+[Variable](built_in_placeholders_variables): `tango_min_feature_size`.  
+[Type](option_type#integer-float-percentage): `Percentage`.  
+[CLI Example](cli_mode#setting-overrides): `--tango-min-feature-size=33%`.  
+The thinnest part of the model that Tango prints. Expressed as a percentage of nozzle diameter, so the default of 33% is about 0.13 mm with a 0.4 mm nozzle. Thinner parts are left out, and those above it get a line of at least the [minimum line width](#tango-minimum-line-width).
+
+- **Lower values** keep finer details, which come out thicker than in the model.
+- **Higher values** leave out details that would print poorly.
+
 ### Tango corner type
 
 [Mode](option_mode): `Advanced`.  
@@ -236,7 +252,7 @@ How the walls turn around an inner corner of the part, like the one of an L shap
 - **Sharp** turns at a point. Where thin parts meet, this leaves the fewest short lines.
 - **Round** follows an arc around the corner, which is wider the deeper the wall is. This gives the smoothest motion and leaves no gaps between the walls.
 - **Chamfer** cuts the corner with a short straight line. This is smoother than a sharp corner and takes fewer G-code commands than an arc.
-- **Auto** (default) uses **Round** where there is a wide area of infill behind the walls (at least six line widths), and **Sharp** elsewhere, like where thin parts meet.
+- **Auto** (default) uses **Round** where there is a wide area of infill behind the walls (see [corner infill depth](#tango-corner-infill-depth)), and **Sharp** elsewhere, like where thin parts meet.
 
 Outer corners always stay sharp.
 
@@ -257,6 +273,17 @@ The walls that get round or chamfered corners. It has no effect if the [corner t
 
 - **Inner walls** keeps the outer wall sharp.
 - **All walls** also changes the outer wall. The corner of the part keeps its shape, as the wall turns around it.
+
+### Tango corner infill depth
+
+[Mode](option_mode): `Expert`.  
+[Variable](built_in_placeholders_variables): `tango_corner_infill_depth`.  
+[Type](option_type#integer-float-percentage): `Percentage`.  
+[CLI Example](cli_mode#setting-overrides): `--tango-corner-infill-depth=600%`.  
+With the [corner type](#tango-corner-type) set to **Auto**, a corner is round if the area of infill behind its walls is at least this deep. Other corners stay sharp. Expressed as a percentage of nozzle diameter, so the default of 600% is 2.4 mm with a 0.4 mm nozzle.
+
+- **Lower values** round more corners, but can leave tiny loops where narrow strips of infill meet.
+- **Higher values** keep more corners sharp.
 
 ### Tango fill narrow spaces
 
@@ -357,3 +384,13 @@ What happens to the inner walls that are shorter than the [minimum inner wall le
 Walls around holes and on top and bottom surfaces are never removed. They are combined instead.
 
 ![tango-minimum-inner-wall-length](https://github.com/OrcaSlicer/OrcaSlicer_WIKI/blob/main/images/WallGenerator/tango-minimum-inner-wall-length.png?raw=true)
+
+### Tango steady outer wall
+
+[Mode](option_mode): `Expert`.  
+[Variable](built_in_placeholders_variables): `tango_steady_outer_wall`.  
+[Type](option_type#boolean): `Boolean`.  
+[CLI Example](cli_mode#setting-overrides): `--tango-steady-outer-wall=1`.  
+Where a thin part changes for a short way, as at a rib, the outer wall keeps its width and the inner walls adapt. This avoids bands on the surface, but can leave tiny gaps inside the part.
+
+Turn it off to let the outer wall change its width wherever that closes a gap.
