@@ -108,6 +108,12 @@ Specifies the minimum wall width for the first layer. It is recommended to match
 
 [Tango](#tango) uses this setting too, in place of its [minimum line width](#tango-minimum-line-width).
 
+The first layer of a pointed part with Tango:
+
+| 50% | 85% | 100% |
+|---|---|---|
+| ![tango-first-layer-minimum-wall-width-50](https://github.com/OrcaSlicer/OrcaSlicer_WIKI/blob/main/images/WallGenerator/tango-first-layer-minimum-wall-width-50.png?raw=true) | ![tango-first-layer-minimum-wall-width-85](https://github.com/OrcaSlicer/OrcaSlicer_WIKI/blob/main/images/WallGenerator/tango-first-layer-minimum-wall-width-85.png?raw=true) | ![tango-first-layer-minimum-wall-width-100](https://github.com/OrcaSlicer/OrcaSlicer_WIKI/blob/main/images/WallGenerator/tango-first-layer-minimum-wall-width-100.png?raw=true) |
+
 ### Minimum feature size
 
 [Mode](option_mode): `Advanced`.  
@@ -219,6 +225,12 @@ The narrowest line Tango may print where walls would overlap. Expressed as a per
 > [!TIP]
 > Keep it a little below half of the [maximum line width](#tango-maximum-line-width). Otherwise there are thicknesses that one number of walls can't fill and that have no room for one more.
 
+A pointed part with 2 walls:
+
+| 50% | 75% | 100% |
+|---|---|---|
+| ![tango-minimum-line-width-50](https://github.com/OrcaSlicer/OrcaSlicer_WIKI/blob/main/images/WallGenerator/tango-minimum-line-width-50.png?raw=true) | ![tango-minimum-line-width-75](https://github.com/OrcaSlicer/OrcaSlicer_WIKI/blob/main/images/WallGenerator/tango-minimum-line-width-75.png?raw=true) | ![tango-minimum-line-width-100](https://github.com/OrcaSlicer/OrcaSlicer_WIKI/blob/main/images/WallGenerator/tango-minimum-line-width-100.png?raw=true) |
+
 ### Tango maximum line width
 
 [Mode](option_mode): `Advanced`.  
@@ -230,6 +242,12 @@ The widest line Tango may print to close a gap between walls. Expressed as a per
 - **Lower values** keep the walls closer to their line width, but leave more gap infill.
 - **Higher values** close more gaps, but overhangs can come out rougher.
 
+A part that gets thicker, with 2 walls. White is gap infill and purple is solid infill:
+
+| 120% | 160% | 200% |
+|---|---|---|
+| ![tango-maximum-line-width-120](https://github.com/OrcaSlicer/OrcaSlicer_WIKI/blob/main/images/WallGenerator/tango-maximum-line-width-120.png?raw=true) | ![tango-maximum-line-width-160](https://github.com/OrcaSlicer/OrcaSlicer_WIKI/blob/main/images/WallGenerator/tango-maximum-line-width-160.png?raw=true) | ![tango-maximum-line-width-200](https://github.com/OrcaSlicer/OrcaSlicer_WIKI/blob/main/images/WallGenerator/tango-maximum-line-width-200.png?raw=true) |
+
 ### Tango minimum feature size
 
 [Mode](option_mode): `Expert`.  
@@ -240,6 +258,12 @@ The thinnest part of the model that Tango prints. Expressed as a percentage of n
 
 - **Lower values** keep finer details, which come out thicker than in the model.
 - **Higher values** leave out details that would print poorly.
+
+Fins of 0.1, 0.16, 0.25 and 0.42 mm with a 0.4 mm nozzle:
+
+| 20% | 33% | 50% |
+|---|---|---|
+| ![tango-minimum-feature-size-20](https://github.com/OrcaSlicer/OrcaSlicer_WIKI/blob/main/images/WallGenerator/tango-minimum-feature-size-20.png?raw=true) | ![tango-minimum-feature-size-33](https://github.com/OrcaSlicer/OrcaSlicer_WIKI/blob/main/images/WallGenerator/tango-minimum-feature-size-33.png?raw=true) | ![tango-minimum-feature-size-50](https://github.com/OrcaSlicer/OrcaSlicer_WIKI/blob/main/images/WallGenerator/tango-minimum-feature-size-50.png?raw=true) |
 
 ### Tango corner type
 
@@ -259,9 +283,10 @@ Outer corners always stay sharp.
 > [!NOTE]
 > **Round** and **Chamfer** also apply where thin parts meet. They leave a small hole there, which is closed with a small loop, or with solid infill if it is large. Where only gap infill could close it, the curve is made smaller instead. Use **Auto** or **Sharp** to avoid it.
 
-![tango-corner-type-auto](https://github.com/OrcaSlicer/OrcaSlicer_WIKI/blob/main/images/WallGenerator/tango-corner-type-auto.png?raw=true)
-
-![tango-corner-type](https://github.com/OrcaSlicer/OrcaSlicer_WIKI/blob/main/images/WallGenerator/tango-corner-type.png?raw=true)
+|  | Sharp | Round | Chamfer | Auto |
+|---|---|---|---|---|
+| Infill behind the walls | ![tango-corner-type-infill-sharp](https://github.com/OrcaSlicer/OrcaSlicer_WIKI/blob/main/images/WallGenerator/tango-corner-type-infill-sharp.png?raw=true) | ![tango-corner-type-infill-round](https://github.com/OrcaSlicer/OrcaSlicer_WIKI/blob/main/images/WallGenerator/tango-corner-type-infill-round.png?raw=true) | ![tango-corner-type-infill-chamfer](https://github.com/OrcaSlicer/OrcaSlicer_WIKI/blob/main/images/WallGenerator/tango-corner-type-infill-chamfer.png?raw=true) | ![tango-corner-type-infill-auto](https://github.com/OrcaSlicer/OrcaSlicer_WIKI/blob/main/images/WallGenerator/tango-corner-type-infill-auto.png?raw=true) |
+| Thin parts | ![tango-corner-type-thin-sharp](https://github.com/OrcaSlicer/OrcaSlicer_WIKI/blob/main/images/WallGenerator/tango-corner-type-thin-sharp.png?raw=true) | ![tango-corner-type-thin-round](https://github.com/OrcaSlicer/OrcaSlicer_WIKI/blob/main/images/WallGenerator/tango-corner-type-thin-round.png?raw=true) | ![tango-corner-type-thin-chamfer](https://github.com/OrcaSlicer/OrcaSlicer_WIKI/blob/main/images/WallGenerator/tango-corner-type-thin-chamfer.png?raw=true) | ![tango-corner-type-thin-auto](https://github.com/OrcaSlicer/OrcaSlicer_WIKI/blob/main/images/WallGenerator/tango-corner-type-thin-auto.png?raw=true) |
 
 ### Tango corner walls
 
@@ -274,6 +299,12 @@ The walls that get round or chamfered corners. It has no effect if the [corner t
 - **Inner walls** keeps the outer wall sharp.
 - **All walls** also changes the outer wall. The corner of the part keeps its shape, as the wall turns around it.
 
+With the corner type set to **Round**. Orange is the outer wall:
+
+| Inner walls | All walls |
+|---|---|
+| ![tango-corner-walls-inner](https://github.com/OrcaSlicer/OrcaSlicer_WIKI/blob/main/images/WallGenerator/tango-corner-walls-inner.png?raw=true) | ![tango-corner-walls-all](https://github.com/OrcaSlicer/OrcaSlicer_WIKI/blob/main/images/WallGenerator/tango-corner-walls-all.png?raw=true) |
+
 ### Tango corner infill depth
 
 [Mode](option_mode): `Expert`.  
@@ -284,6 +315,12 @@ With the [corner type](#tango-corner-type) set to **Auto**, a corner is round if
 
 - **Lower values** round more corners, but can leave tiny loops where narrow strips of infill meet.
 - **Higher values** keep more corners sharp.
+
+A part with a wide and a narrow area of infill. At 300% the corners beside both are round, at 600% only the one beside the wide area, and at 1500% none:
+
+| 300% | 600% | 1500% |
+|---|---|---|
+| ![tango-corner-infill-depth-300](https://github.com/OrcaSlicer/OrcaSlicer_WIKI/blob/main/images/WallGenerator/tango-corner-infill-depth-300.png?raw=true) | ![tango-corner-infill-depth-600](https://github.com/OrcaSlicer/OrcaSlicer_WIKI/blob/main/images/WallGenerator/tango-corner-infill-depth-600.png?raw=true) | ![tango-corner-infill-depth-1500](https://github.com/OrcaSlicer/OrcaSlicer_WIKI/blob/main/images/WallGenerator/tango-corner-infill-depth-1500.png?raw=true) |
 
 ### Tango fill narrow spaces
 
@@ -298,7 +335,11 @@ What fills the narrow space that is left between the innermost walls where all o
 
 Parts too thin for all the walls print the same with both. Areas smaller than the [minimum sparse infill threshold](strength_settings_advanced#minimum-sparse-infill-threshold) are solid with both too.
 
-![tango-fill-narrow-spaces](https://github.com/OrcaSlicer/OrcaSlicer_WIKI/blob/main/images/WallGenerator/tango-fill-narrow-spaces.png?raw=true)
+A gear with 2 walls:
+
+| Walls | Infill |
+|---|---|
+| ![tango-fill-narrow-spaces-walls](https://github.com/OrcaSlicer/OrcaSlicer_WIKI/blob/main/images/WallGenerator/tango-fill-narrow-spaces-walls.png?raw=true) | ![tango-fill-narrow-spaces-infill](https://github.com/OrcaSlicer/OrcaSlicer_WIKI/blob/main/images/WallGenerator/tango-fill-narrow-spaces-infill.png?raw=true) |
 
 ### Tango max gap fill
 
@@ -306,12 +347,18 @@ Parts too thin for all the walls print the same with both. Areas smaller than th
 [Variable](built_in_placeholders_variables): `tango_max_gap_fill_width`.  
 [Type](option_type#integer-float-percentage): `Percentage`.  
 [CLI Example](cli_mode#setting-overrides): `--tango-max-gap-fill-width=160%`.  
-Where all the walls fit, they can still leave a strip in the middle of the part that is too narrow for good infill. A strip narrower than this value is closed with a single line of gap infill, and wider ones are left to infill. Expressed as a percentage of nozzle diameter.
+Where all the walls fit, they can still leave a strip in the middle of the part that is too narrow for good infill. A strip narrower than this value is closed: the walls get wider, up to the [maximum line width](#tango-maximum-line-width), and a single line of gap infill takes what they can't close. Wider strips are left to infill. Expressed as a percentage of nozzle diameter.
 
 Set it to `0` to leave these strips to infill, which may not print anything in them at a low density. Gaps that infill can't reach are always left to gap infill. It has no effect if [narrow spaces](#tango-fill-narrow-spaces) are filled with infill.
 
 > [!NOTE]
 > [Filter out tiny gaps](strength_settings_infill#filter-out-tiny-gaps) applies to these lines too. A strip whose line is filtered out stays empty.
+
+A part that gets thicker, with 2 walls. At 0% its thin end stays open:
+
+| 0% | 160% |
+|---|---|
+| ![tango-maximum-gap-fill-width-0](https://github.com/OrcaSlicer/OrcaSlicer_WIKI/blob/main/images/WallGenerator/tango-maximum-gap-fill-width-0.png?raw=true) | ![tango-maximum-gap-fill-width-160](https://github.com/OrcaSlicer/OrcaSlicer_WIKI/blob/main/images/WallGenerator/tango-maximum-gap-fill-width-160.png?raw=true) |
 
 ### Tango max surface gap fill
 
@@ -326,7 +373,11 @@ The [max gap fill](#tango-max-gap-fill) for strips on a top or bottom surface. E
 
 Where only part of a strip is on a surface, only that part uses this value. It has no effect on surfaces without [shell layers](strength_settings_top_bottom_shells). Gaps that infill can't reach are always left to gap infill.
 
-![tango-maximum-surface-gap-fill-width](https://github.com/OrcaSlicer/OrcaSlicer_WIKI/blob/main/images/WallGenerator/tango-maximum-surface-gap-fill-width.png?raw=true)
+A top surface with one wall, with strips of different widths. White is gap infill:
+
+| 0% | 160% |
+|---|---|
+| ![tango-maximum-surface-gap-fill-width-0](https://github.com/OrcaSlicer/OrcaSlicer_WIKI/blob/main/images/WallGenerator/tango-maximum-surface-gap-fill-width-0.png?raw=true) | ![tango-maximum-surface-gap-fill-width-160](https://github.com/OrcaSlicer/OrcaSlicer_WIKI/blob/main/images/WallGenerator/tango-maximum-surface-gap-fill-width-160.png?raw=true) |
 
 ### Tango small area filling
 
@@ -339,7 +390,11 @@ What fills an area inside the walls that is smaller than the [minimum sparse inf
 - **Solid infill** is the same as with the other wall generators.
 - **Inner walls** fills it with more inner walls up to its middle, and also areas too narrow for infill. This prints fewer short lines, but adds loops. Those under the [minimum inner wall length](#tango-minimum-inner-wall-length) are combined or removed. Top and bottom surfaces, bridges and areas above sparse infill still get infill.
 
-![tango-small-area-filling](https://github.com/OrcaSlicer/OrcaSlicer_WIKI/blob/main/images/WallGenerator/tango-small-area-filling.png?raw=true)
+Round parts too small for sparse infill, with 3 walls:
+
+| Solid infill | Inner walls |
+|---|---|
+| ![tango-small-area-filling-solid-infill](https://github.com/OrcaSlicer/OrcaSlicer_WIKI/blob/main/images/WallGenerator/tango-small-area-filling-solid-infill.png?raw=true) | ![tango-small-area-filling-inner-walls](https://github.com/OrcaSlicer/OrcaSlicer_WIKI/blob/main/images/WallGenerator/tango-small-area-filling-inner-walls.png?raw=true) |
 
 ### Tango wall count preference
 
@@ -355,7 +410,11 @@ How many inner walls fill a part that is too thin for all the [wall loops](stren
 
 It only makes a difference with three or more wall loops, and at most thicknesses the choices still print the same.
 
-![tango-wall-count-preference](https://github.com/OrcaSlicer/OrcaSlicer_WIKI/blob/main/images/WallGenerator/tango-wall-count-preference.png?raw=true)
+A 2.95 mm thick ring with a 2.62 mm thick bar across it, with 4 walls:
+
+| Fewest | Balanced | Most |
+|---|---|---|
+| ![tango-wall-count-preference-fewest](https://github.com/OrcaSlicer/OrcaSlicer_WIKI/blob/main/images/WallGenerator/tango-wall-count-preference-fewest.png?raw=true) | ![tango-wall-count-preference-balanced](https://github.com/OrcaSlicer/OrcaSlicer_WIKI/blob/main/images/WallGenerator/tango-wall-count-preference-balanced.png?raw=true) | ![tango-wall-count-preference-most](https://github.com/OrcaSlicer/OrcaSlicer_WIKI/blob/main/images/WallGenerator/tango-wall-count-preference-most.png?raw=true) |
 
 ### Tango minimum inner wall length
 
@@ -366,6 +425,12 @@ It only makes a difference with three or more wall loops, and at most thicknesse
 Inner walls shorter than this are combined with a longer one or removed, as set in [short inner walls](#tango-short-inner-walls). It can be a length in mm or a percentage of the diameter of the nozzle that prints the inner walls. The default of `1000%` is 4 mm with a 0.4 mm nozzle.
 
 Set it to `0` to print every inner wall on its own.
+
+A bar with teeth, with 3 walls. At 0 each tooth has a short inner wall of its own:
+
+| 0 | 1000% |
+|---|---|
+| ![tango-minimum-inner-wall-length-0](https://github.com/OrcaSlicer/OrcaSlicer_WIKI/blob/main/images/WallGenerator/tango-minimum-inner-wall-length-0.png?raw=true) | ![tango-short-inner-walls-combine](https://github.com/OrcaSlicer/OrcaSlicer_WIKI/blob/main/images/WallGenerator/tango-short-inner-walls-combine.png?raw=true) |
 
 ### Tango short inner walls
 
@@ -383,7 +448,11 @@ What happens to the inner walls that are shorter than the [minimum inner wall le
 
 Walls around holes and on top and bottom surfaces are never removed. They are combined instead.
 
-![tango-minimum-inner-wall-length](https://github.com/OrcaSlicer/OrcaSlicer_WIKI/blob/main/images/WallGenerator/tango-minimum-inner-wall-length.png?raw=true)
+The same bar:
+
+| Combine | Remove |
+|---|---|
+| ![tango-short-inner-walls-combine](https://github.com/OrcaSlicer/OrcaSlicer_WIKI/blob/main/images/WallGenerator/tango-short-inner-walls-combine.png?raw=true) | ![tango-short-inner-walls-remove](https://github.com/OrcaSlicer/OrcaSlicer_WIKI/blob/main/images/WallGenerator/tango-short-inner-walls-remove.png?raw=true) |
 
 ### Tango steady outer wall
 
@@ -394,3 +463,9 @@ Walls around holes and on top and bottom surfaces are never removed. They are co
 Where a thin part changes for a short way, as at a rib, the outer wall keeps its width and the inner walls adapt. This avoids bands on the surface, but can leave tiny gaps inside the part.
 
 Turn it off to let the outer wall change its width wherever that closes a gap.
+
+A wall that is 1.2 to 1.6 mm thick, with 2 walls. Off, the outer wall gets wider wherever the inner wall ends:
+
+| On | Off |
+|---|---|
+| ![tango-steady-outer-wall-on](https://github.com/OrcaSlicer/OrcaSlicer_WIKI/blob/main/images/WallGenerator/tango-steady-outer-wall-on.png?raw=true) | ![tango-steady-outer-wall-off](https://github.com/OrcaSlicer/OrcaSlicer_WIKI/blob/main/images/WallGenerator/tango-steady-outer-wall-off.png?raw=true) |
