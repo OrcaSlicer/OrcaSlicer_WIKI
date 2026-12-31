@@ -36,7 +36,7 @@ The Wall Generator defines how the outer and inner walls (perimeters) of the mod
     - [Tango short inner walls](#tango-short-inner-walls)
     - [Tango steady outer wall](#tango-steady-outer-wall)
 
-The first picture of each generator shows the same part, the OrcaSlicer logo at a height of 17 mm, sliced with 2 walls and a 0.4 mm nozzle. Orange is the outer wall, yellow the inner wall, white gap infill, purple solid infill and red sparse infill.
+The first pictures of each generator show the same two parts, the OrcaSlicer logo at a height of 17 mm and letters 7 mm tall, sliced with 2 walls and a 0.4 mm nozzle. Orange is the outer wall, yellow the inner wall, white gap infill, purple solid infill and red sparse infill.
 
 ## Classic
 
@@ -47,6 +47,10 @@ The tapered stripe and the thin parts around the eye need gap infill:
 
 ![wallgenerator-classic](https://github.com/OrcaSlicer/OrcaSlicer_WIKI/blob/main/images/WallGenerator/wallgenerator-classic.png?raw=true)
 
+In the letters, gap infill takes most of the diagonal and curved strokes:
+
+![wallgenerator-classic-text](https://github.com/OrcaSlicer/OrcaSlicer_WIKI/blob/main/images/WallGenerator/wallgenerator-classic-text.png?raw=true)
+
 ## Arachne
 
 The Arachne wall generator dynamically adjusts extrusion width to follow the shape of the model more closely. This allows better handling of thin features and smooth transitions between wall counts.
@@ -54,6 +58,10 @@ The Arachne wall generator dynamically adjusts extrusion width to follow the sha
 The inner walls get wider or narrower around the eye and in the stripe:
 
 ![wallgenerator-arachne](https://github.com/OrcaSlicer/OrcaSlicer_WIKI/blob/main/images/WallGenerator/wallgenerator-arachne.png?raw=true)
+
+In the letters, the inner walls fill the strokes, but leave small gaps or dots of infill where strokes meet:
+
+![wallgenerator-arachne-text](https://github.com/OrcaSlicer/OrcaSlicer_WIKI/blob/main/images/WallGenerator/wallgenerator-arachne-text.png?raw=true)
 
 > [!NOTE]
 > [A Framework for Adaptive Width Control of Dense Contour-Parallel Toolpaths in Fused Deposition Modeling](https://www.sciencedirect.com/science/article/pii/S0010448520301007?via%3Dihub)
@@ -205,6 +213,10 @@ The Tango wall generator places the walls like [Classic](#classic), each one par
 The walls fill the stripe and the thin parts around the eye, and the stripe keeps more of its pointed end:
 
 ![wallgenerator-tango](https://github.com/OrcaSlicer/OrcaSlicer_WIKI/blob/main/images/WallGenerator/wallgenerator-tango.png?raw=true)
+
+In the letters, the inner walls run through the strokes and up to the corners:
+
+![wallgenerator-tango-text](https://github.com/OrcaSlicer/OrcaSlicer_WIKI/blob/main/images/WallGenerator/wallgenerator-tango-text.png?raw=true)
 
 Where there is room for infill, every wall keeps its [line width](quality_settings_line_width). In thinner parts:
 
