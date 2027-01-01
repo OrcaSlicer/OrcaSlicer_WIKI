@@ -6,6 +6,9 @@ As we know from [Layer Height](quality_settings_layer_height), smaller layer hei
 > [!NOTE]
 > The Min and Max layer heights are defined in the [Machine/Extruder settings](printer_extruder_basic_information#extruder-layer-height-limits).
 
+> [!NOTE]
+> On multi-filament plates, thin layers make the [prime tower](multimaterial_settings_prime_tower#size-and-position) larger.
+
 ## Adaptive
 
 The Quality / Speed slider in the Adaptive Variable Layer Height settings allows users to balance print quality and speed dynamically:
