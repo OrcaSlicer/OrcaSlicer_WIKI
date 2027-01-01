@@ -481,7 +481,7 @@ The same bar:
 
 ### Tango outer wall width
 
-[Mode](option_mode): `Expert`.  
+[Mode](option_mode): `Advanced`.  
 [Variable](built_in_placeholders_variables): `tango_outer_wall_width`.  
 [Type](option_type#choice): `Choice`.  
 [CLI Example](cli_mode#setting-overrides): `--tango-outer-wall-width=steady`.  
