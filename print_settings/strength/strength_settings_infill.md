@@ -243,7 +243,7 @@ For example, you might want to mirror the infill pattern of symmetric components
 [Variable](built_in_placeholders_variables): `infill_wall_overlap`.  
 [Type](option_type#integer-float-percentage): `Percentage`.  
 [CLI Example](cli_mode#setting-overrides): `--infill-wall-overlap=20%`.  
-Infill area is enlarged slightly to overlap with wall for better bonding. The percentage value is approximately relative to the inner wall line width. More precisely, it is relative to half the inner wall line spacing plus half the internal solid infill line spacing with the [Classic](quality_settings_wall_generator#classic) wall generator, and to the inner wall line spacing with [Arachne](quality_settings_wall_generator#arachne) (the outer wall line spacing in both cases where only one wall is printed). Set this value to ~10-15% to minimize potential over-extrusion and accumulation of material resulting in rough surfaces.
+Infill area is enlarged slightly to overlap with wall for better bonding. The percentage value is approximately relative to the inner wall line width. More precisely, it is relative to half the inner wall line spacing plus half the internal solid infill line spacing with the [Classic](quality_settings_wall_generator#classic) wall generator, and to the inner wall line spacing with [Arachne](quality_settings_wall_generator#arachne) and [Tango](quality_settings_wall_generator#tango) (the outer wall line spacing in both cases where only one wall is printed). Set this value to ~10-15% to minimize potential over-extrusion and accumulation of material resulting in rough surfaces.
 
 - **Infill Wall Overlap Off**
 
@@ -267,12 +267,12 @@ The minimum gap length that will be filled can be controlled with the [Filter ou
 2. **Top and bottom surfaces:** Applies gap fill to top and bottom surfaces only, balancing print speed, reducing potential over-extrusion in the solid infill and making sure the top and bottom surfaces have no pinhole gaps.
 3. **Nowhere:** Disables gap fill for all solid infill areas.
 
-Note that if using the [classic perimeter generator](quality_settings_wall_generator#classic), gap fill may also be generated between perimeters, if a full width line cannot fit between them.
+Note that if using the [Classic](quality_settings_wall_generator#classic) or [Tango](quality_settings_wall_generator#tango) wall generator, gap fill may also be generated between perimeters, if a full width line cannot fit between them.
 That perimeter gap fill is not controlled by this setting.
 
-If you would like all gap fill, including the classic perimeter generated one, removed, set the Filter out tiny gaps value to a large number, like 999999.
+If you would like all gap fill, including the one between perimeters, removed, set the Filter out tiny gaps value to a large number, like 999999.
 
-However, this is not advised, as gap fill between perimeters contributes to the model's strength. For models where excessive gap fill is generated between perimeters, a better option would be to switch to the [Arachne wall generator](quality_settings_wall_generator#arachne) and use this option to control whether the cosmetic top and bottom surface gap fill is generated.
+However, this is not advised, as gap fill between perimeters contributes to the model's strength. For models where excessive gap fill is generated between perimeters, a better option would be to switch to the [Arachne](quality_settings_wall_generator#arachne) or [Tango](quality_settings_wall_generator#tango) wall generator and use this option to control whether the cosmetic top and bottom surface gap fill is generated.
 
 ## Filter out tiny gaps
 
@@ -281,7 +281,7 @@ However, this is not advised, as gap fill between perimeters contributes to the 
 [Type](option_type#integer-float-percentage): `Float`.  
 [CLI Example](cli_mode#setting-overrides): `--filter-out-gap-fill=1`.  
 Don't print gap fill with a length smaller than the specified threshold (in mm).  
-This setting applies to top, bottom and solid infill and, if using the [classic perimeter generator](quality_settings_wall_generator#classic), to wall gap fill.
+This setting applies to top, bottom and solid infill and, if using the [Classic](quality_settings_wall_generator#classic) or [Tango](quality_settings_wall_generator#tango) wall generator, to wall gap fill.
 
 ## Anchor
 

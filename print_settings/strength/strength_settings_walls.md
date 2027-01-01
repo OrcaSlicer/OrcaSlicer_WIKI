@@ -63,7 +63,7 @@ By default, walls are printed as closed loops. When a wall is too thin to contai
 Thin walls printed this way may have reduced surface quality and strength because they are not closed loops.
 
 > [!TIP]
-> It is usually recommended to use the [Arachne wall generator](quality_settings_wall_generator#arachne), which disables "Detect thin walls" because it uses a different approach to wall generation.
+> It is usually recommended to use the [Arachne wall generator](quality_settings_wall_generator#arachne), which disables "Detect thin walls" because it uses a different approach to wall generation. [Tango](quality_settings_wall_generator#tango) always detects thin walls, so it disables the setting too.
 
 - In small details, it can generate features that wouldn't be possible with traditional wall generation methods.  
   ![walls-small-detect-thin-off](https://github.com/OrcaSlicer/OrcaSlicer_WIKI/blob/main/images/walls/walls-small-detect-thin-off.png?raw=true)

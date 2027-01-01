@@ -94,7 +94,7 @@ The fuzzy skin effect is created by varying the amount of extruded plastic while
 
 > [!CAUTION]
 > In this mode, **Fuzzy skin thickness** sets how much the line width varies. A line can't be extruded thinner than about 23% of the layer height, so Orca clamps the thinnest parts to that minimum. Once the thickness exceeds the wall line width, higher values only make the wide parts wider.  
-> The [Arachne](quality_settings_wall_generator#arachne) wall generator must also be enabled.
+> The [Arachne](quality_settings_wall_generator#arachne) or [Tango](quality_settings_wall_generator#tango) wall generator must also be enabled.
 
 ### Combined
 
@@ -103,7 +103,7 @@ The fuzzy skin effect is created by varying the amount of extruded plastic while
 This is a combination of the Displacement and Extrusion modes. The pattern is as sharp as in Displacement mode, but the walls remain strong and tight. The load on the kinematics is halved. Printing is faster than in Displacement mode, but still slower than in Extrusion mode.
 
 > [!WARNING]
-> The limits on line thickness and the Arachne requirement are the same as in the Extrusion mode.
+> The limits on line thickness and the wall generator requirement are the same as in the Extrusion mode.
 
 ## Noise Type
 

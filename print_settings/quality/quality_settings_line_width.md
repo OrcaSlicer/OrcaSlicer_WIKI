@@ -22,7 +22,7 @@ However, slightly wider lines generally improve **layer bonding** and **print st
 
 > [!IMPORTANT]
 > This will match only if using the [**Classic** wall generator](quality_settings_wall_generator#classic).  
-> [**Arachne**](quality_settings_wall_generator#arachne) will adjust the line width dynamically based on the model's geometry, using these values as a reference.
+> [**Arachne**](quality_settings_wall_generator#arachne) and [**Tango**](quality_settings_wall_generator#tango) will adjust the line width dynamically based on the model's geometry, using these values as a reference.
 
 ## Line Types
 

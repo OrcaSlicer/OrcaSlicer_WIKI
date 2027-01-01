@@ -62,7 +62,7 @@ The cross section comes from the [line width](quality_settings_line_width) and [
 - A 0.45 mm wide wall on a 0.2 mm layer (about 0.081 mm²) prints at about 147 mm/s.
 - A 0.5 mm wide wall on a 0.3 mm first layer (about 0.131 mm²) prints at about 92 mm/s.
 
-Both extrude the same 12 mm³/s, so the hotend melts the same amount of plastic per second whatever the line width or layer height. The same goes for gap infill, for Arachne walls, whose width changes along the wall, and for [variable layer heights](quality_settings_layer_height).
+Both extrude the same 12 mm³/s, so the hotend melts the same amount of plastic per second whatever the line width or layer height. The same goes for gap infill, for Arachne and Tango walls, whose width changes along the wall, and for [variable layer heights](quality_settings_layer_height).
 
 The resulting speed is still limited by the filament's [Max volumetric speed](material_volumetric_speed_limitation#max-volumetric-speed), and on the visible features by its [Max external volumetric speed](material_volumetric_speed_limitation#max-external-volumetric-speed).
 
