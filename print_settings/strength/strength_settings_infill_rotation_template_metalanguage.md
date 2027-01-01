@@ -73,8 +73,19 @@ Two absolute values of the same kind in one instruction are the **start** and th
 
 The infill goes straight from one value to the other: `0A300/50%` turns 300° counterclockwise, not 60° clockwise. Without a height, only the end value is used.
 
+An absolute value written **after** a relative one, or after a start and an end, is the value the **next instruction** starts from. It doesn't change the range itself:
+
+| Instruction | Range | The next instruction starts from | Same as |
+| --- | --- | --- | --- |
+| `90A+15A100/50%` | 90° to 105° | 100° | `90A+15/50%, 100*` |
+| `90A100A5/50%` | 90° to 100° | 5° | `90A100/50%, 5*` |
+| `+22.5A0C50%` | 22.5° from the current angle, and back | 0° | `+22.5C50%, 0*` |
+| `90X+10A220X0/100%` | 90° to 220°, moving 10 mm to the right | 220°, at the center of the model | `90X+10A220/100%, X0*` |
+
+An absolute position sets both directions, so one that isn't written goes to 0.
+
 > [!IMPORTANT]
-> NEW FEATURE: **Start and end values**  
+> NEW FEATURE: **Start, end and next values**  
 > Available in: [Nightly builds](https://github.com/OrcaSlicer/OrcaSlicer/releases/tag/nightly-builds).
 
 ### Quick examples
@@ -307,7 +318,7 @@ The following joints change direction inside the range, so they can go to a valu
 | `o-` | Sine wave, going to the initial value first | `0A+22.5o-50%` | ![sine-wave-joint-reversed](https://github.com/OrcaSlicer/OrcaSlicer_WIKI/blob/main/images/fill/Template-metalanguage/sine-wave-joint-reversed.png?raw=true) |
 
 > [!IMPORTANT]
-> After these joints, the template continues from the final value, even if the infill ended somewhere else. Start with an absolute angle, as in these examples, or undo the turn without printing a layer: `+22.5C50%, -22.5*`.
+> After these joints, the template continues from the final value, even if the infill ended somewhere else. Start with an absolute angle, as in these examples, undo the turn without printing a layer: `+22.5C50%, -22.5*`, or [set the next angle](#start-and-end-values) in the same instruction: `+22.5A0C50%`.
 
 ### Length
 
