@@ -152,14 +152,14 @@ This setting is available for both the **Mouse Ears** and **Painted** brim types
 > Available in: [Nightly builds](https://github.com/OrcaSlicer/OrcaSlicer/releases/tag/nightly-builds) or Releases greater than **2.5.3**.
 
 Moves each brim ear away from the model by this distance, measured from the model's outline to the near edge of the ear.  
-The ear stays joined to the model by a narrow strip (sprue), so it breaks off cleanly after printing and leaves no mark on the model's edge.
+A narrow strip (sprue) connects the ear to the model. After printing, you can break the ear off at the strip.
 
 The strip runs straight away from the model: along the corner's bisector at a corner, and perpendicular to the edge elsewhere.
 
 This setting is available for both the **Mouse Ears** and **Painted** brim types. The [Brim ears Painting tool](prepare_brim_ears_painting) shows each ear with its strip where it will be printed.  
-[Auto arrange](prepare_auto_arrange) leaves extra room around objects whose ears sit on a sprue, so the ears don't land on or merge with neighboring objects.
+With default spacing and no tree supports, [Auto arrange](prepare_auto_arrange) reserves the sprue length plus the ear diameter and 1 mm of clearance around each object with sprues. If you set a fixed spacing or use tree supports, check the first layer in Preview to make sure neighboring ears stay apart.
 
-Set to 0 to place the ears directly on the model's outline.
+The default of 0 mm places the ears directly on the model's outline.
 
 ![brim-ears-sprue](https://github.com/OrcaSlicer/OrcaSlicer_WIKI/blob/main/images/brim/brim-ears-sprue.png?raw=true)
 
@@ -170,8 +170,8 @@ Set to 0 to place the ears directly on the model's outline.
 [Type](option_type#integer-float-percentage): `Float`.  
 [CLI Example](cli_mode#setting-overrides): `--brim-ears-sprue-width=1`.  
 
-Width of the strip that joins each ear to the model.  
-A wider strip holds the ear more firmly during printing; a narrower one breaks off more easily.
+The strip that joins each ear to the model is 3 mm wide by default.
+A wider strip holds the ear more firmly during printing. A narrower strip breaks off more easily.
 
 Available once [Brim ear sprue length](#brim-ear-sprue-length) is above 0.
 
