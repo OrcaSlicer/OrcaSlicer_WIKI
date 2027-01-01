@@ -290,7 +290,7 @@ Fins of 0.1, 0.16, 0.25 and 0.42 mm with a 0.4 mm nozzle:
 
 ### Tango corner type
 
-[Mode](option_mode): `Advanced`.  
+[Mode](option_mode): `Expert`.  
 [Variable](built_in_placeholders_variables): `tango_corner_type`.  
 [Type](option_type#choice): `Choice`.  
 [CLI Example](cli_mode#setting-overrides): `--tango-corner-type=automatic`.  
@@ -315,7 +315,7 @@ The similar option of Arachne is [Sharp inner corners](#sharp-inner-corners), wh
 
 ### Tango corner walls
 
-[Mode](option_mode): `Advanced`.  
+[Mode](option_mode): `Expert`.  
 [Variable](built_in_placeholders_variables): `tango_corner_walls`.  
 [Type](option_type#choice): `Choice`.  
 [CLI Example](cli_mode#setting-overrides): `--tango-corner-walls=inner_walls`.  
