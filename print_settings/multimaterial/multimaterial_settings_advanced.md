@@ -30,7 +30,7 @@ Generates an interlocking beam structure at the locations where different filame
 Determines the order of tool changes on each layer:
 
 - **Default:** starts with the last used extruder to minimize tool changes.
-- **Cyclic:** uses a fixed tool sequence each layer. This sacrifices speed for better surface quality, as the extra tool changes allow layers more time to cool.
+- **Cyclic:** uses a fixed tool sequence each layer. This sacrifices speed for better surface quality, as the extra tool changes allow layers more time to cool. It also makes the [prime tower](multimaterial_settings_prime_tower#size-and-position) larger.
 
 ### Toolchange Order
 

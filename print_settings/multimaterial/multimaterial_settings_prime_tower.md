@@ -9,6 +9,22 @@ The prime tower can be used to clean up residue on the nozzle and stabilize the 
 > [!NOTE]
 > Some settings on this page depend on the printer's [Wipe tower type](printer_multimaterial_wipe_tower). Bambu Lab printers always use the Type 1 tower. [Wipe Tower Rotation Angle](#wipe-tower-rotation-angle), [Maximal bridging distance](#maximal-bridging-distance), [Wipe tower purge lines spacing](#wipe-tower-purge-lines-spacing), [Extra flow for purge](#extra-flow-for-purge), [Maximum wipe tower print speed](#maximum-wipe-tower-print-speed) and [Stabilization cone apex angle](#stabilization-cone-apex-angle) are only shown with the Type 2 tower.
 
+## Size and position
+
+[Width](#width) sets one side of the tower, except with the [Rib](#rib) wall, which makes it square. OrcaSlicer calculates the depth so that the layer with the most purging fits. The tower gets larger with:
+
+- **More filaments** on the plate, or larger purge volumes.
+- **Thinner layers**, because every filament change purges the same volume whatever the layer height. A [variable layer height](prepare_variable_layer_height) or a height range counts with its thinnest layer.
+- **[Cyclic](multimaterial_settings_advanced#toolchange-ordering) toolchange ordering**, because each layer also changes back to the first filament.
+- **Filament ramming** with the Type 2 tower, because the ramming is printed on the tower too.
+
+The tower shown in **Prepare** is an estimate, and its exact size is only known after slicing. If the sliced tower doesn't fit where you placed it, OrcaSlicer moves it to the nearest free spot and shows a notification. If there is no free spot, slicing stops with an error such as "Prime tower is partially outside the printable area, and it cannot be printed." In that case, free some space on the plate, use thicker layers, or reduce the purge volumes.
+
+> [!IMPORTANT]
+> NEW FEATURE: **The tower is moved when it doesn't fit**  
+> Available in: [Nightly builds](https://github.com/OrcaSlicer/OrcaSlicer/releases/tag/nightly-builds).
+> Stable releases don't move the tower while slicing. They stop with the error above, and can show the tower smaller than it prints.
+
 ## Skip points
 
 [Mode](option_mode): `Advanced`.  
