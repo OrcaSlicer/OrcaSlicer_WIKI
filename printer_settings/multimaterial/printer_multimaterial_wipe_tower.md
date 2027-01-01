@@ -5,7 +5,16 @@
 [Type](option_type#choice): `Choice`.  
 [Options](option_type#choice): `type1, type2`.  
 [CLI Example](cli_mode#setting-overrides): `--wipe-tower-type=type1`.  
-The prime tower is a structure that is printed before the actual print to ensure that the nozzle is primed with the correct filament. It helps to prevent oozing and stringing during the print. The prime tower can be customized in various ways, such as its size, shape, and position.
+Selects how OrcaSlicer builds the [prime tower](multimaterial_settings_prime_tower), the structure where the nozzle purges and primes after every filament change. Default is Type 2. The size and shape of the tower are set in the process settings, on the [Prime Tower](multimaterial_settings_prime_tower) page.
+
+The tower of the same plate with each type:
+
+| Type 1 | Type 2 |
+|:---:|:---:|
+| ![prime-tower-type1](https://github.com/OrcaSlicer/OrcaSlicer_WIKI/blob/main/images/prime-tower/prime-tower-type1.png?raw=true) | ![prime-tower-type2](https://github.com/OrcaSlicer/OrcaSlicer_WIKI/blob/main/images/prime-tower/prime-tower-type2.png?raw=true) |
+
+- **Type 1:** recommended for Bambu Lab and Qidi printers with a filament cutter. Bambu Lab printers always use it, so the option is hidden for them. It supports [Internal ribs](multimaterial_settings_prime_tower#internal-ribs) and [Infill gap](multimaterial_settings_prime_tower#infill-gap).
+- **Type 2:** recommended for tool changers, MMU-style printers and everything else. It can ram the filament before unloading it and supports the [Cone](multimaterial_settings_prime_tower#cone) wall, [rotation](multimaterial_settings_prime_tower#wipe-tower-rotation-angle) and a [speed limit](multimaterial_settings_prime_tower#maximum-wipe-tower-print-speed).
 
 ## Purge in prime tower
 
@@ -13,7 +22,10 @@ The prime tower is a structure that is printed before the actual print to ensure
 [Variable](built_in_placeholders_variables): `purge_in_prime_tower`.  
 [Type](option_type#boolean): `Boolean`.  
 [CLI Example](cli_mode#setting-overrides): `--purge-in-prime-tower=1`.  
-Purge remaining filament into prime tower.
+Purges the previous filament out of the nozzle on the prime tower. Enabled by default. It is only available for the Type 2 tower with [Single Extruder Multi Material](printer_multimaterial_setup#single-extruder-multi-material) enabled.
+
+- **Enabled:** each filament change purges the flushing volume of that pair of filaments on the tower, multiplied by the flush multiplier. The tower can become large, above all when changing from a dark to a light color.
+- **Disabled:** the tower only prints the [Prime volume](multimaterial_settings_prime_tower#prime-volume). Use this when the printer purges somewhere else, for example into a purge chute or a bucket.
 
 ## Enable filament ramming
 
@@ -21,7 +33,11 @@ Purge remaining filament into prime tower.
 [Variable](built_in_placeholders_variables): `enable_filament_ramming`.  
 [Type](option_type#boolean): `Boolean`.  
 [CLI Example](cli_mode#setting-overrides): `--enable-filament-ramming=1`.  
-Enable filament ramming
+Pushes filament out quickly on the prime tower just before it is unloaded. This shapes the tip of the filament, so it leaves the hotend cleanly and doesn't jam the next time it is loaded. Enabled by default, and only available for the Type 2 tower. It is only used with [Single Extruder Multi Material](printer_multimaterial_setup#single-extruder-multi-material) enabled.
+
+With ramming enabled, OrcaSlicer also writes the unloading and cooling moves. Set the details of each filament in its [Ramming parameters](material_multimaterial#ramming-parameters). Disable it when the printer cuts the filament, or when its firmware or filament change macro shapes the tip itself.
+
+On tool changers, each filament has its own option: [Enable ramming for multi-tool setups](material_multimaterial#enable-ramming-for-multi-tool-setups).
 
 ## Tool Change on Wipe Tower
 
