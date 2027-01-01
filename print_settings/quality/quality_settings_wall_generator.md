@@ -34,7 +34,7 @@ The Wall Generator defines how the outer and inner walls (perimeters) of the mod
     - [Tango wall count preference](#tango-wall-count-preference)
     - [Tango minimum inner wall length](#tango-minimum-inner-wall-length)
     - [Tango short inner walls](#tango-short-inner-walls)
-    - [Tango steady outer wall](#tango-steady-outer-wall)
+    - [Tango outer wall width](#tango-outer-wall-width)
 
 The first pictures of each generator show the same two parts, the OrcaSlicer logo at a height of 17 mm and letters 7 mm tall, sliced with 2 walls, a 0.4 mm nozzle and the default settings of each generator. Orange is the outer wall, yellow the inner wall, white gap infill, purple solid infill and red sparse infill.
 
@@ -232,7 +232,7 @@ Where there is room for infill, every wall keeps its [line width](quality_settin
 
 Narrow spaces are also closed in parts without infill.
 
-Compared with [Arachne](#arachne), it prints fewer short lines and leaves less empty space between the walls, even with [Sharp inner corners](#sharp-inner-corners) turned on there. In thin parts it changes the width of the outer wall more often, though.
+Compared with [Arachne](#arachne), it prints fewer short lines and leaves less empty space between the walls, even with [Sharp inner corners](#sharp-inner-corners) turned on there. In thin parts it changes the width of the outer wall more often, though. Set the [outer wall width](#tango-outer-wall-width) to **Fixed** if that shows on the surface.
 
 ### Tango minimum line width
 
@@ -479,18 +479,20 @@ The same bar:
 |---|---|
 | ![tango-short-inner-walls-combine](https://github.com/OrcaSlicer/OrcaSlicer_WIKI/blob/main/images/WallGenerator/tango-short-inner-walls-combine.png?raw=true) | ![tango-short-inner-walls-remove](https://github.com/OrcaSlicer/OrcaSlicer_WIKI/blob/main/images/WallGenerator/tango-short-inner-walls-remove.png?raw=true) |
 
-### Tango steady outer wall
+### Tango outer wall width
 
 [Mode](option_mode): `Expert`.  
-[Variable](built_in_placeholders_variables): `tango_steady_outer_wall`.  
-[Type](option_type#boolean): `Boolean`.  
-[CLI Example](cli_mode#setting-overrides): `--tango-steady-outer-wall=1`.  
-Where a thin part changes for a short way, as at a rib, the outer wall keeps its width and the inner walls adapt. This avoids bands on the surface, but can leave tiny gaps inside the part.
+[Variable](built_in_placeholders_variables): `tango_outer_wall_width`.  
+[Type](option_type#choice): `Choice`.  
+[CLI Example](cli_mode#setting-overrides): `--tango-outer-wall-width=steady`.  
+How much the outer wall may change its width in thin parts. Parts too thin for two outer walls side by side always adapt.
 
-Turn it off to let the outer wall change its width wherever that closes a gap.
+- **Adaptive:** It changes wherever that closes a gap.
+- **Steady:** Where a thin part changes for a short way, as at a rib, the outer wall keeps its width and the inner walls adapt. This avoids bands on the surface, but can leave tiny gaps inside the part.
+- **Fixed:** It keeps its line width, and only the inner walls adapt. This gives the most even surface, as the extruder needs a moment to follow a change of the flow. It prints more gap infill and short lines, and leaves gaps too thin for gap infill open.
 
-A wall that is 1.2 to 1.6 mm thick, with 2 walls. Off, the outer wall gets wider wherever the inner wall ends:
+A wall that is 1.2 to 1.6 mm thick, with 2 walls:
 
-| On | Off |
-|---|---|
-| ![tango-steady-outer-wall-on](https://github.com/OrcaSlicer/OrcaSlicer_WIKI/blob/main/images/WallGenerator/tango-steady-outer-wall-on.png?raw=true) | ![tango-steady-outer-wall-off](https://github.com/OrcaSlicer/OrcaSlicer_WIKI/blob/main/images/WallGenerator/tango-steady-outer-wall-off.png?raw=true) |
+| Adaptive | Steady | Fixed |
+|---|---|---|
+| ![tango-outer-wall-width-adaptive](https://github.com/OrcaSlicer/OrcaSlicer_WIKI/blob/main/images/WallGenerator/tango-outer-wall-width-adaptive.png?raw=true) | ![tango-outer-wall-width-steady](https://github.com/OrcaSlicer/OrcaSlicer_WIKI/blob/main/images/WallGenerator/tango-outer-wall-width-steady.png?raw=true) | ![tango-outer-wall-width-fixed](https://github.com/OrcaSlicer/OrcaSlicer_WIKI/blob/main/images/WallGenerator/tango-outer-wall-width-fixed.png?raw=true) |
