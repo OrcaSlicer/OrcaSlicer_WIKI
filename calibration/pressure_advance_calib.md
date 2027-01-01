@@ -27,6 +27,10 @@ You can use different methods to calibrate the Pressure Advance value, each with
 The results from these methods should be saved to the material profile.  
 ![pressure_advance_enable](https://github.com/OrcaSlicer/OrcaSlicer_WIKI/blob/main/images/pa/pressure_advance_enable.png?raw=true)
 
+> [!NOTE]
+> The tests don't use the Pressure Advance value saved in the filament profile. The values printed come only from **Start PA**, **End PA** and **PA step** in the test window.  
+> The result is therefore the new value itself: enter it in place of the old one, don't add the two together.
+
 > [!TIP]
 > Consider using the [Adaptive Pressure Advance](adaptive_pressure_advance_calib) method for more accurate results.  
 > Especially for high-speed printers.
@@ -71,10 +75,27 @@ Once a test is generated, one or more small rectangular prisms will be placed on
 
 Next, Ellis' generator provided the ability to adjust specific printer, filament, and print profile settings. You can make these same changes in OrcaSlicer by adjusting the settings in the Prepare pane as you would with any other print. When you initiate the calibration test, Ellis' default settings are applied. A few things to note about these settings:
 
-- Ellis specified line widths as a percent of filament diameter. The Orca pattern method does the same to provide its suggested defaults, making use of Ellis' percentages in combination with your specified nozzle diameter.
+- Ellis specified line widths as a percent of nozzle diameter. The Orca pattern method does the same to provide its suggested defaults, making use of Ellis' percentages in combination with your specified nozzle diameter.
 - In terms of line width, the pattern only makes use of the `Default` and `First layer` widths.
 - In terms of speed, the pattern only uses the `First layer speed -> First layer` and `Other layers speed -> Outer wall` speeds.
 - The infill pattern beneath the numbers cannot be changed because it's not actually an infill pattern pulled from the settings. All of the pattern G-Code is custom written, so that "infill" is, effectively, hand-drawn and not processed through the usual channels that would enable Orca to recognize it as infill.
+
+#### Reading the pattern
+
+Each V-shaped line of the pattern is printed with its own Pressure Advance value. The first one uses **Start PA**, and each following one adds one **PA step**.
+
+![apa-test](https://github.com/OrcaSlicer/OrcaSlicer_WIKI/blob/main/images/pa/apa-test.png?raw=true)
+
+1. Compare the corners, at the tip of each V. [Identifying the right PA](adaptive_pressure_advance_calib#identifying-the-right-pa) has close-up photos of each case.
+    - **Too low:** the corner bulges outwards.
+    - **Too high:** gaps appear between the walls at the corner.
+    - **Best:** the corner is the sharpest one, with no bulge and no gaps.
+2. Read the value next to the best line. Only every second line has a number, so a line without one is halfway between its two neighbors. In the image above, the line between `0.04` and `0.05` was printed with `0.045`.  
+   The last two numbers are not Pressure Advance values. They are the flow rate (27.13 mm³/s) and the acceleration (12000 mm/s²) of the test.
+3. Enable **Pressure advance** in the filament settings, enter the value and save the filament profile.
+
+> [!TIP]
+> If the last line is the best one, print the test again with a higher **End PA**. For a more precise value, print it again with a smaller **PA step** and a range close to the best line.
 
 ### Line method
 
