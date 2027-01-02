@@ -59,7 +59,32 @@ Projects are a convenient way to save and manage your work in OrcaSlicer, allowi
 
 ### Import Project
 
-Use the `Import Project` (under `File` > `Open Project...`) option to open a previously saved project file. This will load all the objects, print settings, and configurations associated with that project, allowing you to continue working on it or review its details.
+Use `File` > `Open Project...` to open a saved project, or drop its 3MF file on the window.  
+OrcaSlicer asks how to open it:
+
+- **Open as project:** Loads the objects together with the printer, process and filaments saved in the file.
+- **Open as project with my presets:** Loads the project and switches it to a printer, a process and filaments of your own. See [below](#open-a-project-with-your-presets).
+- **Import geometry only:** Loads only the models. From `File` > `Import` or a dropped file, they are added to the current project.
+
+![open_3mf](https://github.com/OrcaSlicer/OrcaSlicer_WIKI/blob/main/images/import_export/open_3mf.png?raw=true)
+
+> [!TIP]
+> To always open files the same way, set `Load behavior` in `Preferences` > `Files` to `Load All` or `Load Geometry Only`.
+
+#### Open a project with your presets
+
+A project contains every setting it was made with, including those of a printer you may not have. This option replaces them with yours.
+
+1. Choose the printer. Your current printer is selected.
+2. Choose the process and a filament for each slot. OrcaSlicer suggests the same filament as in the project, or one of the same type. The colors of the project are kept.
+3. If the project changes settings of its process or of its first filament, OrcaSlicer lists them. Use `Transfer` to keep the selected ones, or `Discard` to use your presets unchanged.
+
+Changes to the printer are never transferred.
+
+![open_3mf_transfer](https://github.com/OrcaSlicer/OrcaSlicer_WIKI/blob/main/images/import_export/open_3mf_transfer.png?raw=true)
+
+> [!NOTE]
+> To share a model with only the settings that matter for it, use `File` > `Publish 3MF` instead of saving a project.
 
 ### Export Project
 
