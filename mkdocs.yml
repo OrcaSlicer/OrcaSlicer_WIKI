@@ -107,7 +107,8 @@ extra:
     - icon: fontawesome/brands/youtube
       link: https://www.youtube.com/@OfficialOrcaSlicer
 
-copyright: Copyright &copy; 2022-2026 Li Jiang. All rights reserved.
+# {year} is replaced with the build year by overrides/partials/copyright.html
+copyright: Copyright &copy; {year} Li Jiang. All rights reserved.
 
 # Navigation structure based on home.md
 nav:
