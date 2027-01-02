@@ -254,3 +254,4 @@ Assembly (object)	An object made of several parts kept together, such as an impo
 Permission (plugin)	A right granted to a plugin to do something, such as read a folder, reach a host or start a thread. Listed in the Plugins dialog. Not an operating system file permission.	권한
 Full access	The plugin setting that turns off permission checks for that plugin. It is not a sandbox.	전체 액세스
 Thread (CPU)	A processing thread that software starts. Not a screw thread.	스레드
+Overhang speed model	A curve of wall speed against overhang that sets the overhang speeds instead of the five overhang speed ranges. A mathematical model of speeds, not a 3D model.	오버행 속도 모델
