@@ -10,7 +10,7 @@ The options are:
 
 - **Discard**: Switch to the new profile, discarding any changes.
 - **Transfer**: All *New Value* settings will be applied into the new profile, but not saved as changes in that profile.
-- **Save**: All *New Value* settings are saved in the previous profile.
+- **Save**: All *New Value* settings are saved in the previous profile. See [Save Presets](save_presets).
 
 A similar dialog pops up when you close OrcaSlicer with unsaved changes. In that case, the Discard and Save buttons have the same function, and there is no Transfer button.
 
