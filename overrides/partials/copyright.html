@@ -1,0 +1,17 @@
+{#-
+  Same as the Material theme's partial, but fills in {year} with the build year.
+  The wiki is rebuilt on every push to main, so the year stays current.
+-#}
+<div class="md-copyright">
+  {% if config.copyright %}
+    <div class="md-copyright__highlight">
+      {{ config.copyright | replace("{year}", build_date_utc.year | string) }}
+    </div>
+  {% endif %}
+  {% if not config.extra.generator == false %}
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  {% endif %}
+</div>
