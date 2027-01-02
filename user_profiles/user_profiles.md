@@ -1,6 +1,6 @@
 # OrcaSlicer User Profiles
 
-This page explains where OrcaSlicer stores your user profiles and custom presets, how profile syncing works with OrcaCloud, and how to migrate your existing profiles.
+This page explains where OrcaSlicer stores your user profiles and custom presets, how profile syncing works with OrcaCloud, and how to migrate your existing profiles. To learn what a preset stores and how profile updates affect it, see [Save Presets](save_presets).
 
 - [Storage Location](#storage-location)
 - [Finding the Configuration Folder](#finding-the-configuration-folder)
